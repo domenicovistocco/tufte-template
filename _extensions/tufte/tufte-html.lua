@@ -1,0 +1,211 @@
+-- tufte-html.lua
+-- Translates the Typst-oriented markup of the tufte template into
+-- Quarto HTML constructs, so the same .qmd renders in both formats.
+--
+--   [text]{.note}                         -> numbered sidenote (margin)
+--   [text]{.note arguments="numbered: false"} -> unnumbered margin note
+--   ::: {.note} ... :::                   -> block in the margin column
+--   ::: {.wideblock} ... :::              -> block spanning body + margin
+--
+-- It also builds the running header / footer (shorttitle, document-number,
+-- footer-content, distribution, draft) and maps mainfont / sansfont /
+-- codefont / fontsize to CSS variables.
+
+if not quarto.doc.is_format("html") then
+  return {}
+end
+
+local note_counter = 0
+
+local function is_unnumbered(el)
+  local args = el.attributes["arguments"]
+  if args == nil then return false end
+  return args:gsub("%s", ""):match("numbered:false") ~= nil
+end
+
+local function strip_attrs(el)
+  el.attributes["arguments"] = nil
+  el.attributes["spread"] = nil
+end
+
+-- ---------------------------------------------------------------- spans
+local function Span(el)
+  if not el.classes:includes("note") then return nil end
+  if is_unnumbered(el) then
+    -- Quarto renders inline spans with class .aside in the margin
+    return pandoc.Span(el.content, pandoc.Attr("", { "aside", "tufte-note", "tufte-note-unnumbered" }))
+  end
+  -- numbered note: superscript in the text + matching numbered note in the
+  -- margin. Like the Typst `notecounter`, this counter is independent of
+  -- ordinary ^[footnotes].
+  note_counter = note_counter + 1
+  local n = tostring(note_counter)
+  local ref = pandoc.RawInline("html",
+    '<sup class="tufte-note-ref" id="tufte-noteref-' .. n .. '">' .. n .. '</sup>')
+  local body = pandoc.List({ pandoc.RawInline("html", '<sup class="tufte-note-num">' .. n .. '</sup>&#8239;') })
+  body:extend(el.content)
+  return { ref, pandoc.Span(body, pandoc.Attr("tufte-note-" .. n, { "aside", "tufte-note" })) }
+end
+
+-- ----------------------------------------------------------------- divs
+local function Div(el)
+  if el.classes:includes("wideblock") then
+    el.classes = el.classes:filter(function(c) return c ~= "wideblock" end)
+    el.classes:insert("column-page-right")
+    el.classes:insert("tufte-wideblock")
+    strip_attrs(el)
+    return el
+  end
+  if el.classes:includes("note") then
+    el.classes = el.classes:filter(function(c) return c ~= "note" end)
+    el.classes:insert("column-margin")
+    el.classes:insert("tufte-note-block")
+    strip_attrs(el)
+    return el
+  end
+  return nil
+end
+
+-- ----------------------------------------------------------------- meta
+-- Fixed strings, chosen by `lang` (same table as typst-template.typ)
+local strings = {
+  en = { draft = "Draft document", watermark = "DRAFT",
+         distribution = "Distribution limited to", references = "References" },
+  it = { draft = "Documento in bozza", watermark = "BOZZA",
+         distribution = "Distribuzione riservata a", references = "Bibliografia" },
+}
+local function term(meta, key)
+  local lang = meta.lang and pandoc.utils.stringify(meta.lang) or "en"
+  local code = lang:lower():match("^(%a+)") or "en"
+  return (strings[code] or strings.en)[key]
+end
+
+local function str(v)
+  if v == nil then return nil end
+  local s = pandoc.utils.stringify(v)
+  if s == "" then return nil end
+  return s
+end
+
+-- footer-content / distribution are written as Typst code for the PDF
+-- (e.g. "[Internal use]" or '"staff"'): drop the Typst brackets/quotes
+local function typst_text(v)
+  local s = str(v)
+  if s == nil then return nil end
+  s = s:gsub("^%s*%[(.*)%]%s*$", "%1"):gsub('^%s*"(.*)"%s*$', "%1")
+  return s
+end
+
+local function font_list(v)
+  if v == nil then return nil end
+  local items = {}
+  if pandoc.utils.type(v) == "List" then
+    for _, f in ipairs(v) do items[#items + 1] = '"' .. pandoc.utils.stringify(f) .. '"' end
+  else
+    items[1] = '"' .. pandoc.utils.stringify(v) .. '"'
+  end
+  if #items == 0 then return nil end
+  return table.concat(items, ", ")
+end
+
+local function Meta(meta)
+  -- fonts / size -> CSS custom properties (fall back to the CSS defaults)
+  local vars = {}
+  local serif = font_list(meta.mainfont)
+  local sans = font_list(meta.sansfont)
+  local mono = font_list(meta.codefont)
+  if serif then vars[#vars + 1] = "--tufte-serif: " .. serif .. ", var(--tufte-serif-fallback);" end
+  if sans then vars[#vars + 1] = "--tufte-sans: " .. sans .. ", var(--tufte-sans-fallback);" end
+  if mono then vars[#vars + 1] = "--tufte-mono: " .. mono .. ", var(--tufte-mono-fallback);" end
+  local fs = str(meta.fontsize)
+  if fs then vars[#vars + 1] = "--tufte-fontsize: " .. fs .. ";" end
+  if #vars > 0 then
+    quarto.doc.include_text("in-header",
+      "<style>:root{" .. table.concat(vars, " ") .. "}</style>")
+  end
+  return meta
+end
+
+local function scan(blocks)
+  local has_refs, has_cites = false, false
+  pandoc.walk_block(pandoc.Div(blocks), {
+    Div = function(d) if d.identifier == "refs" then has_refs = true end end,
+    Cite = function(_) has_cites = true end,
+  })
+  return has_refs, has_cites
+end
+
+local function Pandoc(doc)
+  local meta = doc.meta
+
+  -- "References" section at the end, as biblio.typ does for the PDF
+  -- (with citation-location: margin Quarto drops the list; the entries are
+  -- copied into this placeholder by a small script when the page loads)
+  local has_refs, has_cites = scan(doc.blocks)
+  if meta.bibliography ~= nil and has_cites and not has_refs then
+    local title = str(meta["reference-section-title"]) or term(meta, "references")
+    doc.blocks:insert(pandoc.Header(1, title, pandoc.Attr("references", { "unnumbered" })))
+    doc.blocks:insert(pandoc.RawBlock("html",
+      '<div id="tufte-bibliography" class="tufte-references csl-bib-body" role="list"></div>'))
+    quarto.doc.include_text("after-body", [[
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var target = document.getElementById("tufte-bibliography");
+  if (!target) return;
+  var seen = {}, items = [];
+  document.querySelectorAll(".csl-entry").forEach(function (e) {
+    if (!e.id || seen[e.id] || target.contains(e)) return;
+    seen[e.id] = true;
+    var c = e.cloneNode(true);
+    c.id = "bib-" + e.id;
+    items.push(c);
+  });
+  items.sort(function (a, b) { return a.textContent.localeCompare(b.textContent); });
+  items.forEach(function (c) { target.appendChild(c); });
+});
+</script>]])
+  end
+
+  -- running header (equivalent of the Typst page header)
+  local short = str(meta.shorttitle) or str(meta.title)
+  local docnum = str(meta["document-number"])
+  local publisher = str(meta.publisher)
+  local header = '<div class="tufte-running-header column-page-right">'
+  header = header .. '<span class="tufte-docnum">' .. (docnum or "") .. '</span>'
+  header = header .. '<span class="tufte-shorttitle">' .. (short or "")
+  if publisher then header = header .. '<br>' .. publisher end
+  header = header .. '</span></div>'
+  quarto.doc.include_text("before-body", header)
+
+  -- footer (equivalent of the Typst page footer)
+  local parts = {}
+  local fc = meta["footer-content"]
+  if fc ~= nil then
+    if pandoc.utils.type(fc) == "List" then
+      parts[#parts + 1] = typst_text(fc[1])
+    else
+      parts[#parts + 1] = typst_text(fc)
+    end
+  end
+  local draft = meta.draft == true or str(meta.draft) == "true"
+  if draft then
+    parts[#parts + 1] = term(meta, "draft") .. (str(meta.date) and (", " .. str(meta.date)) or "") .. "."
+  end
+  local dist = typst_text(meta.distribution)
+  if dist then parts[#parts + 1] = term(meta, "distribution") .. " " .. dist .. "." end
+  if #parts > 0 then
+    doc.blocks:insert(pandoc.RawBlock("html",
+      '<footer class="tufte-footer">' .. table.concat(parts, "<br>") .. '</footer>'))
+  end
+  if draft then
+    quarto.doc.include_text("after-body",
+      '<div class="tufte-draft-watermark" aria-hidden="true">' .. term(meta, "watermark") .. '</div>')
+  end
+  return doc
+end
+
+return {
+  { Meta = Meta },
+  { Span = Span, Div = Div },
+  { Pandoc = Pandoc },
+}

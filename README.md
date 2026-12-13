@@ -1,0 +1,68 @@
+# tufte — a Tufte-style template for Quarto (PDF and HTML)
+
+**English** | [Italiano](README.it.md)
+
+A Quarto template that reproduces the layout of Edward Tufte's books — a narrow text column, sidenotes and figures in a wide right margin, sans-serif titles — **in PDF (via Typst) and in HTML, from the same source file**.
+
+![PDF output](images/preview-pdf.png)
+
+![HTML output](images/preview-html.png)
+
+## Features
+
+- Numbered and unnumbered **sidenotes**: `[text]{.note}`
+- **Margin blocks** for figures, tables and text: `::: {.note}`
+- **Wide blocks** spanning text and margin: `::: {.wideblock}`
+- **Citations in the margin**, with the full bibliography at the end
+- Fixed strings in **English or Italian** (`lang: it`), A4 or US letter paper
+- Running header and footer, draft watermark, table of contents, numbered sections
+
+## Installation
+
+Create a new document from the template:
+
+```bash
+quarto use template domenicovistocco/tufte-template
+```
+
+or add the formats to an existing project:
+
+```bash
+quarto add domenicovistocco/tufte-template
+```
+
+Requires Quarto 1.7.19 or later. The first PDF render needs an internet connection, to download the Typst package `drafting`.
+
+## Usage
+
+```yaml
+---
+title: My report
+format:
+  tufte-typst: default
+  tufte-html: default
+functions:
+  - note
+  - wideblock
+---
+
+Some text with a sidenote.[This sits in the margin.]{.note}
+```
+
+```bash
+quarto render report.qmd                  # PDF and HTML
+quarto render report.qmd --to tufte-html  # HTML only
+```
+
+`template.qmd` (English) and `template-it.qmd` (Italian) are complete examples.
+
+## Documentation
+
+The complete user guide covers every option, the markup for notes, figures and wide blocks, citations, languages, customisation and troubleshooting:
+
+- [GUIDE.md](GUIDE.md) — readable here on GitHub
+- [guide.pdf](guide.pdf) and [guide.html](https://domenicovistocco.github.io/tufte-template/guide.html) — with notes and figures in the margin
+
+## Credits
+
+Based on [christopherkenny/tufte](https://github.com/christopherkenny/tufte) by Christopher T. Kenny, which adapts [nogula/tufte-memo](https://github.com/nogula/tufte-memo) by Noah Gula. This version adds the HTML format, Italian localisation, `papersize`, `number-sections`, Quarto 1.8 callouts, plain-text footers and a few fixes. MIT license: see [LICENSE](LICENSE).

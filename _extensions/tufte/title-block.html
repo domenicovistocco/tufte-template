@@ -1,0 +1,31 @@
+<header id="title-block-header" class="quarto-title-block tufte-title-block column-page-right">
+$if(title)$
+<h1 class="title">$title$</h1>
+$endif$
+$if(subtitle)$
+<p class="subtitle">$subtitle$</p>
+$endif$
+$if(by-author)$
+<div class="tufte-authors">
+$for(by-author)$
+  <div class="tufte-author">
+    <span class="tufte-author-name">$it.name.literal$</span>
+$for(it.affiliations)$
+    <span class="tufte-author-affiliation">$it.name$</span>
+$endfor$
+$if(it.email)$
+    <span class="tufte-author-email">$it.email$</span>
+$endif$
+  </div>
+$endfor$
+</div>
+$endif$
+$if(date)$
+<p class="tufte-date">$date$$if(document-number)$<br><span class="tufte-docnum-title">$document-number$</span>$endif$</p>
+$endif$
+$if(abstract)$
+<div class="tufte-abstract">
+$abstract$
+</div>
+$endif$
+</header>
