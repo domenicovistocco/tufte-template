@@ -40,6 +40,8 @@ contributes:
       template-partials:
         - title-block.html
       filters:
+        - path: tufte-crossref.lua
+          at: pre-ast
         - tufte-html.lua
       date: last-modified
       date-format: "MMMM DD, YYYY"

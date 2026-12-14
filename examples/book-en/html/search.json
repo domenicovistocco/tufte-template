@@ -1,0 +1,188 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "A Tufte-style book",
+    "section": "",
+    "text": "Preface\nThis short book is an example of the tufte template for Quarto. It is written with the template itself, so every page shows what the template does: the narrow column of text, the wide margin on the side, the notes that sit next to the words they comment on.11 This is a sidenote. In a book it stays on the outside of the page.\nThe book comes in two versions, made from the same files. The screen version keeps the margin on the right of every page, which is the most comfortable way to read a PDF on a monitor. The print version puts the margin on the outside of each page — on the right of right-hand pages and on the left of left-hand pages — as in a printed book, and starts every chapter on a right-hand page.\nThe first part shows how to write in the margin: sidenotes, margin figures and wide blocks. The second part explains how a book is put together: parts, chapters, appendices, numbering and the two layouts. The appendix contains the configuration file of this book, which can be copied to start a new one.\nThe sources of this example are in the examples/book-en folder of the template’s repository.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "sidenotes.html",
+    "href": "sidenotes.html",
+    "title": "1  Sidenotes and margin figures",
+    "section": "",
+    "text": "1.1 Sidenotes\nA sidenote is written as a span with the class note, right after the word it refers to:\nWhen several notes fall close to each other, each one is pushed down so that they do not overlap. If the result is not satisfactory, the argument dy moves a note up or down by any length, for example dy: 1cm.",
+    "crumbs": [
+      "Writing in the margin",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Sidenotes and margin figures</span>"
+    ]
+  },
+  {
+    "objectID": "sidenotes.html#sidenotes",
+    "href": "sidenotes.html#sidenotes",
+    "title": "1  Sidenotes and margin figures",
+    "section": "",
+    "text": "the word[The comment on the word.]{.note}\nThe note is numbered automatically and placed in the margin, on the same line as its number. Notes are short by nature: a definition, a source, a qualification that would interrupt the sentence if it were written in the text.22 Long digressions are better as ordinary footnotes, which go at the foot of the page.\nSome remarks do not need a number. A note with the argument numbered: false sits in the margin without any mark in the text.An unnumbered note, useful for asides that belong to the whole paragraph.\n[An aside.]{.note arguments=\"numbered: false\"}",
+    "crumbs": [
+      "Writing in the margin",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Sidenotes and margin figures</span>"
+    ]
+  },
+  {
+    "objectID": "sidenotes.html#citations",
+    "href": "sidenotes.html#citations",
+    "title": "1  Sidenotes and margin figures",
+    "section": "1.2 Citations",
+    "text": "1.2 Citations\nCitations use Quarto’s usual syntax. When the book has a bibliography, each citation also appears in the margin, next to the text: for example, Tufte’s first book on the subject, Tufte (2001), is cited here, and its reference is printed alongside. The complete list of references is printed at the end of the book.\n\nTufte, Edward R. 2001. Visual Display of Quantitative Information. Second. Graphics Press.",
+    "crumbs": [
+      "Writing in the margin",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Sidenotes and margin figures</span>"
+    ]
+  },
+  {
+    "objectID": "sidenotes.html#margin-figures",
+    "href": "sidenotes.html#margin-figures",
+    "title": "1  Sidenotes and margin figures",
+    "section": "1.3 Margin figures",
+    "text": "1.3 Margin figures\nA div with the class note puts any block in the margin, and the most useful block to put there is a small figure. Figure 1.1 is a dot plot in the margin: it is small, but a dot plot needs little room to be read.\n\n\n\n\n\n\n\n\nFigure 1.1. A dot plot in the margin.\n\n\n\n::: {.note arguments=\"numbered: false\"}\n![A dot plot in the margin.](images/dot-plot.svg){#fig-margin-dots}\n:::\nMargin figures work well for pictures that support the text without being its main subject: a detail, a small multiple, a comparison. Their captions are set in the same sans-serif type as the notes, and they are numbered with the other figures of the chapter.\nFigures that are the main subject of a passage are better in the text column, where they have more room, as Figure 1.2.\n\n\n\n\n\n\nFigure 1.2. The same dot plot in the text column.\n\n\n\nThe next chapter shows how to give a figure even more room, by letting it spread across the text and the margin together.",
+    "crumbs": [
+      "Writing in the margin",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Sidenotes and margin figures</span>"
+    ]
+  },
+  {
+    "objectID": "wide.html",
+    "href": "wide.html",
+    "title": "2  Wide content",
+    "section": "",
+    "text": "2.1 Wide blocks\nThe narrow text column makes lines comfortable to read, but some things do not fit in it: a series of small multiples, a table with many columns, a long equation. For these the template has the wide block, which spans the text column and the margin together.\nA wide block is a div with the class wideblock:\nIn the print version of this book, the wide block grows towards the outside of the page: to the right on right-hand pages, to the left on left-hand pages.",
+    "crumbs": [
+      "Writing in the margin",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Wide content</span>"
+    ]
+  },
+  {
+    "objectID": "wide.html#wide-blocks",
+    "href": "wide.html#wide-blocks",
+    "title": "2  Wide content",
+    "section": "",
+    "text": "::: {.wideblock}\nContent as wide as the text and the margin together.\n:::",
+    "crumbs": [
+      "Writing in the margin",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Wide content</span>"
+    ]
+  },
+  {
+    "objectID": "wide.html#wide-figures",
+    "href": "wide.html#wide-figures",
+    "title": "2  Wide content",
+    "section": "2.2 Wide figures",
+    "text": "2.2 Wide figures\nSmall multiples are the typical content of a wide figure: several small charts drawn on the same scale, so that the eye can compare them. Figure 2.1 shows four series side by side, with the highest and lowest value of each marked in colour.\n\n\n\n\n\n\n\nFigure 2.1. Four series as small multiples, on a common scale. The highest value of each series is marked in red, the lowest in blue.\n\n\n\n\nThe source of the figure is the same as for any other figure, inside the wide block:\n::: {.wideblock}\n![Four series as small multiples.](images/small-multiples.svg){#fig-multiples}\n:::",
+    "crumbs": [
+      "Writing in the margin",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Wide content</span>"
+    ]
+  },
+  {
+    "objectID": "wide.html#tables",
+    "href": "wide.html#tables",
+    "title": "2  Wide content",
+    "section": "2.3 Tables",
+    "text": "2.3 Tables\nTables follow the same rule. A small table stays in the text column, with its caption above it, as Table 2.1.\n\n\n\nTable 2.1. The two layouts of the PDF.\n\n\n\n\n\nLayout\nMargin\nChapters open on\n\n\n\n\nscreen\nalways on the right\nany page\n\n\nprint\non the outside\na right-hand page\n\n\n\n\n\n\nA table with many columns can go in a wide block, as Table 2.2.\n\n\n\n\nTable 2.2. How the main elements behave in articles and books, and in the two layouts.\n\n\n\n\n\n\n\n\n\n\n\n\nElement\nArticle\nBook\nScreen layout\nPrint layout\n\n\n\n\nSidenotes\nin the margin\nin the margin\nright margin\noutside margin\n\n\nWide blocks\ntext and margin\ntext and margin\ngrow to the right\ngrow towards the outside\n\n\nRunning header\ntitle\nchapter title\non the right\noutside corner\n\n\nPage numbers\n“Page 2”\nroman, then arabic\non the right\noutside corner",
+    "crumbs": [
+      "Writing in the margin",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Wide content</span>"
+    ]
+  },
+  {
+    "objectID": "wide.html#equations",
+    "href": "wide.html#equations",
+    "title": "2  Wide content",
+    "section": "2.4 Equations",
+    "text": "2.4 Equations\nEquations are numbered by chapter, like figures and tables. Equation 2.1 is the variance of a sample of \\(n\\) values:\n\\[s^2 = \\frac{1}{n-1} \\sum_{i=1}^{n} (x_i - \\bar{x})^2 \\tag{2.1}\\]\nA reference to an equation, a figure or a table in another chapter works in the same way: Figure 1.1, for example, is in the previous chapter.",
+    "crumbs": [
+      "Writing in the margin",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Wide content</span>"
+    ]
+  },
+  {
+    "objectID": "structure.html",
+    "href": "structure.html",
+    "title": "3  Parts, chapters and appendices",
+    "section": "",
+    "text": "3.1 Front matter and main matter\nA Quarto book is a project: a folder with a configuration file, _quarto.yml, and one .qmd file for each chapter. The configuration file lists the chapters in order, groups them into parts and adds the appendices. The configuration of this book is printed in the appendix.",
+    "crumbs": [
+      "Building a book",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parts, chapters and appendices</span>"
+    ]
+  },
+  {
+    "objectID": "structure.html#front-matter-and-main-matter",
+    "href": "structure.html#front-matter-and-main-matter",
+    "title": "3  Parts, chapters and appendices",
+    "section": "",
+    "text": "The book opens with a title page and the table of contents, followed by any unnumbered chapter — here, the preface. These pages form the front matter and are numbered with roman numerals. The main matter starts with the first part or the first numbered chapter, and its pages are numbered again from 1.11 The same convention is used by most printed books.",
+    "crumbs": [
+      "Building a book",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parts, chapters and appendices</span>"
+    ]
+  },
+  {
+    "objectID": "structure.html#parts",
+    "href": "structure.html#parts",
+    "title": "3  Parts, chapters and appendices",
+    "section": "3.2 Parts",
+    "text": "3.2 Parts\nParts group chapters. Each part has a page of its own, with its number and title; this book has two parts, “Writing in the margin” and “Building a book”. In _quarto.yml a part is written as:\nchapters:\n  - index.qmd\n  - part: \"Writing in the margin\"\n    chapters:\n      - sidenotes.qmd\n      - wide.qmd",
+    "crumbs": [
+      "Building a book",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parts, chapters and appendices</span>"
+    ]
+  },
+  {
+    "objectID": "structure.html#chapters",
+    "href": "structure.html#chapters",
+    "title": "3  Parts, chapters and appendices",
+    "section": "3.3 Chapters",
+    "text": "3.3 Chapters\nEvery chapter starts on a new page, with its number above the title. In the print version, chapters and parts start on a right-hand page; when the previous chapter ends on a right-hand page, the left-hand page in between is left blank, without header or page number.\nFigures, tables and equations are numbered by chapter: Figure 2.1 is the first figure of chapter 2. Sections are numbered as well, because the book sets number-sections: true.",
+    "crumbs": [
+      "Building a book",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parts, chapters and appendices</span>"
+    ]
+  },
+  {
+    "objectID": "structure.html#appendices",
+    "href": "structure.html#appendices",
+    "title": "3  Parts, chapters and appendices",
+    "section": "3.4 Appendices",
+    "text": "3.4 Appendices\nAppendices come after the last chapter, after a page titled “Appendices”. They are numbered with letters: Appendix A, Appendix B. Figures and tables in an appendix are numbered A.1, A.2, and so on.",
+    "crumbs": [
+      "Building a book",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parts, chapters and appendices</span>"
+    ]
+  },
+  {
+    "objectID": "structure.html#screen-and-print",
+    "href": "structure.html#screen-and-print",
+    "title": "3  Parts, chapters and appendices",
+    "section": "3.5 Screen and print",
+    "text": "3.5 Screen and print\nThe two versions of this book differ only in the option media:\nquarto render --to tufte-typst -M media:screen\nquarto render --to tufte-typst -M media:print\nThe screen version is meant to be read on a monitor, one page at a time. The print version is meant to be printed on both sides of the paper and bound: the wide margin is always on the outside, where there is room for notes, and the inner margin is narrower, close to the binding.22 When printing, choose “two-sided” or “duplex” and “flip on long edge”.",
+    "crumbs": [
+      "Building a book",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parts, chapters and appendices</span>"
+    ]
+  },
+  {
+    "objectID": "configuration.html",
+    "href": "configuration.html",
+    "title": "Appendix A — The configuration file",
+    "section": "",
+    "text": "This is the configuration file of this book, _quarto.yml. To start a new book, create a project with quarto create project book, add the template with quarto add domenicovistocco/tufte-template, and adapt this file.\nproject:\n  type: book\n\nbook:\n  title: \"A Tufte-style book\"\n  subtitle: \"An example for the tufte template for Quarto\"\n  author: \"Domenico Vistocco\"\n  date: 2026-12-13\n  chapters:\n    - index.qmd\n    - part: \"Writing in the margin\"\n      chapters:\n        - sidenotes.qmd\n        - wide.qmd\n    - part: \"Building a book\"\n      chapters:\n        - structure.qmd\n  appendices:\n    - configuration.qmd\n\nbibliography: bibliography.bib\nlang: en\nnumber-sections: true\nfunctions:\n  - note\n  - wideblock\n\nformat:\n  tufte-typst:\n    media: screen\n  tufte-html: default\nThe field functions is needed for the PDF: it turns the .note and .wideblock markup into the corresponding Typst functions. For a book in Italian, use lang: it, date-format: \"D MMMM YYYY\" and papersize: a4.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>The configuration file</span>"
+    ]
+  }
+]

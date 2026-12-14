@@ -63,7 +63,7 @@ quarto render relazione.qmd --to tufte-html  # solo HTML
 
 ## Esempi
 
-La cartella [`examples`](examples) contiene un libro di esempio in inglese e uno in italiano, ciascuno in PDF per lo schermo e per la stampa, con i sorgenti.
+La cartella [`examples`](examples) contiene un articolo e un libro di esempio, in inglese e in italiano, ciascuno in PDF per lo schermo, in PDF per la stampa e come pagina web, con i sorgenti.
 
 ## Documentazione
 

@@ -60,7 +60,7 @@ quarto render report.qmd --to tufte-html  # HTML only
 
 ## Examples
 
-The [`examples`](examples) folder contains an example book in English and one in Italian, each as a PDF for screen and for print, with their sources.
+The [`examples`](examples) folder contains an example article and an example book, in English and in Italian, each as a PDF for screen, a PDF for print and a web page, with their sources.
 
 ## Documentation
 

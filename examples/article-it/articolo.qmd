@@ -1,0 +1,151 @@
+---
+title: Un template ispirato a Tufte per Quarto
+shorttitle: Guida rapida al template
+subtitle: Come usare il template in PDF (Typst) e in HTML
+author:
+  - name: Autore Uno
+    affiliations:
+      - name: Un'organizzazione
+    email: email@email.com
+  - name: Noah Gula
+    email: "github.com/nogula"
+  - name: Christopher T. Kenny
+    email: "github.com/christopherkenny"
+abstract: Questo template per Quarto riprende molti aspetti del design e della tipografia dei libri di Edward Tufte ed estende il template Typst di [nogula](https://github.com/nogula). Il documento stesso mostra le funzioni del template, dall'impostazione alle note a margine, dalle figure alle citazioni, e produce lo stesso impaginato in PDF e in HTML.
+date: 2026-12-13
+lang: it
+date-format: "D MMMM YYYY"
+papersize: a4
+bibliography: bibliography.bib
+format:
+  tufte-typst: default
+  tufte-html:
+    embed-resources: true
+functions:
+  - note
+  - wideblock
+---
+
+# Introduzione
+
+Edward Tufte è uno statistico americano, professore e pioniere della visualizzazione dei dati, noto per i suoi studi sulla presentazione visiva dell'informazione. È autore di libri molto influenti come "The Visual Display of Quantitative Information" @Tufte2001 ed è celebre per i suoi principi di chiarezza, precisione ed efficienza nella grafica dei dati. I suoi libri hanno ispirato un design e una tipografia inconfondibili, curati da Howard Gralla.
+
+Questo template adotta molte delle convenzioni usate da Gralla e Tufte e permette di ottenere un aspetto simile a quello delle sue pubblicazioni. Il formato del libro è però adattato a un articolo: niente parti e capitoli, ma qualcosa di più vicino a un memo o a un articolo scientifico.
+
+Questo documento è uno scheuomorfismo[Non è solo uno scheuomorfismo: serve anche a collaudare il template.]{.note} del template: mostra il funzionamento del template con diversi stili di frontespizio, citazioni, figure e, soprattutto, note a margine.
+
+# Usare il template
+
+Il template funziona come un normale template Quarto e non richiede configurazioni particolari per le funzioni di base.
+Per sfruttare tutte le funzioni in stile Tufte servono però alcuni accorgimenti.
+A questo scopo il template include il filtro [christopherkenny/typst-function](https://github.com/christopherkenny/typst-function) per il PDF e un filtro equivalente per l'HTML.
+Le tre sottosezioni che seguono mostrano come usare i blocchi larghi, le note a margine e le figure nel margine.^[Quarto non gestisce le figure nel margine in Typst: le posizioni "margin" vengono convertite in "bottom", da cui la necessità di questa sintassi.]
+
+Tieni nei metadati del documento queste righe:
+
+```
+functions:
+  - note
+  - wideblock
+```
+
+Puoi aggiungere altre funzioni, ma se togli queste due non potrai più usare i blocchi larghi (elementi a tutta larghezza) e le note (elementi solo nel margine) nel PDF.
+
+## Blocchi larghi
+
+::: {.wideblock}
+
+Questo testo occupa tutta la larghezza della pagina, mentre le pagine precedenti erano limitate a una colonna stretta, come nei libri di Tufte. Il template permette di uscire dalla colonna stretta quando serve, con un blocco `wideblock`. Il modo più semplice di usarlo è un div:
+
+```md
+::: {.wideblock}
+
+il tuo contenuto
+
+:::
+```
+
+:::
+
+Nel PDF il blocco largo è un normale `block` di Typst con una larghezza di 6,5 pollici; in HTML occupa la colonna del testo più quella del margine. È utile quando una pagina non contiene note a margine e il testo, compresso nella colonna stretta, risulterebbe sbilanciato.
+
+## Note a margine
+
+Nei libri di Tufte le note a margine[Questa è una nota a margine: forse le hai già notate in questo documento.]{.note} sono un elemento distintivo: servono a molti scopi, ma soprattutto a dare informazioni utili ma non essenziali. In sostanza sono note a piè di pagina messe di lato, più vicine al testo a cui si riferiscono.
+
+La nota più semplice si scrive `[il tuo contenuto]{.note}` e produce:[il tuo contenuto]{.note}. La nota viene numerata automaticamente, come una nota a piè di pagina. La numerazione si può togliere con l'argomento `numbered: false`.[Questa nota non è numerata.]{.note arguments="numbered: false"}
+
+Nel PDF le note sono realizzate con il pacchetto `drafting` @Jessurun2023, già configurato. L'argomento `dy` permette di spostarle in verticale quando molte note sono vicine tra loro; in HTML ogni nota resta allineata al suo paragrafo e `dy` viene ignorato.
+
+Esiste anche un altro tipo di nota a margine: la citazione. Le citazioni seguono la normale [sintassi di Quarto](https://quarto.org/docs/authoring/citations.html), ma il riferimento compare nel margine destro.
+
+## Figure
+
+Le figure si possono mostrare in tre modi.
+Una figura normale, dentro il testo, non richiede nulla di particolare, come la @fig-plain-figure qui sotto.
+Queste figure occupano solo la larghezza della colonna del testo.
+
+::: {#fig-plain-figure}
+
+{{< placeholder 400 200 format=svg >}}
+
+Una semplice figura.
+
+:::
+
+In secondo luogo, un blocco largo permette di mostrare una figura più ampia, larga quanto il testo e il margine insieme, come la @fig-wide.
+
+::: {.wideblock}
+
+::: {#fig-wide}
+
+```{=typst}
+#rect(width:100%, height:3in)
+```
+
+```{=html}
+<div style="width:100%; height:3in; border:1px solid currentColor;"></div>
+```
+
+La figura più larga che tu abbia mai visto.
+
+:::
+
+:::
+
+Questa figura mostra anche come inserire codice Typst grezzo in una figura, affiancato dal suo equivalente HTML. Conviene usare la sintassi di Quarto per le figure e ricorrere al codice grezzo solo all'ultimo momento, come sopra con `#rect`: così numerazione e riferimenti incrociati funzionano senza interventi manuali.
+
+Infine, le figure possono stare nel margine, come la @fig-side-figure.
+Nel PDF la posizione si regola con l'argomento `dy` della nota, con qualsiasi [lunghezza Typst](https://typst.app/docs/reference/layout/length/), in pollici ("in") o centimetri ("cm"). Questa nota è spostata di 1,2 pollici.
+
+::: {.note arguments="dy:-1.2in, numbered:false"}
+
+::: {#fig-side-figure}
+
+{{< placeholder 200 200 format=svg >}}
+
+Una piccola figura nel margine.
+
+:::
+
+:::
+
+## Altri elementi
+
+Il template definisce lo stile dei titoli fino al terzo livello. I livelli inferiori sono ammessi, ma usano lo stile standard di Quarto.
+
+Il testo ha un colore leggermente attenuato (`luma(30)`) per ridurre il contrasto tra caratteri e carta; i link sono sottolineati, come <www.example.com>.
+
+Con `lang: it` le diciture fisse (Figura, Pagina, Bibliografia, la filigrana delle bozze) sono in italiano; con `papersize: a4` il PDF usa il formato A4.
+
+Per far iniziare la bibliografia su una nuova pagina del PDF si può usare lo [shortcode `{{{< pagebreak >}}}`](https://quarto.org/docs/authoring/markdown-basics.html#page-breaks), già incluso in Quarto.
+
+# Epilogo
+
+#### I ringraziamenti originali di [nogula](https://github.com/nogula)
+
+Grazie a Edward Tufte per aver ispirato questo template e agli altri sviluppatori di Typst, in particolare a Nathan Jessurun per `drafting`.
+
+#### I ringraziamenti di [christopherkenny](https://github.com/christopherkenny)
+
+Grazie a nogula per aver creato il template Typst da cui è nato questo template Quarto.

@@ -181,7 +181,16 @@ local function scan(blocks)
   local has_refs, has_cites = false, false
   pandoc.walk_block(pandoc.Div(blocks), {
     Div = function(d) if d.identifier == "refs" then has_refs = true end end,
-    Cite = function(_) has_cites = true end,
+    Cite = function(c)
+      -- @fig-x, @tbl-x, @eq-x, @sec-x... are cross-references, not citations
+      for _, cit in ipairs(c.citations) do
+        if not cit.id:match("^%a+%-") or not ({ fig=1, tbl=1, eq=1, sec=1, lst=1,
+            thm=1, lem=1, cor=1, prp=1, cnj=1, def=1, exm=1, exr=1, sol=1,
+            rem=1, nte=1, tip=1, wrn=1, imp=1, cau=1 })[cit.id:match("^(%a+)%-")] then
+          has_cites = true
+        end
+      end
+    end,
   })
   return has_refs, has_cites
 end

@@ -1,0 +1,188 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Un libro in stile Tufte",
+    "section": "",
+    "text": "Prefazione\nQuesto breve libro è un esempio del template tufte per Quarto. È scritto con il template stesso, quindi ogni pagina mostra ciò che il template fa: la colonna di testo stretta, l’ampio margine laterale, le note che stanno accanto alle parole che commentano.11 Questa è una nota a margine. In un libro sta sul lato esterno della pagina.\nIl libro esiste in due versioni, ottenute dagli stessi file. La versione per lo schermo tiene il margine a destra in tutte le pagine, il modo più comodo di leggere un PDF su un monitor. La versione per la stampa mette il margine sul lato esterno di ogni pagina — a destra nelle pagine dispari e a sinistra in quelle pari — come in un libro stampato, e fa iniziare ogni capitolo su una pagina dispari.\nLa prima parte mostra come scrivere nel margine: note, figure nel margine e blocchi larghi. La seconda parte spiega come si costruisce un libro: parti, capitoli, appendici, numerazione e le due impaginazioni. L’appendice riporta il file di configurazione di questo libro, che si può copiare per iniziarne uno nuovo.\nI sorgenti di questo esempio sono nella cartella examples/book-it del repository del template.",
+    "crumbs": [
+      "Prefazione"
+    ]
+  },
+  {
+    "objectID": "note.html",
+    "href": "note.html",
+    "title": "1  Note e figure nel margine",
+    "section": "",
+    "text": "1.1 Note a margine\nUna nota a margine si scrive come uno span con la classe note, subito dopo la parola a cui si riferisce:\nQuando più note cadono vicine, ciascuna viene spinta in basso per non sovrapporsi alle altre. Se il risultato non convince, l’argomento dy sposta una nota in alto o in basso di una qualsiasi lunghezza, per esempio dy: 1cm.",
+    "crumbs": [
+      "Scrivere nel margine",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Note e figure nel margine</span>"
+    ]
+  },
+  {
+    "objectID": "note.html#note-a-margine",
+    "href": "note.html#note-a-margine",
+    "title": "1  Note e figure nel margine",
+    "section": "",
+    "text": "la parola[Il commento alla parola.]{.note}\nLa nota viene numerata automaticamente e collocata nel margine, alla stessa altezza del suo numero. Le note sono brevi per natura: una definizione, una fonte, una precisazione che interromperebbe la frase se fosse scritta nel testo.22 Le digressioni lunghe stanno meglio nelle normali note a piè di pagina.\nAlcune osservazioni non hanno bisogno di un numero. Una nota con l’argomento numbered: false sta nel margine senza alcun segno nel testo.Una nota non numerata, utile per osservazioni che riguardano tutto il paragrafo.\n[Un'osservazione.]{.note arguments=\"numbered: false\"}",
+    "crumbs": [
+      "Scrivere nel margine",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Note e figure nel margine</span>"
+    ]
+  },
+  {
+    "objectID": "note.html#citazioni",
+    "href": "note.html#citazioni",
+    "title": "1  Note e figure nel margine",
+    "section": "1.2 Citazioni",
+    "text": "1.2 Citazioni\nLe citazioni usano la normale sintassi di Quarto. Quando il libro ha una bibliografia, ogni citazione compare anche nel margine, accanto al testo: qui, per esempio, è citato il primo libro di Tufte sull’argomento, Tufte (2001), e il suo riferimento è stampato a fianco. L’elenco completo dei riferimenti è alla fine del libro.\n\nTufte, Edward R. 2001. Visual Display of Quantitative Information. Second. Graphics Press.",
+    "crumbs": [
+      "Scrivere nel margine",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Note e figure nel margine</span>"
+    ]
+  },
+  {
+    "objectID": "note.html#figure-nel-margine",
+    "href": "note.html#figure-nel-margine",
+    "title": "1  Note e figure nel margine",
+    "section": "1.3 Figure nel margine",
+    "text": "1.3 Figure nel margine\nUn div con la classe note mette nel margine qualsiasi blocco, e il blocco più utile da mettervi è una piccola figura. La Figura 1.1 è un grafico a punti nel margine: è piccolo, ma a un grafico a punti basta poco spazio per essere letto.\n\n\n\n\n\n\n\n\nFigura 1.1. Un grafico a punti nel margine.\n\n\n\n::: {.note arguments=\"numbered: false\"}\n![Un grafico a punti nel margine.](images/dot-plot.svg){#fig-punti-margine}\n:::\nLe figure nel margine funzionano bene per le immagini che sostengono il testo senza esserne l’argomento principale: un dettaglio, un piccolo multiplo, un confronto. Le loro didascalie usano lo stesso carattere senza grazie delle note, e sono numerate insieme alle altre figure del capitolo.\nLe figure che sono l’argomento principale di un passaggio stanno meglio nella colonna del testo, dove hanno più spazio, come la Figura 1.2.\n\n\n\n\n\n\nFigura 1.2. Lo stesso grafico a punti nella colonna del testo.\n\n\n\nIl prossimo capitolo mostra come dare a una figura ancora più spazio, facendola estendere sul testo e sul margine insieme.",
+    "crumbs": [
+      "Scrivere nel margine",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Note e figure nel margine</span>"
+    ]
+  },
+  {
+    "objectID": "larghi.html",
+    "href": "larghi.html",
+    "title": "2  Contenuti larghi",
+    "section": "",
+    "text": "2.1 Blocchi larghi\nLa colonna di testo stretta rende le righe comode da leggere, ma alcune cose non ci stanno: una serie di piccoli multipli, una tabella con molte colonne, un’equazione lunga. Per questi casi il template offre il blocco largo, che occupa insieme la colonna del testo e il margine.\nUn blocco largo è un div con la classe wideblock:\nNella versione per la stampa di questo libro, il blocco largo si estende verso l’esterno della pagina: a destra nelle pagine dispari, a sinistra in quelle pari.",
+    "crumbs": [
+      "Scrivere nel margine",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Contenuti larghi</span>"
+    ]
+  },
+  {
+    "objectID": "larghi.html#blocchi-larghi",
+    "href": "larghi.html#blocchi-larghi",
+    "title": "2  Contenuti larghi",
+    "section": "",
+    "text": "::: {.wideblock}\nContenuto largo quanto il testo e il margine insieme.\n:::",
+    "crumbs": [
+      "Scrivere nel margine",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Contenuti larghi</span>"
+    ]
+  },
+  {
+    "objectID": "larghi.html#figure-larghe",
+    "href": "larghi.html#figure-larghe",
+    "title": "2  Contenuti larghi",
+    "section": "2.2 Figure larghe",
+    "text": "2.2 Figure larghe\nI piccoli multipli sono il contenuto tipico di una figura larga: diversi piccoli grafici disegnati sulla stessa scala, così che l’occhio possa confrontarli. La Figura 2.1 mostra quattro serie affiancate, con il valore più alto e quello più basso di ciascuna evidenziati a colori.\n\n\n\n\n\n\n\nFigura 2.1. Quattro serie come piccoli multipli, su una scala comune. Il valore più alto di ogni serie è in rosso, il più basso in blu.\n\n\n\n\nIl sorgente della figura è lo stesso di qualsiasi altra figura, dentro il blocco largo:\n::: {.wideblock}\n![Quattro serie come piccoli multipli.](images/small-multiples.svg){#fig-multipli}\n:::",
+    "crumbs": [
+      "Scrivere nel margine",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Contenuti larghi</span>"
+    ]
+  },
+  {
+    "objectID": "larghi.html#tabelle",
+    "href": "larghi.html#tabelle",
+    "title": "2  Contenuti larghi",
+    "section": "2.3 Tabelle",
+    "text": "2.3 Tabelle\nLe tabelle seguono la stessa regola. Una tabella piccola resta nella colonna del testo, con la didascalia sopra, come la Tabella 2.1.\n\n\n\nTabella 2.1. Le due impaginazioni del PDF.\n\n\n\n\n\nImpaginazione\nMargine\nI capitoli iniziano\n\n\n\n\nschermo\nsempre a destra\nsu qualsiasi pagina\n\n\nstampa\nsul lato esterno\nsu una pagina dispari\n\n\n\n\n\n\nUna tabella con molte colonne può andare in un blocco largo, come la Tabella 2.2.\n\n\n\n\nTabella 2.2. Come si comportano gli elementi principali negli articoli e nei libri, e nelle due impaginazioni.\n\n\n\n\n\n\n\n\n\n\n\n\nElemento\nArticolo\nLibro\nSchermo\nStampa\n\n\n\n\nNote a margine\nnel margine\nnel margine\nmargine destro\nmargine esterno\n\n\nBlocchi larghi\ntesto e margine\ntesto e margine\nsi estendono a destra\nsi estendono verso l’esterno\n\n\nIntestazione\ntitolo\ntitolo del capitolo\na destra\nangolo esterno\n\n\nNumeri di pagina\n“Pagina 2”\nromani, poi arabi\na destra\nangolo esterno",
+    "crumbs": [
+      "Scrivere nel margine",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Contenuti larghi</span>"
+    ]
+  },
+  {
+    "objectID": "larghi.html#equazioni",
+    "href": "larghi.html#equazioni",
+    "title": "2  Contenuti larghi",
+    "section": "2.4 Equazioni",
+    "text": "2.4 Equazioni\nLe equazioni sono numerate per capitolo, come figure e tabelle. L’Equazione 2.1 è la varianza di un campione di \\(n\\) valori:\n\\[s^2 = \\frac{1}{n-1} \\sum_{i=1}^{n} (x_i - \\bar{x})^2 \\tag{2.1}\\]\nUn riferimento a un’equazione, una figura o una tabella di un altro capitolo funziona allo stesso modo: la Figura 1.1, per esempio, è nel capitolo precedente.",
+    "crumbs": [
+      "Scrivere nel margine",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Contenuti larghi</span>"
+    ]
+  },
+  {
+    "objectID": "struttura.html",
+    "href": "struttura.html",
+    "title": "3  Parti, capitoli e appendici",
+    "section": "",
+    "text": "3.1 Pagine iniziali e corpo del libro\nUn libro Quarto è un progetto: una cartella con un file di configurazione, _quarto.yml, e un file .qmd per ogni capitolo. Il file di configurazione elenca i capitoli in ordine, li raggruppa in parti e aggiunge le appendici. La configurazione di questo libro è riportata in appendice.",
+    "crumbs": [
+      "Costruire un libro",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parti, capitoli e appendici</span>"
+    ]
+  },
+  {
+    "objectID": "struttura.html#pagine-iniziali-e-corpo-del-libro",
+    "href": "struttura.html#pagine-iniziali-e-corpo-del-libro",
+    "title": "3  Parti, capitoli e appendici",
+    "section": "",
+    "text": "Il libro si apre con il frontespizio e l’indice, seguiti dagli eventuali capitoli non numerati — qui, la prefazione. Queste pagine sono le pagine iniziali e sono numerate in romano. Il corpo del libro inizia con la prima parte o con il primo capitolo numerato, e le sue pagine ripartono da 1.11 È la stessa convenzione della maggior parte dei libri stampati.",
+    "crumbs": [
+      "Costruire un libro",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parti, capitoli e appendici</span>"
+    ]
+  },
+  {
+    "objectID": "struttura.html#parti",
+    "href": "struttura.html#parti",
+    "title": "3  Parti, capitoli e appendici",
+    "section": "3.2 Parti",
+    "text": "3.2 Parti\nLe parti raggruppano i capitoli. Ogni parte ha una pagina propria, con il numero e il titolo; questo libro ha due parti, “Scrivere nel margine” e “Costruire un libro”. In _quarto.yml una parte si scrive così:\nchapters:\n  - index.qmd\n  - part: \"Scrivere nel margine\"\n    chapters:\n      - note.qmd\n      - larghi.qmd",
+    "crumbs": [
+      "Costruire un libro",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parti, capitoli e appendici</span>"
+    ]
+  },
+  {
+    "objectID": "struttura.html#capitoli",
+    "href": "struttura.html#capitoli",
+    "title": "3  Parti, capitoli e appendici",
+    "section": "3.3 Capitoli",
+    "text": "3.3 Capitoli\nOgni capitolo inizia su una pagina nuova, con il numero sopra il titolo. Nella versione per la stampa capitoli e parti iniziano su una pagina dispari; quando il capitolo precedente finisce su una pagina dispari, la pagina pari in mezzo resta bianca, senza intestazione né numero.\nFigure, tabelle ed equazioni sono numerate per capitolo: la Figura 2.1 è la prima figura del capitolo 2. Anche le sezioni sono numerate, perché il libro imposta number-sections: true.",
+    "crumbs": [
+      "Costruire un libro",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parti, capitoli e appendici</span>"
+    ]
+  },
+  {
+    "objectID": "struttura.html#appendici",
+    "href": "struttura.html#appendici",
+    "title": "3  Parti, capitoli e appendici",
+    "section": "3.4 Appendici",
+    "text": "3.4 Appendici\nLe appendici vengono dopo l’ultimo capitolo, dopo una pagina intitolata “Appendici”. Sono numerate con lettere: Appendice A, Appendice B. Figure e tabelle di un’appendice sono numerate A.1, A.2 e così via.",
+    "crumbs": [
+      "Costruire un libro",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parti, capitoli e appendici</span>"
+    ]
+  },
+  {
+    "objectID": "struttura.html#schermo-e-stampa",
+    "href": "struttura.html#schermo-e-stampa",
+    "title": "3  Parti, capitoli e appendici",
+    "section": "3.5 Schermo e stampa",
+    "text": "3.5 Schermo e stampa\nLe due versioni di questo libro differiscono solo per l’opzione media:\nquarto render --to tufte-typst -M media:screen\nquarto render --to tufte-typst -M media:print\nLa versione per lo schermo è pensata per essere letta su un monitor, una pagina alla volta. La versione per la stampa è pensata per essere stampata fronte e retro e rilegata: il margine ampio è sempre all’esterno, dove c’è spazio per le note, e quello interno è più stretto, vicino alla rilegatura.22 In stampa, scegli “fronte retro” e “rilegatura sul lato lungo”.",
+    "crumbs": [
+      "Costruire un libro",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parti, capitoli e appendici</span>"
+    ]
+  },
+  {
+    "objectID": "configurazione.html",
+    "href": "configurazione.html",
+    "title": "Appendice A — Il file di configurazione",
+    "section": "",
+    "text": "Questo è il file di configurazione di questo libro, _quarto.yml. Per iniziare un nuovo libro, crea un progetto con quarto create project book, aggiungi il template con quarto add domenicovistocco/tufte-template e adatta questo file.\nproject:\n  type: book\n\nbook:\n  title: \"Un libro in stile Tufte\"\n  subtitle: \"Un esempio per il template tufte per Quarto\"\n  author: \"Domenico Vistocco\"\n  date: 2026-12-13\n  chapters:\n    - index.qmd\n    - part: \"Scrivere nel margine\"\n      chapters:\n        - note.qmd\n        - larghi.qmd\n    - part: \"Costruire un libro\"\n      chapters:\n        - struttura.qmd\n  appendices:\n    - configurazione.qmd\n\nbibliography: bibliography.bib\nlang: it\ndate-format: \"D MMMM YYYY\"\npapersize: a4\nnumber-sections: true\nfunctions:\n  - note\n  - wideblock\n\nformat:\n  tufte-typst:\n    media: screen\n  tufte-html: default\nIl campo functions serve per il PDF: trasforma la sintassi .note e .wideblock nelle corrispondenti funzioni Typst. Le opzioni lang, date-format e papersize impostano le diciture in italiano, la data all’italiana e il formato A4.",
+    "crumbs": [
+      "Appendici",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Il file di configurazione</span>"
+    ]
+  }
+]

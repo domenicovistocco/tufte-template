@@ -2,20 +2,31 @@
 
 **English** | [Italiano](#esempi)
 
-Two example books made with the template, one in English and one in Italian. They have the same content: each chapter explains and shows one feature of the template — sidenotes, margin figures, wide blocks, parts, chapters, appendices and the two layouts.
+Examples made with the template, in English and in Italian: an article and a book, each as a PDF for screen, a PDF for print and a web page.
 
-| Book | Screen layout | Print layout |
-|---|---|---|
-| [`book-en`](book-en) — English | [book-screen.pdf](book-en/book-screen.pdf) | [book-print.pdf](book-en/book-print.pdf) |
-| [`book-it`](book-it) — Italian | [libro-schermo.pdf](book-it/libro-schermo.pdf) | [libro-stampa.pdf](book-it/libro-stampa.pdf) |
+## Articles
 
-In the **screen** layout the wide margin is always on the right. In the **print** layout it is on the outside of each page, and chapters open on a right-hand page; print it on both sides of the paper.
+The article is the same as `template.qmd` (English) and `template-it.qmd` (Italian) in the main folder.
 
-For articles, see [`template.qmd`](../template.qmd) and [`template-it.qmd`](../template-it.qmd) in the main folder.
+| Article | PDF, screen | PDF, print | HTML |
+|---|---|---|---|
+| [`article-en`](article-en) — English | [article-screen.pdf](article-en/article-screen.pdf) | [article-print.pdf](article-en/article-print.pdf) | [web page](https://domenicovistocco.github.io/tufte-template/examples/article-en/article.html) |
+| [`article-it`](article-it) — Italian | [articolo-schermo.pdf](article-it/articolo-schermo.pdf) | [articolo-stampa.pdf](article-it/articolo-stampa.pdf) | [web page](https://domenicovistocco.github.io/tufte-template/examples/article-it/articolo.html) |
+
+## Books
+
+The two books have the same content: each chapter explains and shows one feature of the template — sidenotes, margin figures, wide blocks, parts, chapters, appendices and the two layouts.
+
+| Book | PDF, screen | PDF, print | HTML |
+|---|---|---|---|
+| [`book-en`](book-en) — English | [book-screen.pdf](book-en/book-screen.pdf) | [book-print.pdf](book-en/book-print.pdf) | [website](https://domenicovistocco.github.io/tufte-template/examples/book-en/html/) |
+| [`book-it`](book-it) — Italian | [libro-schermo.pdf](book-it/libro-schermo.pdf) | [libro-stampa.pdf](book-it/libro-stampa.pdf) | [website](https://domenicovistocco.github.io/tufte-template/examples/book-it/html/) |
+
+In the **screen** layout the wide margin is always on the right. In the **print** layout it is on the outside of each page, and book chapters open on a right-hand page; print it on both sides of the paper. The HTML versions are shown through GitHub Pages; the files themselves are in the `html` folder of each book and next to each article.
 
 ## Rendering an example
 
-The examples need Quarto 1.9 or later. The template is not included in these folders: add it first, then render.
+The template is not included in these folders: add it first, then render. Books need Quarto 1.9 or later.
 
 ```bash
 cd examples/book-en
@@ -25,7 +36,7 @@ quarto render --to tufte-typst -M media:print
 quarto render --to tufte-html
 ```
 
-The output is saved in the `_book` folder.
+The output of a book is saved in the `_book` folder. For an article, render the `.qmd` file in the same way: `quarto render article.qmd`.
 
 ---
 
@@ -35,20 +46,31 @@ The output is saved in the `_book` folder.
 
 [English](#examples) | **Italiano**
 
-Due libri di esempio fatti con il template, uno in inglese e uno in italiano. Hanno lo stesso contenuto: ogni capitolo spiega e mostra una funzione del template — note a margine, figure nel margine, blocchi larghi, parti, capitoli, appendici e le due impaginazioni.
+Esempi fatti con il template, in inglese e in italiano: un articolo e un libro, ciascuno come PDF per lo schermo, PDF per la stampa e pagina web.
 
-| Libro | Versione per lo schermo | Versione per la stampa |
-|---|---|---|
-| [`book-en`](book-en) — inglese | [book-screen.pdf](book-en/book-screen.pdf) | [book-print.pdf](book-en/book-print.pdf) |
-| [`book-it`](book-it) — italiano | [libro-schermo.pdf](book-it/libro-schermo.pdf) | [libro-stampa.pdf](book-it/libro-stampa.pdf) |
+## Articoli
 
-Nella versione per lo **schermo** il margine ampio è sempre a destra. Nella versione per la **stampa** è sul lato esterno di ogni pagina e i capitoli iniziano su una pagina dispari; va stampata fronte e retro.
+L'articolo è lo stesso di `template.qmd` (inglese) e `template-it.qmd` (italiano) nella cartella principale.
 
-Per gli articoli, vedi [`template.qmd`](../template.qmd) e [`template-it.qmd`](../template-it.qmd) nella cartella principale.
+| Articolo | PDF, schermo | PDF, stampa | HTML |
+|---|---|---|---|
+| [`article-en`](article-en) — inglese | [article-screen.pdf](article-en/article-screen.pdf) | [article-print.pdf](article-en/article-print.pdf) | [pagina web](https://domenicovistocco.github.io/tufte-template/examples/article-en/article.html) |
+| [`article-it`](article-it) — italiano | [articolo-schermo.pdf](article-it/articolo-schermo.pdf) | [articolo-stampa.pdf](article-it/articolo-stampa.pdf) | [pagina web](https://domenicovistocco.github.io/tufte-template/examples/article-it/articolo.html) |
+
+## Libri
+
+I due libri hanno lo stesso contenuto: ogni capitolo spiega e mostra una funzione del template — note a margine, figure nel margine, blocchi larghi, parti, capitoli, appendici e le due impaginazioni.
+
+| Libro | PDF, schermo | PDF, stampa | HTML |
+|---|---|---|---|
+| [`book-en`](book-en) — inglese | [book-screen.pdf](book-en/book-screen.pdf) | [book-print.pdf](book-en/book-print.pdf) | [sito](https://domenicovistocco.github.io/tufte-template/examples/book-en/html/) |
+| [`book-it`](book-it) — italiano | [libro-schermo.pdf](book-it/libro-schermo.pdf) | [libro-stampa.pdf](book-it/libro-stampa.pdf) | [sito](https://domenicovistocco.github.io/tufte-template/examples/book-it/html/) |
+
+Nella versione per lo **schermo** il margine ampio è sempre a destra. Nella versione per la **stampa** è sul lato esterno di ogni pagina e i capitoli dei libri iniziano su una pagina dispari; va stampata fronte e retro. Le versioni HTML si vedono tramite GitHub Pages; i file sono nella cartella `html` di ogni libro e accanto a ogni articolo.
 
 ## Compilare un esempio
 
-Gli esempi richiedono Quarto 1.9 o successivo. Il template non è incluso in queste cartelle: va aggiunto prima di compilare.
+Il template non è incluso in queste cartelle: va aggiunto prima di compilare. I libri richiedono Quarto 1.9 o successivo.
 
 ```bash
 cd examples/book-it
@@ -58,4 +80,4 @@ quarto render --to tufte-typst -M media:print
 quarto render --to tufte-html
 ```
 
-Il risultato viene salvato nella cartella `_book`.
+Il risultato di un libro viene salvato nella cartella `_book`. Per un articolo, compila il file `.qmd` allo stesso modo: `quarto render articolo.qmd`.
