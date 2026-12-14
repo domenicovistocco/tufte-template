@@ -54,6 +54,8 @@
 // Parts: a level-1 heading marked with <tufte-part-heading>; the chapter
 // show rule turns it into a part page. Used by tufte-book.lua.
 #let tufte-part(title) = [#heading(level: 1, numbering: none, title) <tufte-part-heading>]
+// Divider page before the appendices: like a part, without "Part N"
+#let tufte-appendices-part(title) = [#heading(level: 1, numbering: none, title) <tufte-appendices-heading>]
 
 // Appendices: chapters numbered A, B, C... Used by tufte-book.lua.
 #let tufte-appendices(body) = {
@@ -221,7 +223,8 @@
       v(1em, weak: true)
     } else {
       // Books: every chapter (and part) opens a new page, on the right in print
-      let is-part = it.has("label") and it.label == <tufte-part-heading>
+      let is-numbered-part = it.has("label") and it.label == <tufte-part-heading>
+      let is-part = is-numbered-part or (it.has("label") and it.label == <tufte-appendices-heading>)
       [#metadata("break") <tufte-break>]
       pagebreak(weak: true, to: if twoside { "odd" } else { none })
       [#metadata("opener") <tufte-opener>]
@@ -236,16 +239,20 @@
       }
       set par(first-line-indent: 0pt, justify: false)
       if is-part {
-        counter("tufte-part").step()
         v(2.2in)
-        context {
-          let n = counter("tufte-part").get().first()
-          text(font: sansfont, size: 11pt, tracking: 0.1em,
-            upper(tufte-term(lang, "part") + " " + numbering("I", n)))
+        if is-numbered-part {
+          counter("tufte-part").step()
+          context {
+            let n = counter("tufte-part").get().first()
+            text(font: sansfont, size: 11pt, tracking: 0.1em,
+              upper(tufte-term(lang, "part") + " " + numbering("I", n)))
+          }
         }
         v(0.8em)
         text(size: 30pt, style: "italic", hyphenate: false, it.body)
       } else {
+        // sidenotes are numbered from 1 in every chapter, as in Tufte's books
+        counter("notecounter").update(0)
         v(0.9in)
         if it.numbering != none {
           context {

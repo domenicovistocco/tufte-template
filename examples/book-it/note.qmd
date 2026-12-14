@@ -1,0 +1,47 @@
+# Note e figure nel margine
+
+I libri di Edward Tufte si riconoscono al primo sguardo: un margine generoso corre lungo il lato di ogni pagina, e il margine è pieno di cose — commenti, riferimenti, piccole immagini — che il lettore coglie senza perdere il filo del testo. L'idea è più antica di Tufte;[I manoscritti medievali e i primi libri a stampa sono pieni di glosse scritte nel margine.]{.note} i suoi libri ne hanno fatto il principio che organizza la pagina.
+
+## Note a margine
+
+Una nota a margine si scrive come uno span con la classe `note`, subito dopo la parola a cui si riferisce:
+
+```markdown
+la parola[Il commento alla parola.]{.note}
+```
+
+La nota viene numerata automaticamente e collocata nel margine, alla stessa altezza del suo numero. Le note sono brevi per natura: una definizione, una fonte, una precisazione che interromperebbe la frase se fosse scritta nel testo.[Le digressioni lunghe stanno meglio nelle normali note a piè di pagina.]{.note}
+
+Alcune osservazioni non hanno bisogno di un numero. Una nota con l'argomento `numbered: false` sta nel margine senza alcun segno nel testo.[Una nota non numerata, utile per osservazioni che riguardano tutto il paragrafo.]{.note arguments="numbered: false"}
+
+```markdown
+[Un'osservazione.]{.note arguments="numbered: false"}
+```
+
+Quando più note cadono vicine, ciascuna viene spinta in basso per non sovrapporsi alle altre. Se il risultato non convince, l'argomento `dy` sposta una nota in alto o in basso di una qualsiasi lunghezza, per esempio `dy: 1cm`.
+
+## Citazioni
+
+Le citazioni usano la normale sintassi di Quarto. Quando il libro ha una bibliografia, ogni citazione compare anche nel margine, accanto al testo: qui, per esempio, è citato il primo libro di Tufte sull'argomento, @Tufte2001, e il suo riferimento è stampato a fianco. L'elenco completo dei riferimenti è alla fine del libro.
+
+## Figure nel margine
+
+Un div con la classe `note` mette nel margine qualsiasi blocco, e il blocco più utile da mettervi è una piccola figura. La @fig-punti-margine è un grafico a punti nel margine: è piccolo, ma a un grafico a punti basta poco spazio per essere letto.
+
+::: {.note arguments="numbered: false"}
+![Un grafico a punti nel margine.](images/dot-plot.svg){#fig-punti-margine}
+:::
+
+```markdown
+::: {.note arguments="numbered: false"}
+![Un grafico a punti nel margine.](images/dot-plot.svg){#fig-punti-margine}
+:::
+```
+
+Le figure nel margine funzionano bene per le immagini che sostengono il testo senza esserne l'argomento principale: un dettaglio, un piccolo multiplo, un confronto. Le loro didascalie usano lo stesso carattere senza grazie delle note, e sono numerate insieme alle altre figure del capitolo.
+
+Le figure che sono l'argomento principale di un passaggio stanno meglio nella colonna del testo, dove hanno più spazio, come la @fig-punti-testo.
+
+![Lo stesso grafico a punti nella colonna del testo.](images/dot-plot.svg){#fig-punti-testo width=55%}
+
+Il prossimo capitolo mostra come dare a una figura ancora più spazio, facendola estendere sul testo e sul margine insieme.

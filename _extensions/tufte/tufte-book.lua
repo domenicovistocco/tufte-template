@@ -32,7 +32,7 @@ local header_filter = {
       local language = quarto.doc.language
       local title = (language and language["section-title-appendices"]) or "Appendices"
       local blocks = {
-        pandoc.RawBlock("typst", "#tufte-part[" .. title .. "]"),
+        pandoc.RawBlock("typst", "#tufte-appendices-part[" .. title .. "]"),
         pandoc.RawBlock("typst", "#show: tufte-appendices"),
       }
       -- Quarto adds an unnumbered "Appendices" divider heading: replace it

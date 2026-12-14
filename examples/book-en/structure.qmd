@@ -1,0 +1,41 @@
+# Parts, chapters and appendices
+
+A Quarto book is a project: a folder with a configuration file, `_quarto.yml`, and one `.qmd` file for each chapter. The configuration file lists the chapters in order, groups them into parts and adds the appendices. The configuration of this book is printed in the appendix.
+
+## Front matter and main matter
+
+The book opens with a title page and the table of contents, followed by any unnumbered chapter — here, the preface. These pages form the *front matter* and are numbered with roman numerals. The *main matter* starts with the first part or the first numbered chapter, and its pages are numbered again from 1.[The same convention is used by most printed books.]{.note}
+
+## Parts
+
+Parts group chapters. Each part has a page of its own, with its number and title; this book has two parts, "Writing in the margin" and "Building a book". In `_quarto.yml` a part is written as:
+
+```yaml
+chapters:
+  - index.qmd
+  - part: "Writing in the margin"
+    chapters:
+      - sidenotes.qmd
+      - wide.qmd
+```
+
+## Chapters
+
+Every chapter starts on a new page, with its number above the title. In the print version, chapters and parts start on a right-hand page; when the previous chapter ends on a right-hand page, the left-hand page in between is left blank, without header or page number.
+
+Figures, tables and equations are numbered by chapter: Figure 2.1 is the first figure of chapter 2. Sections are numbered as well, because the book sets `number-sections: true`.
+
+## Appendices
+
+Appendices come after the last chapter, after a page titled "Appendices". They are numbered with letters: Appendix A, Appendix B. Figures and tables in an appendix are numbered A.1, A.2, and so on.
+
+## Screen and print
+
+The two versions of this book differ only in the option `media`:
+
+```bash
+quarto render --to tufte-typst -M media:screen
+quarto render --to tufte-typst -M media:print
+```
+
+The screen version is meant to be read on a monitor, one page at a time. The print version is meant to be printed on both sides of the paper and bound: the wide margin is always on the outside, where there is room for notes, and the inner margin is narrower, close to the binding.[When printing, choose "two-sided" or "duplex" and "flip on long edge".]{.note}

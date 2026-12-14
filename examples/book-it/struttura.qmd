@@ -1,0 +1,41 @@
+# Parti, capitoli e appendici
+
+Un libro Quarto è un progetto: una cartella con un file di configurazione, `_quarto.yml`, e un file `.qmd` per ogni capitolo. Il file di configurazione elenca i capitoli in ordine, li raggruppa in parti e aggiunge le appendici. La configurazione di questo libro è riportata in appendice.
+
+## Pagine iniziali e corpo del libro
+
+Il libro si apre con il frontespizio e l'indice, seguiti dagli eventuali capitoli non numerati — qui, la prefazione. Queste pagine sono le *pagine iniziali* e sono numerate in romano. Il *corpo del libro* inizia con la prima parte o con il primo capitolo numerato, e le sue pagine ripartono da 1.[È la stessa convenzione della maggior parte dei libri stampati.]{.note}
+
+## Parti
+
+Le parti raggruppano i capitoli. Ogni parte ha una pagina propria, con il numero e il titolo; questo libro ha due parti, "Scrivere nel margine" e "Costruire un libro". In `_quarto.yml` una parte si scrive così:
+
+```yaml
+chapters:
+  - index.qmd
+  - part: "Scrivere nel margine"
+    chapters:
+      - note.qmd
+      - larghi.qmd
+```
+
+## Capitoli
+
+Ogni capitolo inizia su una pagina nuova, con il numero sopra il titolo. Nella versione per la stampa capitoli e parti iniziano su una pagina dispari; quando il capitolo precedente finisce su una pagina dispari, la pagina pari in mezzo resta bianca, senza intestazione né numero.
+
+Figure, tabelle ed equazioni sono numerate per capitolo: la Figura 2.1 è la prima figura del capitolo 2. Anche le sezioni sono numerate, perché il libro imposta `number-sections: true`.
+
+## Appendici
+
+Le appendici vengono dopo l'ultimo capitolo, dopo una pagina intitolata "Appendici". Sono numerate con lettere: Appendice A, Appendice B. Figure e tabelle di un'appendice sono numerate A.1, A.2 e così via.
+
+## Schermo e stampa
+
+Le due versioni di questo libro differiscono solo per l'opzione `media`:
+
+```bash
+quarto render --to tufte-typst -M media:screen
+quarto render --to tufte-typst -M media:print
+```
+
+La versione per lo schermo è pensata per essere letta su un monitor, una pagina alla volta. La versione per la stampa è pensata per essere stampata fronte e retro e rilegata: il margine ampio è sempre all'esterno, dove c'è spazio per le note, e quello interno è più stretto, vicino alla rilegatura.[In stampa, scegli "fronte retro" e "rilegatura sul lato lungo".]{.note}

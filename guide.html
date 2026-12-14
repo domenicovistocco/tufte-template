@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Domenico Vistocco">
-<meta name="dcterms.date" content="2026-12-13">
+<meta name="dcterms.date" content="2026-12-14">
 
 <title>The tufte template for Quarto</title>
 <style>
@@ -2589,7 +2589,7 @@ body.tufte-book .quarto-page-breadcrumbs { font-family: var(--tufte-sans); font-
     <span class="tufte-author-email">github.com/domenicovistocco</span>
   </div>
 </div>
-<p class="tufte-date">December 13, 2026</p>
+<p class="tufte-date">December 14, 2026</p>
 <div class="tufte-abstract">
 This guide explains how to install and use the tufte template for Quarto, which reproduces the layout of Edward Tufte’s books — a narrow text column, notes and figures in a wide right margin, sans-serif titles — both in PDF, through Typst, and in HTML. It covers every option of the template, the markup for sidenotes, margin figures and wide blocks, citations, cross-references, language settings, customisation, and the differences between the two output formats. The guide is itself written with the template.
 </div>
@@ -3077,7 +3077,8 @@ quarto render --to tufte-typst # PDF only</code></pre>
 <li>a <strong>running header</strong> with the chapter title, and the page number at the foot of the page;</li>
 <li>the <strong>bibliography</strong>, as the last chapter.</li>
 </ul>
-<p>Sidenotes, margin blocks, wide blocks and citations work exactly as in articles.</p>
+<p>Sidenotes, margin blocks, wide blocks and citations work exactly as in articles; in books, sidenotes are numbered from 1 in each chapter.</p>
+<p>Complete examples, in English and Italian, are in the <a href="https://github.com/domenicovistocco/tufte-template/tree/main/examples"><code>examples</code></a> folder of the repository, with their PDFs for screen and print.</p>
 </section>
 <section id="the-html-book" class="level2" data-number="6.3">
 <h2 data-number="6.3" data-anchor-id="the-html-book"><span class="header-section-number">6.3</span> The HTML book</h2>

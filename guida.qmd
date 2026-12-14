@@ -436,7 +436,9 @@ Il PDF viene salvato in `_book/`, insieme alla versione HTML.
 - un'**intestazione** con il titolo del capitolo e il numero di pagina in basso;
 - la **bibliografia**, come ultimo capitolo.
 
-Note a margine, blocchi nel margine, blocchi larghi e citazioni funzionano esattamente come negli articoli.
+Note a margine, blocchi nel margine, blocchi larghi e citazioni funzionano esattamente come negli articoli; nei libri le note a margine sono numerate da 1 in ogni capitolo.
+
+Esempi completi, in inglese e in italiano, sono nella cartella [`examples`](https://github.com/domenicovistocco/tufte-template/tree/main/examples) del repository, con i PDF per lo schermo e per la stampa.
 
 ## Il libro in HTML
 

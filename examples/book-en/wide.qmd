@@ -1,0 +1,67 @@
+# Wide content
+
+The narrow text column makes lines comfortable to read, but some things do not fit in it: a series of small multiples, a table with many columns, a long equation. For these the template has the *wide block*, which spans the text column and the margin together.
+
+## Wide blocks
+
+A wide block is a div with the class `wideblock`:
+
+```markdown
+::: {.wideblock}
+Content as wide as the text and the margin together.
+:::
+```
+
+In the print version of this book, the wide block grows towards the outside of the page: to the right on right-hand pages, to the left on left-hand pages.
+
+## Wide figures
+
+Small multiples are the typical content of a wide figure: several small charts drawn on the same scale, so that the eye can compare them. @fig-multiples shows four series side by side, with the highest and lowest value of each marked in colour.
+
+::: {.wideblock}
+![Four series as small multiples, on a common scale. The highest value of each series is marked in red, the lowest in blue.](images/small-multiples.svg){#fig-multiples}
+:::
+
+The source of the figure is the same as for any other figure, inside the wide block:
+
+```markdown
+::: {.wideblock}
+![Four series as small multiples.](images/small-multiples.svg){#fig-multiples}
+:::
+```
+
+## Tables
+
+Tables follow the same rule. A small table stays in the text column, with its caption above it, as @tbl-small.
+
+| Layout | Margin | Chapters open on |
+|---|---|---|
+| screen | always on the right | any page |
+| print | on the outside | a right-hand page |
+
+: The two layouts of the PDF. {#tbl-small}
+
+A table with many columns can go in a wide block, as @tbl-wide.
+
+::: {.wideblock}
+
+| Element | Article | Book | Screen layout | Print layout |
+|---|---|---|---|---|
+| Sidenotes | in the margin | in the margin | right margin | outside margin |
+| Wide blocks | text and margin | text and margin | grow to the right | grow towards the outside |
+| Running header | title | chapter title | on the right | outside corner |
+| Page numbers | "Page 2" | roman, then arabic | on the right | outside corner |
+
+: How the main elements behave in articles and books, and in the two layouts. {#tbl-wide}
+
+:::
+
+## Equations
+
+Equations are numbered by chapter, like figures and tables. @eq-variance is the variance of a sample of $n$ values:
+
+$$
+s^2 = \frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2
+$$ {#eq-variance}
+
+A reference to an equation, a figure or a table in another chapter works in the same way: @fig-margin-dots, for example, is in the previous chapter.

@@ -1,0 +1,67 @@
+# Contenuti larghi
+
+La colonna di testo stretta rende le righe comode da leggere, ma alcune cose non ci stanno: una serie di piccoli multipli, una tabella con molte colonne, un'equazione lunga. Per questi casi il template offre il *blocco largo*, che occupa insieme la colonna del testo e il margine.
+
+## Blocchi larghi
+
+Un blocco largo è un div con la classe `wideblock`:
+
+```markdown
+::: {.wideblock}
+Contenuto largo quanto il testo e il margine insieme.
+:::
+```
+
+Nella versione per la stampa di questo libro, il blocco largo si estende verso l'esterno della pagina: a destra nelle pagine dispari, a sinistra in quelle pari.
+
+## Figure larghe
+
+I piccoli multipli sono il contenuto tipico di una figura larga: diversi piccoli grafici disegnati sulla stessa scala, così che l'occhio possa confrontarli. La @fig-multipli mostra quattro serie affiancate, con il valore più alto e quello più basso di ciascuna evidenziati a colori.
+
+::: {.wideblock}
+![Quattro serie come piccoli multipli, su una scala comune. Il valore più alto di ogni serie è in rosso, il più basso in blu.](images/small-multiples.svg){#fig-multipli}
+:::
+
+Il sorgente della figura è lo stesso di qualsiasi altra figura, dentro il blocco largo:
+
+```markdown
+::: {.wideblock}
+![Quattro serie come piccoli multipli.](images/small-multiples.svg){#fig-multipli}
+:::
+```
+
+## Tabelle
+
+Le tabelle seguono la stessa regola. Una tabella piccola resta nella colonna del testo, con la didascalia sopra, come la @tbl-piccola.
+
+| Impaginazione | Margine | I capitoli iniziano |
+|---|---|---|
+| schermo | sempre a destra | su qualsiasi pagina |
+| stampa | sul lato esterno | su una pagina dispari |
+
+: Le due impaginazioni del PDF. {#tbl-piccola}
+
+Una tabella con molte colonne può andare in un blocco largo, come la @tbl-larga.
+
+::: {.wideblock}
+
+| Elemento | Articolo | Libro | Schermo | Stampa |
+|---|---|---|---|---|
+| Note a margine | nel margine | nel margine | margine destro | margine esterno |
+| Blocchi larghi | testo e margine | testo e margine | si estendono a destra | si estendono verso l'esterno |
+| Intestazione | titolo | titolo del capitolo | a destra | angolo esterno |
+| Numeri di pagina | "Pagina 2" | romani, poi arabi | a destra | angolo esterno |
+
+: Come si comportano gli elementi principali negli articoli e nei libri, e nelle due impaginazioni. {#tbl-larga}
+
+:::
+
+## Equazioni
+
+Le equazioni sono numerate per capitolo, come figure e tabelle. L'@eq-varianza è la varianza di un campione di $n$ valori:
+
+$$
+s^2 = \frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2
+$$ {#eq-varianza}
+
+Un riferimento a un'equazione, una figura o una tabella di un altro capitolo funziona allo stesso modo: la @fig-punti-margine, per esempio, è nel capitolo precedente.

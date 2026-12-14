@@ -1,6 +1,6 @@
 # Il template tufte per Quarto
 Domenico Vistocco
-13 dicembre 2026
+14 dicembre 2026
 
 > Questa è la versione Markdown della guida, quella che mostra GitHub. La stessa guida è disponibile anche in [PDF](guida.pdf) e come [pagina web](https://domenicovistocco.github.io/tufte-template/guida.html), dove note e figure compaiono nel margine.
 
@@ -418,7 +418,9 @@ Il PDF viene salvato in `_book/`, insieme alla versione HTML.
 - un’**intestazione** con il titolo del capitolo e il numero di pagina in basso;
 - la **bibliografia**, come ultimo capitolo.
 
-Note a margine, blocchi nel margine, blocchi larghi e citazioni funzionano esattamente come negli articoli.
+Note a margine, blocchi nel margine, blocchi larghi e citazioni funzionano esattamente come negli articoli; nei libri le note a margine sono numerate da 1 in ogni capitolo.
+
+Esempi completi, in inglese e in italiano, sono nella cartella [`examples`](https://github.com/domenicovistocco/tufte-template/tree/main/examples) del repository, con i PDF per lo schermo e per la stampa.
 
 ## Il libro in HTML
 

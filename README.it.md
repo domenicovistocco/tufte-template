@@ -61,6 +61,10 @@ quarto render relazione.qmd --to tufte-html  # solo HTML
 
 `template-it.qmd` è un esempio completo in italiano. Per i libri, vedi il capitolo *Libri* della guida.
 
+## Esempi
+
+La cartella [`examples`](examples) contiene un libro di esempio in inglese e uno in italiano, ciascuno in PDF per lo schermo e per la stampa, con i sorgenti.
+
 ## Documentazione
 
 La guida completa descrive tutte le opzioni, la sintassi per note, figure e blocchi larghi, le citazioni, le lingue, la personalizzazione e la soluzione dei problemi:

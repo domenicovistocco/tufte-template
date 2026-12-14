@@ -1,0 +1,9 @@
+# Prefazione {.unnumbered}
+
+Questo breve libro è un esempio del template tufte per Quarto. È scritto con il template stesso, quindi ogni pagina mostra ciò che il template fa: la colonna di testo stretta, l'ampio margine laterale, le note che stanno accanto alle parole che commentano.[Questa è una nota a margine. In un libro sta sul lato esterno della pagina.]{.note}
+
+Il libro esiste in due versioni, ottenute dagli stessi file. La versione per lo *schermo* tiene il margine a destra in tutte le pagine, il modo più comodo di leggere un PDF su un monitor. La versione per la *stampa* mette il margine sul lato esterno di ogni pagina — a destra nelle pagine dispari e a sinistra in quelle pari — come in un libro stampato, e fa iniziare ogni capitolo su una pagina dispari.
+
+La prima parte mostra come scrivere nel margine: note, figure nel margine e blocchi larghi. La seconda parte spiega come si costruisce un libro: parti, capitoli, appendici, numerazione e le due impaginazioni. L'appendice riporta il file di configurazione di questo libro, che si può copiare per iniziarne uno nuovo.
+
+I sorgenti di questo esempio sono nella cartella `examples/book-it` del repository del template.

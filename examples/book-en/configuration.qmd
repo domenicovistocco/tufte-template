@@ -1,0 +1,39 @@
+# The configuration file
+
+This is the configuration file of this book, `_quarto.yml`. To start a new book, create a project with `quarto create project book`, add the template with `quarto add domenicovistocco/tufte-template`, and adapt this file.
+
+```yaml
+project:
+  type: book
+
+book:
+  title: "A Tufte-style book"
+  subtitle: "An example for the tufte template for Quarto"
+  author: "Domenico Vistocco"
+  date: 2026-12-13
+  chapters:
+    - index.qmd
+    - part: "Writing in the margin"
+      chapters:
+        - sidenotes.qmd
+        - wide.qmd
+    - part: "Building a book"
+      chapters:
+        - structure.qmd
+  appendices:
+    - configuration.qmd
+
+bibliography: bibliography.bib
+lang: en
+number-sections: true
+functions:
+  - note
+  - wideblock
+
+format:
+  tufte-typst:
+    media: screen
+  tufte-html: default
+```
+
+The field `functions` is needed for the PDF: it turns the `.note` and `.wideblock` markup into the corresponding Typst functions. For a book in Italian, use `lang: it`, `date-format: "D MMMM YYYY"` and `papersize: a4`.

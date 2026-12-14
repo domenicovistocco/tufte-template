@@ -58,6 +58,10 @@ quarto render report.qmd --to tufte-html  # HTML only
 
 `template.qmd` (English) and `template-it.qmd` (Italian) are complete examples. For books, see the chapter *Books* of the guide.
 
+## Examples
+
+The [`examples`](examples) folder contains an example book in English and one in Italian, each as a PDF for screen and for print, with their sources.
+
 ## Documentation
 
 The complete user guide covers every option, the markup for notes, figures and wide blocks, citations, languages, customisation and troubleshooting:

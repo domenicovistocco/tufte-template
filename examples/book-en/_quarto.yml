@@ -1,0 +1,31 @@
+project:
+  type: book
+
+book:
+  title: "A Tufte-style book"
+  subtitle: "An example for the tufte template for Quarto"
+  author: "Domenico Vistocco"
+  date: 2026-12-13
+  chapters:
+    - index.qmd
+    - part: "Writing in the margin"
+      chapters:
+        - sidenotes.qmd
+        - wide.qmd
+    - part: "Building a book"
+      chapters:
+        - structure.qmd
+  appendices:
+    - configuration.qmd
+
+bibliography: bibliography.bib
+lang: en
+number-sections: true
+functions:
+  - note
+  - wideblock
+
+format:
+  tufte-typst:
+    media: screen
+  tufte-html: default

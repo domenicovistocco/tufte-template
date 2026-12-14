@@ -1,0 +1,9 @@
+# Preface {.unnumbered}
+
+This short book is an example of the tufte template for Quarto. It is written with the template itself, so every page shows what the template does: the narrow column of text, the wide margin on the side, the notes that sit next to the words they comment on.[This is a sidenote. In a book it stays on the outside of the page.]{.note}
+
+The book comes in two versions, made from the same files. The *screen* version keeps the margin on the right of every page, which is the most comfortable way to read a PDF on a monitor. The *print* version puts the margin on the outside of each page — on the right of right-hand pages and on the left of left-hand pages — as in a printed book, and starts every chapter on a right-hand page.
+
+The first part shows how to write in the margin: sidenotes, margin figures and wide blocks. The second part explains how a book is put together: parts, chapters, appendices, numbering and the two layouts. The appendix contains the configuration file of this book, which can be copied to start a new one.
+
+The sources of this example are in the `examples/book-en` folder of the template's repository.

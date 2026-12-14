@@ -1,6 +1,6 @@
 # The tufte template for Quarto
 Domenico Vistocco
-2026-12-13
+2026-12-14
 
 > This is the Markdown version of the guide, as shown by GitHub. The same guide is also available as a [PDF](guide.pdf) and as a [web page](https://domenicovistocco.github.io/tufte-template/guide.html), where sidenotes and margin figures are shown in the margin.
 
@@ -413,7 +413,9 @@ The PDF is saved in `_book/`, together with the HTML version.
 - a **running header** with the chapter title, and the page number at the foot of the page;
 - the **bibliography**, as the last chapter.
 
-Sidenotes, margin blocks, wide blocks and citations work exactly as in articles.
+Sidenotes, margin blocks, wide blocks and citations work exactly as in articles; in books, sidenotes are numbered from 1 in each chapter.
+
+Complete examples, in English and Italian, are in the [`examples`](https://github.com/domenicovistocco/tufte-template/tree/main/examples) folder of the repository, with their PDFs for screen and print.
 
 ## The HTML book
 

@@ -1,0 +1,47 @@
+# Sidenotes and margin figures
+
+Edward Tufte's books are recognisable at a glance: a generous margin runs along the side of each page, and the margin is full of things — comments, references, small pictures — that the reader can take in without losing the thread of the text. The idea is older than Tufte;[Medieval manuscripts and early printed books are full of glosses written in the margin.]{.note} what his books did was to make it the organising principle of the page.
+
+## Sidenotes
+
+A sidenote is written as a span with the class `note`, right after the word it refers to:
+
+```markdown
+the word[The comment on the word.]{.note}
+```
+
+The note is numbered automatically and placed in the margin, on the same line as its number. Notes are short by nature: a definition, a source, a qualification that would interrupt the sentence if it were written in the text.[Long digressions are better as ordinary footnotes, which go at the foot of the page.]{.note}
+
+Some remarks do not need a number. A note with the argument `numbered: false` sits in the margin without any mark in the text.[An unnumbered note, useful for asides that belong to the whole paragraph.]{.note arguments="numbered: false"}
+
+```markdown
+[An aside.]{.note arguments="numbered: false"}
+```
+
+When several notes fall close to each other, each one is pushed down so that they do not overlap. If the result is not satisfactory, the argument `dy` moves a note up or down by any length, for example `dy: 1cm`.
+
+## Citations
+
+Citations use Quarto's usual syntax. When the book has a bibliography, each citation also appears in the margin, next to the text: for example, Tufte's first book on the subject, @Tufte2001, is cited here, and its reference is printed alongside. The complete list of references is printed at the end of the book.
+
+## Margin figures
+
+A div with the class `note` puts any block in the margin, and the most useful block to put there is a small figure. @fig-margin-dots is a dot plot in the margin: it is small, but a dot plot needs little room to be read.
+
+::: {.note arguments="numbered: false"}
+![A dot plot in the margin.](images/dot-plot.svg){#fig-margin-dots}
+:::
+
+```markdown
+::: {.note arguments="numbered: false"}
+![A dot plot in the margin.](images/dot-plot.svg){#fig-margin-dots}
+:::
+```
+
+Margin figures work well for pictures that support the text without being its main subject: a detail, a small multiple, a comparison. Their captions are set in the same sans-serif type as the notes, and they are numbered with the other figures of the chapter.
+
+Figures that are the main subject of a passage are better in the text column, where they have more room, as @fig-text-dots.
+
+![The same dot plot in the text column.](images/dot-plot.svg){#fig-text-dots width=55%}
+
+The next chapter shows how to give a figure even more room, by letting it spread across the text and the margin together.
