@@ -16,6 +16,8 @@ Un template Quarto che riproduce l'impaginazione dei libri di Edward Tufte — u
 - **Citazioni nel margine**, con la bibliografia completa alla fine
 - Diciture fisse in **inglese o italiano** (`lang: it`), carta A4 o US letter
 - Intestazione e piè di pagina, filigrana per le bozze, indice, sezioni numerate
+- **Libri** (Quarto ≥ 1.9): frontespizio, indice, parti, capitoli, appendici, numerazione per capitolo
+- **Impaginazione per schermo o per stampa** (`media: print`): in stampa i margini si alternano tra pagine pari e dispari
 
 ## Installazione
 
@@ -31,7 +33,7 @@ oppure, per aggiungere i formati a un progetto esistente:
 quarto add domenicovistocco/tufte-template
 ```
 
-Serve Quarto 1.7.19 o successivo. La prima compilazione in PDF richiede una connessione a internet, per scaricare il pacchetto Typst `drafting`.
+Serve Quarto 1.7.19 o successivo (1.9 o successivo per i libri). La prima compilazione in PDF richiede una connessione a internet, per scaricare il pacchetto Typst `drafting`.
 
 ## Uso
 
@@ -57,7 +59,7 @@ quarto render relazione.qmd                  # PDF e HTML
 quarto render relazione.qmd --to tufte-html  # solo HTML
 ```
 
-`template-it.qmd` è un esempio completo in italiano.
+`template-it.qmd` è un esempio completo in italiano. Per i libri, vedi il capitolo *Libri* della guida.
 
 ## Documentazione
 
@@ -68,4 +70,4 @@ La guida completa descrive tutte le opzioni, la sintassi per note, figure e bloc
 
 ## Crediti
 
-Basato su [christopherkenny/tufte](https://github.com/christopherkenny/tufte) di Christopher T. Kenny, che adatta [nogula/tufte-memo](https://github.com/nogula/tufte-memo) di Noah Gula. Questa versione aggiunge il formato HTML, la localizzazione in italiano, `papersize`, `number-sections`, i riquadri di Quarto 1.8, i piè di pagina in testo semplice e alcune correzioni. Licenza MIT: vedi [LICENSE](LICENSE).
+Basato su [christopherkenny/tufte](https://github.com/christopherkenny/tufte) di Christopher T. Kenny, che adatta [nogula/tufte-memo](https://github.com/nogula/tufte-memo) di Noah Gula. Questa versione aggiunge il formato HTML, i libri, l'impaginazione per la stampa, la localizzazione in italiano, `papersize`, `number-sections`, i riquadri di Quarto 1.8, i piè di pagina in testo semplice e alcune correzioni. Licenza MIT: vedi [LICENSE](LICENSE).

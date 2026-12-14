@@ -234,6 +234,11 @@ Takes 2 optional keyword and 1 required argument:
         content
       },
       dy: dy,
+      // drafting places left-margin notes against the paper edge: on the
+      // left (even) pages of the print layout, move them next to the text
+      ..if state("tufte-twoside", false).get() and calc.even(here().page()) {
+        (page-offset-x: 0.85in)
+      } else { (:) },
     ),
   )
 }

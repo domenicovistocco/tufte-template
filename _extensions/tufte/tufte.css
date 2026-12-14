@@ -240,3 +240,24 @@ nav#TOC a.nav-link.active { font-weight: normal; }
 nav#TOC ul { list-style: none; margin-bottom: 0; }
 nav#TOC a { text-decoration: none; }
 nav#TOC { margin-bottom: 1.5rem; }
+
+/* ---------------------------------------------------------------- books */
+/* chapter pages: "Chapter 1" label above an italic title, as in the PDF */
+body.tufte-book:not(.tufte-book-index) .tufte-title-block h1.title {
+  font-family: var(--tufte-serif);
+  font-style: italic;
+  text-transform: none;
+  font-size: calc(var(--tufte-fontsize) * 1.4 * 26 / 11);
+  margin-top: 0.5rem;
+}
+body.tufte-book .tufte-title-block h1.title .chapter-number {
+  display: block;
+  font-family: var(--tufte-sans);
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5em;
+}
+body.tufte-book #quarto-sidebar { font-family: var(--tufte-sans); font-size: 0.8rem; }
+body.tufte-book .quarto-page-breadcrumbs { font-family: var(--tufte-sans); font-size: 0.75rem; }

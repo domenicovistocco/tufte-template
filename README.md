@@ -16,6 +16,8 @@ A Quarto template that reproduces the layout of Edward Tufte's books — a narro
 - **Citations in the margin**, with the full bibliography at the end
 - Fixed strings in **English or Italian** (`lang: it`), A4 or US letter paper
 - Running header and footer, draft watermark, table of contents, numbered sections
+- **Books** (Quarto ≥ 1.9): title page, contents, parts, chapters, appendices, numbering by chapter
+- **Screen or print layout** (`media: print`): in print, margins alternate between left and right pages
 
 ## Installation
 
@@ -31,7 +33,7 @@ or add the formats to an existing project:
 quarto add domenicovistocco/tufte-template
 ```
 
-Requires Quarto 1.7.19 or later. The first PDF render needs an internet connection, to download the Typst package `drafting`.
+Requires Quarto 1.7.19 or later (1.9 or later for books). The first PDF render needs an internet connection, to download the Typst package `drafting`.
 
 ## Usage
 
@@ -54,7 +56,7 @@ quarto render report.qmd                  # PDF and HTML
 quarto render report.qmd --to tufte-html  # HTML only
 ```
 
-`template.qmd` (English) and `template-it.qmd` (Italian) are complete examples.
+`template.qmd` (English) and `template-it.qmd` (Italian) are complete examples. For books, see the chapter *Books* of the guide.
 
 ## Documentation
 
@@ -65,4 +67,4 @@ The complete user guide covers every option, the markup for notes, figures and w
 
 ## Credits
 
-Based on [christopherkenny/tufte](https://github.com/christopherkenny/tufte) by Christopher T. Kenny, which adapts [nogula/tufte-memo](https://github.com/nogula/tufte-memo) by Noah Gula. This version adds the HTML format, Italian localisation, `papersize`, `number-sections`, Quarto 1.8 callouts, plain-text footers and a few fixes. MIT license: see [LICENSE](LICENSE).
+Based on [christopherkenny/tufte](https://github.com/christopherkenny/tufte) by Christopher T. Kenny, which adapts [nogula/tufte-memo](https://github.com/nogula/tufte-memo) by Noah Gula. This version adds the HTML format, books, the print layout, Italian localisation, `papersize`, `number-sections`, Quarto 1.8 callouts, plain-text footers and a few fixes. MIT license: see [LICENSE](LICENSE).

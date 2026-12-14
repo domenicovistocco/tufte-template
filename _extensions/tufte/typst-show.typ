@@ -84,5 +84,14 @@ $endif$
 $if(distribution)$
   distribution: [$distribution$],
 $endif$
+$if(publisher)$
+  publisher: [$publisher$],
+$endif$
+$if(book)$
+  book: true,
+$endif$
+$if(media)$
+  media: "$media$",
+$endif$
   doc,
 )

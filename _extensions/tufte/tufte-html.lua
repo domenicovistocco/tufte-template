@@ -70,9 +70,11 @@ end
 -- Fixed strings, chosen by `lang` (same table as typst-template.typ)
 local strings = {
   en = { draft = "Draft document", watermark = "DRAFT",
-         distribution = "Distribution limited to", references = "References" },
+         distribution = "Distribution limited to", references = "References",
+         chapter = "Chapter", appendix = "Appendix" },
   it = { draft = "Documento in bozza", watermark = "BOZZA",
-         distribution = "Distribuzione riservata a", references = "Bibliografia" },
+         distribution = "Distribuzione riservata a", references = "Bibliografia",
+         chapter = "Capitolo", appendix = "Appendice" },
 }
 local function term(meta, key)
   local lang = meta.lang and pandoc.utils.stringify(meta.lang) or "en"
@@ -108,7 +110,56 @@ local function font_list(v)
   return table.concat(items, ", ")
 end
 
+-- Quarto book projects: each chapter is a separate page. (A single file
+-- with `book: true` is one page, and keeps the article layout in HTML.)
+local function is_book(meta)
+  return meta.book ~= nil and type(meta.book) == "table"
+end
+
+local function is_book_index()
+  local f = quarto.doc.input_file or ""
+  return f:match("index%.qmd$") ~= nil or f:match("index%.md$") ~= nil
+end
+
 local function Meta(meta)
+  if is_book(meta) then
+    -- date and authors only on the first page of the book
+    if not is_book_index() then
+      meta.date = nil
+      meta.author = nil
+      meta.authors = nil
+      meta["by-author"] = nil
+      meta.abstract = nil
+    end
+    -- the sidebar lists the chapters: no table of contents inside each page;
+    -- chapter titles as in the PDF ("Chapter 1" above an italic title)
+    quarto.doc.include_text("in-header", "<style>body.tufte-book nav#TOC{display:none}</style>")
+    quarto.doc.include_text("after-body", [[
+<script>
+document.body.classList.add("tufte-book");
+]] .. (is_book_index() and 'document.body.classList.add("tufte-book-index");' or "") .. [[
+document.querySelectorAll("h1.title").forEach(function (h) {
+  var n = h.querySelector(".chapter-number");
+  if (n) {
+    var num = n.textContent.trim();
+    n.textContent = (/^[0-9]+$/.test(num) ? "]] .. term(meta, "chapter") .. [[ " : "]] .. term(meta, "appendix") .. [[ ") + num;
+    var next = n.nextSibling;
+    if (next && next.nodeType === 3) next.textContent = "";
+  } else {
+    // appendices: Quarto writes "Appendix A — Title" as plain text
+    var m = h.textContent.trim().match(/^(.+ [A-Z]) \u2014 (.+)$/);
+    if (m) {
+      h.innerHTML = "";
+      var label = document.createElement("span");
+      label.className = "chapter-number";
+      label.textContent = m[1];
+      h.appendChild(label);
+      h.appendChild(document.createTextNode(m[2]));
+    }
+  }
+});
+</script>]])
+  end
   -- fonts / size -> CSS custom properties (fall back to the CSS defaults)
   local vars = {}
   local serif = font_list(meta.mainfont)
@@ -166,7 +217,8 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>]])
   end
 
-  -- running header (equivalent of the Typst page header)
+  -- running header (equivalent of the Typst page header); books already
+  -- show their title in the sidebar
   local short = str(meta.shorttitle) or str(meta.title)
   local docnum = str(meta["document-number"])
   local publisher = str(meta.publisher)
@@ -175,7 +227,9 @@ document.addEventListener("DOMContentLoaded", function () {
   header = header .. '<span class="tufte-shorttitle">' .. (short or "")
   if publisher then header = header .. '<br>' .. publisher end
   header = header .. '</span></div>'
-  quarto.doc.include_text("before-body", header)
+  if not is_book(meta) then
+    quarto.doc.include_text("before-body", header)
+  end
 
   -- footer (equivalent of the Typst page footer)
   local parts = {}

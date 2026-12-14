@@ -13,7 +13,7 @@ Lo stesso file `.qmd` può essere compilato in due formati:
 - `tufte-typst`, un PDF composto con Typst;
 - `tufte-html`, una pagina web con la stessa impaginazione.
 
-Il template si basa sull’estensione Quarto di Christopher T. Kenny, che a sua volta adatta il template Typst `tufte-memo` di Noah Gula. Questa versione aggiunge il formato HTML, la localizzazione in italiano, il formato A4 e alcune correzioni (vedi <a href="#sec-crediti" class="quarto-xref">Sezione 10</a>).
+Il template si basa sull’estensione Quarto di Christopher T. Kenny, che a sua volta adatta il template Typst `tufte-memo` di Noah Gula. Questa versione aggiunge il formato HTML, la localizzazione in italiano, il formato A4 e alcune correzioni (vedi <a href="#sec-crediti" class="quarto-xref">Sezione 12</a>).
 
 Le funzioni principali sono:
 
@@ -22,7 +22,9 @@ Le funzioni principali sono:
 - **blocchi larghi**, che occupano insieme la colonna del testo e il margine;
 - **citazioni nel margine**, con la bibliografia completa alla fine;
 - **diciture fisse in inglese o in italiano**, scelte con `lang`;
-- **intestazione e piè di pagina**, con filigrana opzionale per le bozze.
+- **intestazione e piè di pagina**, con filigrana opzionale per le bozze;
+- **libri**, con frontespizio, indice, parti, capitoli e appendici (<a href="#sec-libri" class="quarto-xref">Sezione 6</a>);
+- **un’impaginazione per lo schermo e una per la stampa**: in stampa i margini si alternano tra pagine pari e dispari (<a href="#sec-media" class="quarto-xref">Sezione 7</a>).
 
 Per il design originale si può vedere uno qualsiasi dei libri di Tufte, per esempio Tufte (2001).
 
@@ -30,7 +32,7 @@ Per il design originale si può vedere uno qualsiasi dei libri di Tufte, per ese
 
 ## Requisiti
 
-Serve [Quarto](https://quarto.org) 1.7.19 o successivo; il template è stato provato con Quarto 1.8. Typst è incluso in Quarto, quindi non c’è altro da installare.
+Serve [Quarto](https://quarto.org) 1.7.19 o successivo per gli articoli, e Quarto 1.9 o successivo per i libri. Il template è stato provato con Quarto 1.8 e 1.12. Typst è incluso in Quarto, quindi non c’è altro da installare.
 
 La prima volta che si compila un PDF, Typst scarica il pacchetto `drafting` Jessurun (2023) da Typst Universe: serve quindi una connessione a internet. Il pacchetto viene poi conservato sul computer.
 
@@ -135,6 +137,8 @@ Tabella 1: Opzioni del template.
 | `draft` | Aggiunge “Documento in bozza” al piè di pagina e la filigrana BOZZA. | `draft: true` |
 | `lang` | Lingua delle diciture fisse: `en` (predefinita) o `it`. | `lang: it` |
 | `papersize` | Formato della carta del PDF: `us-letter` (predefinito) o `a4`. | `papersize: a4` |
+| `media` | Impaginazione del PDF: `screen` (predefinita), margine sempre a destra; `print`, margine sul lato esterno di ogni pagina. | vedi <a href="#sec-media" class="quarto-xref">Sezione 7</a> |
+| `book` | Impaginazione da libro per un singolo file (i progetti libro la usano da soli). | vedi <a href="#sec-libri" class="quarto-xref">Sezione 6</a> |
 | `toc`, `toc-title` | Indice dopo il sommario, con il suo titolo. | `toc: true` |
 | `number-sections` | Titoli di sezione numerati. | `number-sections: true` |
 | `mainfont`, `sansfont`, `codefont` | Caratteri per il testo, per titoli e note, e per il codice. | `mainfont: Georgia` |
@@ -316,9 +320,7 @@ I riferimenti incrociati di Quarto funzionano come al solito. Le figure sono num
 Vedi la @fig-larga, la @tbl-opzioni, l'@eq-pitagora e la @sec-figure.
 ```
 
-<span id="eq-pitagora">$$
-a^2 + b^2 = c^2
- \qquad(1)$$</span>
+<span id="eq-pitagora">$$a^2 + b^2 = c^2 \qquad(1)$$</span>
 
 I riferimenti alle sezioni, come <a href="#sec-figure" class="quarto-xref">Sezione 5.5</a>, richiedono `number-sections: true`.
 
@@ -346,6 +348,124 @@ Si può inserire codice grezzo valido per un solo formato. Il codice Typst grezz
 ```
 ````
 
+# Libri
+
+Il template impagina anche libri, in PDF e in HTML, con le stesse note a margine, figure nel margine e blocchi larghi. I libri richiedono Quarto 1.9 o successivo.
+
+## Creare un libro
+
+Un libro Quarto è un progetto: una cartella con un file `_quarto.yml` e un file `.qmd` per ogni capitolo. Per crearne uno e aggiungere il template:
+
+``` bash
+quarto create project book il-mio-libro
+cd il-mio-libro
+quarto add domenicovistocco/tufte-template
+```
+
+Poi modifica `_quarto.yml`:
+
+``` yaml
+project:
+  type: book
+
+book:
+  title: "Il mio libro"
+  subtitle: "Un sottotitolo"
+  author: "Mario Rossi"
+  date: today
+  chapters:
+    - index.qmd
+    - part: "Prima parte"
+      chapters:
+        - introduzione.qmd
+        - metodi.qmd
+    - risultati.qmd
+  appendices:
+    - dati.qmd
+
+bibliography: references.bib
+lang: it
+date-format: "D MMMM YYYY"
+papersize: a4
+functions:
+  - note
+  - wideblock
+
+format:
+  tufte-typst:
+    media: screen
+  tufte-html: default
+```
+
+Ogni capitolo inizia con un titolo di primo livello (`# Introduzione`); il primo file, `index.qmd`, è di solito una prefazione e il suo titolo va segnato come non numerato (`# Prefazione {.unnumbered}`). Compila l’intero libro dalla cartella del progetto:
+
+``` bash
+quarto render                  # PDF e HTML
+quarto render --to tufte-typst # solo PDF
+```
+
+Il PDF viene salvato in `_book/`, insieme alla versione HTML.
+
+## Cosa contiene il PDF
+
+- un **frontespizio** con titolo, sottotitolo, autori, editore e data;
+- l’**indice**, su una pagina a sé;
+- le **pagine iniziali** — frontespizio, indice e capitoli non numerati prima della prima parte o del primo capitolo numerato — numerate in romano (i, ii, iii); il corpo del libro riparte da pagina 1;
+- le **parti**, ognuna su una pagina propria (“Parte I”);
+- i **capitoli**, che iniziano su una pagina nuova, con “Capitolo 1” sopra il titolo in corsivo;
+- le **appendici**, dopo una pagina intitolata “Appendici”, numerate A, B, C;
+- figure, tabelle ed equazioni **numerate per capitolo**: Figura 1.1, Tabella 2.3, (A.1);
+- un’**intestazione** con il titolo del capitolo e il numero di pagina in basso;
+- la **bibliografia**, come ultimo capitolo.
+
+Note a margine, blocchi nel margine, blocchi larghi e citazioni funzionano esattamente come negli articoli.
+
+## Il libro in HTML
+
+La versione HTML è un piccolo sito: una pagina per capitolo, con l’elenco dei capitoli in una barra laterale, una casella di ricerca e i link al capitolo precedente e successivo. I titoli dei capitoli hanno lo stesso stile del PDF, e note e citazioni restano nel margine. Data e autori compaiono solo nella prima pagina.
+
+## Un libro in un solo file
+
+Per un libro breve si può usare anche un singolo file `.qmd`: aggiungi `book: true` all’intestazione, e ogni titolo di primo livello diventa un capitolo. Il PDF ha il frontespizio, l’indice e le pagine dei capitoli descritte sopra; l’HTML resta una pagina unica, con l’impaginazione degli articoli.
+
+``` yaml
+---
+title: Un libro breve
+author: Mario Rossi
+book: true
+number-sections: true
+lang: it
+format:
+  tufte-typst: default
+  tufte-html: default
+functions:
+  - note
+  - wideblock
+---
+```
+
+# Schermo e stampa
+
+L’opzione `media` sceglie tra due impaginazioni del PDF:
+
+- `screen` (predefinita) tiene il margine ampio a destra in tutte le pagine. È la scelta migliore per un PDF da leggere a schermo, dove le pagine si vedono una alla volta.
+- `print` mette il margine ampio sul lato esterno di ogni pagina: a destra nelle pagine dispari e a sinistra in quelle pari, come in un libro stampato. Note a margine, figure nel margine, blocchi larghi, intestazione e numeri di pagina seguono il margine. Nei libri, capitoli e parti iniziano su una pagina dispari, e le pagine pari lasciate bianche restano senza intestazione e numero.
+
+``` yaml
+format:
+  tufte-typst:
+    media: print
+```
+
+L’opzione vale anche per gli articoli. Per avere entrambe le versioni di un libro, compila due volte:
+
+``` bash
+quarto render --to tufte-typst -M media:screen
+quarto render --to tufte-typst -M media:print
+```
+
+L’HTML non è influenzato da `media`.
+
 # Lingua e formato della carta
 
 Le diciture fisse del template seguono `lang`. L’inglese è la lingua predefinita; l’italiano si attiva con `lang: it`:
@@ -364,6 +484,10 @@ Tabella 2: Diciture fisse in inglese e in italiano.
 | Distribution limited to | Distribuzione riservata a |
 | DRAFT (filigrana)       | BOZZA                     |
 | References              | Bibliografia              |
+| Contents                | Indice                    |
+| Chapter 1               | Capitolo 1                |
+| Part I                  | Parte I                   |
+| Appendix A              | Appendice A               |
 
 </div>
 
@@ -393,7 +517,8 @@ Tabella 3: Differenze tra i due formati.
 | Note a piè di pagina `^[…]` | a piè di pagina | in fondo al documento |
 | Citazioni | numero nel testo, riferimento breve nel margine | autore e anno nel testo, riferimento completo nel margine |
 | Intestazione e piè di pagina | su ogni pagina | intestazione sopra il titolo, piè di pagina alla fine |
-| Numeri di pagina, `papersize` | sì | non applicabile |
+| Numeri di pagina, `papersize`, `media` | sì | non applicabile |
+| Libri | un PDF, con frontespizio e indice | una pagina per capitolo, con barra laterale |
 | Blocchi grezzi | solo `{=typst}` | solo `{=html}` |
 | Caratteri | devono essere installati sul computer | quelli del computer di chi legge, con ET Book come carattere web di riserva |
 
@@ -455,6 +580,8 @@ I margini del PDF (1 pollice a sinistra, 3,5 pollici a destra) definiscono la co
 
 **Nel PDF le note si sovrappongono.** Succede quando due note, o una nota e una citazione, cadono sulla stessa riga. Sposta una delle due con `dy` (vedi la sezione sulle note a margine) o sposta la citazione in un’altra frase.
 
+**“pagebreaks are not allowed inside of containers” compilando un libro.** I libri richiedono Quarto 1.9 o successivo: aggiorna Quarto.
+
 **Qualcosa manca in uno dei due formati.** Controlla se è un blocco grezzo: i blocchi `{=typst}` compaiono solo nel PDF e quelli `{=html}` solo in HTML.
 
 **`footer-content` scritto in codice Typst.** Le versioni precedenti del template richiedevano la sintassi Typst, per esempio `` '`[testo]`{=typst}' ``. Funziona ancora, ma ora basta il testo semplice.
@@ -468,19 +595,19 @@ Il template è distribuito con licenza MIT. Si basa su:
 - il pacchetto [drafting](https://typst.app/universe/package/drafting/) di Nathan Jessurun (Jessurun 2023);
 - per la versione HTML, idee da [Tufte CSS](https://edwardtufte.github.io/tufte-css/) e dal suo carattere ET Book.
 
-Rispetto all’estensione originale, questa versione aggiunge il formato HTML, la localizzazione in italiano, il supporto per `papersize`, `number-sections` e per i riquadri di Quarto 1.8, e `footer-content` e `distribution` in testo semplice.
+Rispetto all’estensione originale, questa versione aggiunge il formato HTML, i libri, l’impaginazione per la stampa, la localizzazione in italiano, il supporto per `papersize`, `number-sections` e per i riquadri delle versioni recenti di Quarto, `footer-content` e `distribution` in testo semplice, e alcune correzioni.
 
-<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 
 <div id="ref-Jessurun2023" class="csl-entry">
 
-Jessurun, Nathan. 2023. «drafting 0.2.0». 2023. <https://typst.app/universe/package/drafting/>.
+Jessurun, Nathan. 2023. «drafting 0.2.0». <https://typst.app/universe/package/drafting/>.
 
 </div>
 
 <div id="ref-Tufte2001" class="csl-entry">
 
-Tufte, Edward R. 2001. *Visual Display of Quantitative Information*. Second. Chesire, Connecticut: Graphics Press.
+Tufte, Edward R. 2001. *Visual Display of Quantitative Information*. Second. Graphics Press.
 
 </div>
 

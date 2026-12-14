@@ -13,7 +13,7 @@ The same `.qmd` file can be rendered in two formats:
 - `tufte-typst`, a PDF typeset with Typst;
 - `tufte-html`, a web page with the same layout.
 
-The template is based on the Quarto extension by Christopher T. Kenny, which in turn adapts the Typst template `tufte-memo` by Noah Gula. This version adds the HTML format, Italian localisation, A4 paper support and a few fixes (see <a href="#sec-credits" class="quarto-xref">Section 10</a>).
+The template is based on the Quarto extension by Christopher T. Kenny, which in turn adapts the Typst template `tufte-memo` by Noah Gula. This version adds the HTML format, Italian localisation, A4 paper support and a few fixes (see <a href="#sec-credits" class="quarto-xref">Section 12</a>).
 
 The main features are:
 
@@ -22,7 +22,9 @@ The main features are:
 - **wide blocks**, which span the text column and the margin together;
 - **citations in the margin**, with the full bibliography at the end;
 - **fixed strings in English or Italian**, chosen with `lang`;
-- **a running header and footer**, with optional draft watermark.
+- **a running header and footer**, with optional draft watermark;
+- **books**, with title page, contents, parts, chapters and appendices (<a href="#sec-books" class="quarto-xref">Section 6</a>);
+- **a screen and a print layout**: in print, margins alternate between left and right pages (<a href="#sec-media" class="quarto-xref">Section 7</a>).
 
 For the original design, see any of Tufte’s books, such as Tufte (2001).
 
@@ -30,7 +32,7 @@ For the original design, see any of Tufte’s books, such as Tufte (2001).
 
 ## Requirements
 
-You need [Quarto](https://quarto.org) 1.7.19 or later; the template has been tested with Quarto 1.8. Typst is bundled with Quarto, so nothing else has to be installed.
+You need [Quarto](https://quarto.org) 1.7.19 or later for articles, and Quarto 1.9 or later for books. The template has been tested with Quarto 1.8 and 1.12. Typst is bundled with Quarto, so nothing else has to be installed.
 
 The first time you render a PDF, Typst downloads the `drafting` package Jessurun (2023) from Typst Universe, so you need an internet connection. The package is then cached on your computer.
 
@@ -132,6 +134,8 @@ Table 1: Options of the template.
 | `draft` | Adds “Draft document” to the footer and a DRAFT watermark. | `draft: true` |
 | `lang` | Language of the fixed strings: `en` (default) or `it`. | `lang: it` |
 | `papersize` | Paper size of the PDF: `us-letter` (default) or `a4`. | `papersize: a4` |
+| `media` | PDF layout: `screen` (default), margin always on the right; `print`, margin on the outside of each page. | see <a href="#sec-media" class="quarto-xref">Section 7</a> |
+| `book` | Book layout for a single file (book projects use it automatically). | see <a href="#sec-books" class="quarto-xref">Section 6</a> |
 | `toc` | Table of contents after the abstract. | `toc: true` |
 | `number-sections` | Numbered section titles. | `number-sections: true` |
 | `mainfont`, `sansfont`, `codefont` | Fonts for text, titles and notes, and code. | `mainfont: Georgia` |
@@ -313,9 +317,7 @@ Quarto cross-references work as usual. Figures are numbered 1, 2, 3; tables are 
 See @fig-wide, @tbl-options, @eq-pythagoras and @sec-figures.
 ```
 
-<span id="eq-pythagoras">$$
-a^2 + b^2 = c^2
- \qquad(1)$$</span>
+<span id="eq-pythagoras">$$a^2 + b^2 = c^2 \qquad(1)$$</span>
 
 Section references, such as <a href="#sec-figures" class="quarto-xref">Section 5.5</a>, need `number-sections: true`.
 
@@ -343,6 +345,121 @@ You can insert raw code for one format only. Raw Typst is ignored in HTML and ra
 ```
 ````
 
+# Books
+
+The template can also typeset books, in PDF and HTML, with the same sidenotes, margin figures and wide blocks. Books need Quarto 1.9 or later.
+
+## Creating a book
+
+A Quarto book is a project: a folder with a `_quarto.yml` file and one `.qmd` file per chapter. To create one and add the template:
+
+``` bash
+quarto create project book my-book
+cd my-book
+quarto add domenicovistocco/tufte-template
+```
+
+Then edit `_quarto.yml`:
+
+``` yaml
+project:
+  type: book
+
+book:
+  title: "My book"
+  subtitle: "A subtitle"
+  author: "Jane Doe"
+  date: today
+  chapters:
+    - index.qmd
+    - part: "First part"
+      chapters:
+        - intro.qmd
+        - methods.qmd
+    - results.qmd
+  appendices:
+    - data.qmd
+
+bibliography: references.bib
+lang: en
+functions:
+  - note
+  - wideblock
+
+format:
+  tufte-typst:
+    media: screen
+  tufte-html: default
+```
+
+Each chapter file starts with a level-1 title (`# Introduction`); the first file, `index.qmd`, is usually a preface and its title is marked as unnumbered (`# Preface {.unnumbered}`). Render the whole book from the project folder:
+
+``` bash
+quarto render                  # PDF and HTML
+quarto render --to tufte-typst # PDF only
+```
+
+The PDF is saved in `_book/`, together with the HTML version.
+
+## What the PDF contains
+
+- a **title page** with title, subtitle, authors, publisher and date;
+- the **contents**, on a page of its own;
+- the **front matter** — the title page, the contents and the unnumbered chapters before the first part or numbered chapter — numbered with roman numerals (i, ii, iii); the main matter starts again from page 1;
+- **parts**, each on its own page (“Part I”);
+- **chapters** opening on a new page, with “Chapter 1” above the title in italics;
+- **appendices**, after a page titled “Appendices”, numbered A, B, C;
+- figures, tables and equations **numbered by chapter**: Figure 1.1, Table 2.3, (A.1);
+- a **running header** with the chapter title, and the page number at the foot of the page;
+- the **bibliography**, as the last chapter.
+
+Sidenotes, margin blocks, wide blocks and citations work exactly as in articles.
+
+## The HTML book
+
+The HTML version is a small website: one page per chapter, with the list of chapters in a sidebar, a search box and links to the previous and next chapter. Chapter titles have the same style as in the PDF, and notes and citations stay in the margin. The date and the authors are shown only on the first page.
+
+## A book in a single file
+
+For a short book you can also use a single `.qmd` file: add `book: true` to its header, and each level-1 title becomes a chapter. The PDF gets the title page, the contents and the chapter pages described above; the HTML stays a single page, with the article layout.
+
+``` yaml
+---
+title: A short book
+author: Jane Doe
+book: true
+number-sections: true
+format:
+  tufte-typst: default
+  tufte-html: default
+functions:
+  - note
+  - wideblock
+---
+```
+
+# Screen and print
+
+The option `media` chooses between two layouts of the PDF:
+
+- `screen` (the default) keeps the wide margin on the right of every page. It is the best choice for a PDF read on a screen, where pages are seen one at a time.
+- `print` puts the wide margin on the outside of each page: on the right of odd (right-hand) pages and on the left of even (left-hand) pages, as in a printed book. Sidenotes, margin figures, wide blocks, the running header and the page numbers follow the margin. In books, chapters and parts open on a right-hand page, and blank left-hand pages are left without header and page number.
+
+``` yaml
+format:
+  tufte-typst:
+    media: print
+```
+
+The option works for articles too. To produce both versions of a book, render twice:
+
+``` bash
+quarto render --to tufte-typst -M media:screen
+quarto render --to tufte-typst -M media:print
+```
+
+The HTML output is not affected by `media`.
+
 # Language and paper size
 
 The fixed strings of the template follow `lang`. English is the default; Italian is available with `lang: it`:
@@ -361,6 +478,10 @@ Table 2: Fixed strings in English and Italian.
 | Distribution limited to | Distribuzione riservata a |
 | DRAFT (watermark)       | BOZZA                     |
 | References              | Bibliografia              |
+| Contents                | Indice                    |
+| Chapter 1               | Capitolo 1                |
+| Part I                  | Parte I                   |
+| Appendix A              | Appendice A               |
 
 </div>
 
@@ -390,7 +511,8 @@ Table 3: Differences between the two formats.
 | Footnotes `^[…]` | foot of the page | end of the document |
 | Citations | number in the text, short reference in the margin | author and year in the text, full reference in the margin |
 | Header and footer | on every page | header above the title, footer at the end |
-| Page numbers, `papersize` | yes | not applicable |
+| Page numbers, `papersize`, `media` | yes | not applicable |
+| Books | one PDF, with title page and contents | one page per chapter, with a sidebar |
 | Raw blocks | `{=typst}` only | `{=html}` only |
 | Fonts | must be installed on the computer | taken from the reader’s computer, with ET Book as a web font fallback |
 
@@ -452,6 +574,8 @@ The PDF margins (1 inch on the left, 3.5 inches on the right) define the text co
 
 **Notes overlap in the PDF.** This can happen when two notes, or a note and a citation, fall on the same line. Move one of them with `dy` (see the section on sidenotes), or move the citation to another sentence.
 
+**“pagebreaks are not allowed inside of containers” when rendering a book.** Books need Quarto 1.9 or later: update Quarto.
+
 **Something is missing in one format.** Check whether it is a raw block: `{=typst}` blocks only appear in the PDF and `{=html}` blocks only in HTML.
 
 **`footer-content` written as Typst code.** Older versions of the template required Typst syntax such as `` '`[text]`{=typst}' ``. This still works, but plain text is now enough.
@@ -465,19 +589,19 @@ The template is distributed under the MIT license. It builds on:
 - the [drafting](https://typst.app/universe/package/drafting/) package by Nathan Jessurun (Jessurun 2023);
 - for the HTML version, ideas from [Tufte CSS](https://edwardtufte.github.io/tufte-css/) and its ET Book typeface.
 
-Compared with the original extension, this version adds the HTML format, the Italian localisation, support for `papersize`, `number-sections` and Quarto 1.8 callouts, and plain-text `footer-content` and `distribution`.
+Compared with the original extension, this version adds the HTML format, books, the print layout, the Italian localisation, support for `papersize`, `number-sections` and recent Quarto callouts, plain-text `footer-content` and `distribution`, and a few fixes.
 
-<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 
 <div id="ref-Jessurun2023" class="csl-entry">
 
-Jessurun, Nathan. 2023. “Drafting 0.2.0.” 2023. <https://typst.app/universe/package/drafting/>.
+Jessurun, Nathan. 2023. “Drafting 0.2.0.” <https://typst.app/universe/package/drafting/>.
 
 </div>
 
 <div id="ref-Tufte2001" class="csl-entry">
 
-Tufte, Edward R. 2001. *Visual Display of Quantitative Information*. Second. Chesire, Connecticut: Graphics Press.
+Tufte, Edward R. 2001. *Visual Display of Quantitative Information*. Second. Graphics Press.
 
 </div>
 
