@@ -193,7 +193,7 @@
 
 
 // pandoc handling
-// fonts: the lists in _extension.yml, or the document's own
+// fonts: the document's own, or the defaults (as in typst-template.typ)
 $if(sansfont)$
   #let sansfont = ($for(sansfont)$"$sansfont$",$endfor$)
 $else$
@@ -202,7 +202,7 @@ $endif$
 $if(mainfont)$
   #let tufte-mainfont = ($for(mainfont)$"$mainfont$",$endfor$)
 $else$
-  #let tufte-mainfont = ("Lucida Bright", "New CM", "Linux Libertine")
+  #let tufte-mainfont = ("Lucida Bright", "Libertinus Serif")
 $endif$
 
 /* Sidenotes
@@ -213,6 +213,7 @@ Takes 2 optional keyword and 1 required argument:
   - `content: content` The content of the note.
 */
 #let notecounter = counter("notecounter")
+
 #let note(dy: -2em, numbered: true, content) = context {
   // the number this note will get (the step below takes effect after
   // this context, so the counter still holds the previous value here)
@@ -240,11 +241,6 @@ Takes 2 optional keyword and 1 required argument:
         content
       },
       dy: dy,
-      // drafting places left-margin notes against the paper edge: on the
-      // left (even) pages of the print layout, move them next to the text
-      ..if state("tufte-twoside", false).get() and calc.even(here().page()) {
-        (page-offset-x: 0.85in)
-      } else { (:) },
     ),
   )
 }

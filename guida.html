@@ -2353,7 +2353,7 @@ src: url(data:font/woff;base64,d09GRgABAAAAALE0ABEAAAABFQAAAQAAAAAAAAAAAAAAAAAAA
 font-weight: bold; font-style: normal; font-display: swap;
 }
 :root {
---tufte-serif-fallback: "Lucida Bright", "ET Book", "New CM", "Linux Libertine", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+--tufte-serif-fallback: "Lucida Bright", "ET Book", "Libertinus Serif", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
 --tufte-sans-fallback: "Gill Sans MT", "Gill Sans", "TeX Gyre Heros", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 --tufte-mono-fallback: "Lucida Console", Menlo, Consolas, "DejaVu Sans Mono", monospace;
 --tufte-serif: var(--tufte-serif-fallback);
@@ -3273,12 +3273,45 @@ Tabella III. Differenze tra i due formati.
 <h1 data-number="10"><span class="header-section-number">10</span> Personalizzazione</h1>
 <section id="caratteri" class="level2" data-number="10.1">
 <h2 data-number="10.1" data-anchor-id="caratteri"><span class="header-section-number">10.1</span> Caratteri</h2>
-<p>I caratteri predefiniti sono Lucida Bright per il testo, Gill Sans MT o Gill Sans per titoli, didascalie e note, e Lucida Console o Menlo per il codice, con alternative libere quando non sono installati. Gli elenchi sono in <code>_extensions/tufte/_extension.yml</code>. I caratteri si cambiano con:</p>
+<p>Il template usa tre caratteri: uno per il testo (<code>mainfont</code>), uno senza grazie per titoli, didascalie e note (<code>sansfont</code>) e uno per il codice (<code>codefont</code>). Per ciascuno il predefinito è un elenco, e il PDF usa il primo carattere dell’elenco che è installato:</p>
+<div id="tbl-caratteri" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-caratteri-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella IV. Caratteri predefiniti.
+</figcaption>
+<div aria-describedby="tbl-caratteri-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Opzione</th>
+<th>Caratteri predefiniti, in ordine</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>mainfont</code></td>
+<td>Lucida Bright, Libertinus Serif</td>
+</tr>
+<tr class="even">
+<td><code>sansfont</code></td>
+<td>Gill Sans MT, Gill Sans, TeX Gyre Heros, Noto Sans</td>
+</tr>
+<tr class="odd">
+<td><code>codefont</code></td>
+<td>Lucida Console, Menlo, DejaVu Sans Mono</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Libertinus Serif e DejaVu Sans Mono sono inclusi in Typst, quindi il PDF ha sempre un carattere per il testo e uno per il codice. Per scegliere i tuoi caratteri, indicali nell’intestazione del documento:</p>
 <pre class="yaml"><code>mainfont: &quot;Libertinus Serif&quot;
 sansfont: &quot;Source Sans 3&quot;
 codefont: &quot;JetBrains Mono&quot;
 fontsize: 11pt</code></pre>
-<p>I caratteri indicati nel documento hanno la precedenza, e gli elenchi del template restano come riserva per i caratteri che mancano a quello scelto. Per il PDF i caratteri devono essere installati sul computer che compila il documento; Typst stampa un avviso per ogni carattere mancante e usa il successivo dell’elenco. In HTML i caratteri sono quelli installati sul computer di chi legge; se manca Lucida Bright il template scarica ET Book, il carattere disegnato per i libri di Tufte.</p>
+<p>Un carattere indicato nel documento sostituisce l’elenco del template per quel ruolo. Puoi anche indicare un elenco, per avere caratteri di riserva tuoi, per esempio <code>mainfont: [&quot;Minion Pro&quot;, &quot;Libertinus Serif&quot;]</code>. Per il PDF i caratteri devono essere installati sul computer che compila il documento; il comando <code>quarto typst fonts</code> elenca i caratteri che Typst vede, con i nomi da usare. In HTML si usano gli stessi caratteri se chi legge li ha installati; se manca il carattere del testo, il template scarica ET Book, il carattere disegnato per i libri di Tufte.</p>
+<p>Durante la compilazione del PDF Typst può stampare <code>warning: unknown font family</code> seguito dal nome di un carattere. L’avviso è innocuo: significa che un carattere dell’elenco non è installato, e Typst usa il successivo. Con gli elenchi predefiniti è normale sui computer senza Lucida o Gill Sans; scompare quando indichi caratteri installati.</p>
 </section>
 <section id="impaginazione-e-colori-in-html" class="level2" data-number="10.2">
 <h2 data-number="10.2" data-anchor-id="impaginazione-e-colori-in-html"><span class="header-section-number">10.2</span> Impaginazione e colori in HTML</h2>
@@ -3304,7 +3337,7 @@ fontsize: 11pt</code></pre>
 </section>
 <section id="risoluzione-dei-problemi" class="level1" data-number="11">
 <h1 data-number="11"><span class="header-section-number">11</span> Risoluzione dei problemi</h1>
-<p><strong>Typst stampa “unknown font family”.</strong> Un carattere dell’elenco non è installato. L’avviso è innocuo: Typst usa il carattere successivo. Installa il carattere oppure imposta <code>mainfont</code>, <code>sansfont</code> o <code>codefont</code> (vedi la sezione sui caratteri).</p>
+<p><strong>Typst stampa “unknown font family”.</strong> Un carattere dell’elenco non è installato. L’avviso è innocuo: Typst usa il carattere successivo. Per toglierlo, imposta <code>mainfont</code>, <code>sansfont</code> e <code>codefont</code> con caratteri installati (vedi la sezione sui caratteri).</p>
 <p><strong>La prima compilazione del PDF fallisce senza internet.</strong> Typst deve scaricare una volta il pacchetto <code>drafting</code>. Collegati e compila di nuovo.</p>
 <p><strong>Nel PDF le note compaiono nel testo invece che nel margine.</strong> Manca il campo <code>functions</code> con <code>note</code> e <code>wideblock</code> nell’intestazione YAML.</p>
 <p><strong>Nel PDF le note si sovrappongono.</strong> Succede quando due note, o una nota e una citazione, cadono sulla stessa riga. Sposta una delle due con <code>dy</code> (vedi la sezione sulle note a margine) o sposta la citazione in un’altra frase.</p>

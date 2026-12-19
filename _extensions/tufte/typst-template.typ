@@ -100,9 +100,10 @@
   paper: "us-letter",
   lang: "en",
   region: "US",
-  // defaults: the same lists as in _extension.yml (used only when the
-  // document sets no mainfont / codefont / sansfont)
-  font: ("Lucida Bright", "New CM", "Linux Libertine"),
+  // Default fonts, used when the document sets no mainfont / codefont /
+  // sansfont. A font set in the document replaces the whole list.
+  // Libertinus Serif is bundled with Typst, so it is always available.
+  font: ("Lucida Bright", "Libertinus Serif"),
   fontsize: 11pt,
   codefont: ("Lucida Console", "Menlo", "DejaVu Sans Mono"),
   sansfont: ("Gill Sans MT", "Gill Sans", "TeX Gyre Heros", "Noto Sans"),
@@ -561,8 +562,13 @@
     set-margin-note-defaults(
       stroke: none,
       side: auto,
+      // drafting puts left-page notes against the paper edge; a constant
+      // offset moves every note 0.85in to the right, and the inside margin
+      // is reduced by the same amount so that right-page notes stay where
+      // they are. Nothing depends on the page, so the layout converges.
       margin-outside: 2.35in,
-      margin-inside: 1.35in,
+      margin-inside: 0.5in,
+      page-offset-x: 0.85in,
     )
   } else {
     set-margin-note-defaults(

@@ -61,6 +61,18 @@ quarto render relazione.qmd --to tufte-html  # solo HTML
 
 `template-it.qmd` è un esempio completo in italiano. Per i libri, vedi il capitolo *Libri* della guida.
 
+## Caratteri
+
+Il PDF usa Lucida Bright per il testo, Gill Sans per titoli e note e Lucida Console per il codice, con alternative quando mancano (gli elenchi completi sono nella guida). Per scegliere i tuoi, indicali nell'intestazione del documento; ciascuno sostituisce quello predefinito:
+
+```yaml
+mainfont: "Libertinus Serif"
+sansfont: "Source Sans 3"
+codefont: "JetBrains Mono"
+```
+
+`quarto typst fonts` elenca i caratteri installati che Typst può usare. Avvisi come `unknown font family: lucida bright` sono innocui: Typst usa semplicemente il carattere successivo dell'elenco.
+
 ## Esempi
 
 La cartella [`examples`](examples) contiene un articolo e un libro di esempio, in inglese e in italiano, ciascuno in PDF per lo schermo, in PDF per la stampa e come pagina web, con i sorgenti.

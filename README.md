@@ -58,6 +58,18 @@ quarto render report.qmd --to tufte-html  # HTML only
 
 `template.qmd` (English) and `template-it.qmd` (Italian) are complete examples. For books, see the chapter *Books* of the guide.
 
+## Fonts
+
+The PDF uses Lucida Bright for the text, Gill Sans for titles and notes and Lucida Console for code, with alternatives when they are missing (see the guide for the full lists). To choose your own, set them in the document header; each replaces the template's default:
+
+```yaml
+mainfont: "Libertinus Serif"
+sansfont: "Source Sans 3"
+codefont: "JetBrains Mono"
+```
+
+`quarto typst fonts` lists the installed fonts that Typst can use. Warnings such as `unknown font family: lucida bright` are harmless: Typst simply uses the next font of the list.
+
 ## Examples
 
 The [`examples`](examples) folder contains an example article and an example book, in English and in Italian, each as a PDF for screen, a PDF for print and a web page, with their sources.

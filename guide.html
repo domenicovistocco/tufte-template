@@ -2354,7 +2354,7 @@ src: url(data:font/woff;base64,d09GRgABAAAAALE0ABEAAAABFQAAAQAAAAAAAAAAAAAAAAAAA
 font-weight: bold; font-style: normal; font-display: swap;
 }
 :root {
---tufte-serif-fallback: "Lucida Bright", "ET Book", "New CM", "Linux Libertine", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+--tufte-serif-fallback: "Lucida Bright", "ET Book", "Libertinus Serif", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
 --tufte-sans-fallback: "Gill Sans MT", "Gill Sans", "TeX Gyre Heros", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 --tufte-mono-fallback: "Lucida Console", Menlo, Consolas, "DejaVu Sans Mono", monospace;
 --tufte-serif: var(--tufte-serif-fallback);
@@ -3268,12 +3268,45 @@ Table III. Differences between the two formats.
 <h1 data-number="10"><span class="header-section-number">10</span> Customisation</h1>
 <section id="fonts" class="level2" data-number="10.1">
 <h2 data-number="10.1" data-anchor-id="fonts"><span class="header-section-number">10.1</span> Fonts</h2>
-<p>The default fonts are Lucida Bright for the text, Gill Sans MT or Gill Sans for titles, captions and notes, and Lucida Console or Menlo for code, with free alternatives when they are not installed. The lists are in <code>_extensions/tufte/_extension.yml</code>. Change the fonts with:</p>
+<p>The template uses three fonts: one for the text (<code>mainfont</code>), a sans-serif one for titles, captions and notes (<code>sansfont</code>), and one for code (<code>codefont</code>). By default each is a list, and the PDF uses the first font of the list that is installed:</p>
+<div id="tbl-fonts" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fonts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table IV. Default fonts.
+</figcaption>
+<div aria-describedby="tbl-fonts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Default fonts, in order</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>mainfont</code></td>
+<td>Lucida Bright, Libertinus Serif</td>
+</tr>
+<tr class="even">
+<td><code>sansfont</code></td>
+<td>Gill Sans MT, Gill Sans, TeX Gyre Heros, Noto Sans</td>
+</tr>
+<tr class="odd">
+<td><code>codefont</code></td>
+<td>Lucida Console, Menlo, DejaVu Sans Mono</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Libertinus Serif and DejaVu Sans Mono are bundled with Typst, so the PDF always has a font for the text and for code. To choose your own fonts, set them in the header of the document:</p>
 <pre class="yaml"><code>mainfont: &quot;Libertinus Serif&quot;
 sansfont: &quot;Source Sans 3&quot;
 codefont: &quot;JetBrains Mono&quot;
 fontsize: 11pt</code></pre>
-<p>The fonts set in the document come first, and the template’s lists remain as fallbacks for characters the chosen font lacks. For the PDF the fonts must be installed on the computer that renders the document; Typst prints a warning for each missing font and uses the next one in the list. In HTML the fonts are those installed on the reader’s computer; when Lucida Bright is missing the template downloads ET Book, the typeface designed for Tufte’s books.</p>
+<p>A font set in the document replaces the template’s list for that role. You can also give a list, to have fallbacks of your own, for example <code>mainfont: [&quot;Minion Pro&quot;, &quot;Libertinus Serif&quot;]</code>. For the PDF the fonts must be installed on the computer that renders the document; the command <code>quarto typst fonts</code> lists the fonts that Typst can see, with the names to use. In HTML the same fonts are used if the reader has them installed; when the text font is missing the template downloads ET Book, the typeface designed for Tufte’s books.</p>
+<p>While rendering a PDF, Typst may print <code>warning: unknown font family</code> followed by a font name. The warning is harmless: it means that a font of the list is not installed, and Typst uses the next one. With the default lists it is normal on computers without Lucida or Gill Sans; it disappears when you set fonts that are installed.</p>
 </section>
 <section id="html-layout-and-colours" class="level2" data-number="10.2">
 <h2 data-number="10.2" data-anchor-id="html-layout-and-colours"><span class="header-section-number">10.2</span> HTML layout and colours</h2>
@@ -3299,7 +3332,7 @@ fontsize: 11pt</code></pre>
 </section>
 <section id="troubleshooting" class="level1" data-number="11">
 <h1 data-number="11"><span class="header-section-number">11</span> Troubleshooting</h1>
-<p><strong>Typst prints “unknown font family”.</strong> A font in the list is not installed. The warning is harmless: Typst uses the next font. Install the font or set <code>mainfont</code>, <code>sansfont</code> or <code>codefont</code> (see the section on fonts).</p>
+<p><strong>Typst prints “unknown font family”.</strong> A font of the list is not installed. The warning is harmless: Typst uses the next font. To remove it, set <code>mainfont</code>, <code>sansfont</code> and <code>codefont</code> to fonts that are installed (see the section on fonts).</p>
 <p><strong>The first PDF render fails without internet.</strong> Typst needs to download the <code>drafting</code> package once. Connect and render again.</p>
 <p><strong>Notes appear in the text of the PDF instead of the margin.</strong> The <code>functions</code> field with <code>note</code> and <code>wideblock</code> is missing from the YAML header.</p>
 <p><strong>Notes overlap in the PDF.</strong> This can happen when two notes, or a note and a citation, fall on the same line. Move one of them with <code>dy</code> (see the section on sidenotes), or move the citation to another sentence.</p>

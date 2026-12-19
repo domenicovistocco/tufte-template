@@ -1,3 +1,7 @@
+// Ordinary footnotes (^[...]) are typeset at the foot of the page, outside
+// the document, and take only top-level settings: give them the main font.
+#set text(font: tufte-mainfont)
+
 #show: doc => tufte(
 $if(title)$
   title: [$title$],

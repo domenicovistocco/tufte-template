@@ -534,7 +534,17 @@ The two formats aim at the same result, but a page and a web page are different 
 
 ## Fonts
 
-The default fonts are Lucida Bright for the text, Gill Sans MT or Gill Sans for titles, captions and notes, and Lucida Console or Menlo for code, with free alternatives when they are not installed. The lists are in `_extensions/tufte/_extension.yml`. Change the fonts with:
+The template uses three fonts: one for the text (`mainfont`), a sans-serif one for titles, captions and notes (`sansfont`), and one for code (`codefont`). By default each is a list, and the PDF uses the first font of the list that is installed:
+
+| Option | Default fonts, in order |
+|---|---|
+| `mainfont` | Lucida Bright, Libertinus Serif |
+| `sansfont` | Gill Sans MT, Gill Sans, TeX Gyre Heros, Noto Sans |
+| `codefont` | Lucida Console, Menlo, DejaVu Sans Mono |
+
+: Default fonts. {#tbl-fonts}
+
+Libertinus Serif and DejaVu Sans Mono are bundled with Typst, so the PDF always has a font for the text and for code. To choose your own fonts, set them in the header of the document:
 
 ```yaml
 mainfont: "Libertinus Serif"
@@ -543,7 +553,9 @@ codefont: "JetBrains Mono"
 fontsize: 11pt
 ```
 
-The fonts set in the document come first, and the template's lists remain as fallbacks for characters the chosen font lacks. For the PDF the fonts must be installed on the computer that renders the document; Typst prints a warning for each missing font and uses the next one in the list. In HTML the fonts are those installed on the reader's computer; when Lucida Bright is missing the template downloads ET Book, the typeface designed for Tufte's books.
+A font set in the document replaces the template's list for that role. You can also give a list, to have fallbacks of your own, for example `mainfont: ["Minion Pro", "Libertinus Serif"]`. For the PDF the fonts must be installed on the computer that renders the document; the command `quarto typst fonts` lists the fonts that Typst can see, with the names to use. In HTML the same fonts are used if the reader has them installed; when the text font is missing the template downloads ET Book, the typeface designed for Tufte's books.
+
+While rendering a PDF, Typst may print `warning: unknown font family` followed by a font name. The warning is harmless: it means that a font of the list is not installed, and Typst uses the next one. With the default lists it is normal on computers without Lucida or Gill Sans; it disappears when you set fonts that are installed.
 
 ## HTML layout and colours
 
@@ -578,7 +590,7 @@ The PDF margins (1 inch on the left, 3.5 inches on the right) define the text co
 
 # Troubleshooting
 
-**Typst prints "unknown font family".** A font in the list is not installed. The warning is harmless: Typst uses the next font. Install the font or set `mainfont`, `sansfont` or `codefont` (see the section on fonts).
+**Typst prints "unknown font family".** A font of the list is not installed. The warning is harmless: Typst uses the next font. To remove it, set `mainfont`, `sansfont` and `codefont` to fonts that are installed (see the section on fonts).
 
 **The first PDF render fails without internet.** Typst needs to download the `drafting` package once. Connect and render again.
 

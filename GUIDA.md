@@ -530,7 +530,21 @@ Tabella 3: Differenze tra i due formati.
 
 ## Caratteri
 
-I caratteri predefiniti sono Lucida Bright per il testo, Gill Sans MT o Gill Sans per titoli, didascalie e note, e Lucida Console o Menlo per il codice, con alternative libere quando non sono installati. Gli elenchi sono in `_extensions/tufte/_extension.yml`. I caratteri si cambiano con:
+Il template usa tre caratteri: uno per il testo (`mainfont`), uno senza grazie per titoli, didascalie e note (`sansfont`) e uno per il codice (`codefont`). Per ciascuno il predefinito è un elenco, e il PDF usa il primo carattere dell’elenco che è installato:
+
+<div id="tbl-caratteri">
+
+Tabella 4: Caratteri predefiniti.
+
+| Opzione    | Caratteri predefiniti, in ordine                   |
+|------------|----------------------------------------------------|
+| `mainfont` | Lucida Bright, Libertinus Serif                    |
+| `sansfont` | Gill Sans MT, Gill Sans, TeX Gyre Heros, Noto Sans |
+| `codefont` | Lucida Console, Menlo, DejaVu Sans Mono            |
+
+</div>
+
+Libertinus Serif e DejaVu Sans Mono sono inclusi in Typst, quindi il PDF ha sempre un carattere per il testo e uno per il codice. Per scegliere i tuoi caratteri, indicali nell’intestazione del documento:
 
 ``` yaml
 mainfont: "Libertinus Serif"
@@ -539,7 +553,9 @@ codefont: "JetBrains Mono"
 fontsize: 11pt
 ```
 
-I caratteri indicati nel documento hanno la precedenza, e gli elenchi del template restano come riserva per i caratteri che mancano a quello scelto. Per il PDF i caratteri devono essere installati sul computer che compila il documento; Typst stampa un avviso per ogni carattere mancante e usa il successivo dell’elenco. In HTML i caratteri sono quelli installati sul computer di chi legge; se manca Lucida Bright il template scarica ET Book, il carattere disegnato per i libri di Tufte.
+Un carattere indicato nel documento sostituisce l’elenco del template per quel ruolo. Puoi anche indicare un elenco, per avere caratteri di riserva tuoi, per esempio `mainfont: ["Minion Pro", "Libertinus Serif"]`. Per il PDF i caratteri devono essere installati sul computer che compila il documento; il comando `quarto typst fonts` elenca i caratteri che Typst vede, con i nomi da usare. In HTML si usano gli stessi caratteri se chi legge li ha installati; se manca il carattere del testo, il template scarica ET Book, il carattere disegnato per i libri di Tufte.
+
+Durante la compilazione del PDF Typst può stampare `warning: unknown font family` seguito dal nome di un carattere. L’avviso è innocuo: significa che un carattere dell’elenco non è installato, e Typst usa il successivo. Con gli elenchi predefiniti è normale sui computer senza Lucida o Gill Sans; scompare quando indichi caratteri installati.
 
 ## Impaginazione e colori in HTML
 
@@ -574,7 +590,7 @@ I margini del PDF (1 pollice a sinistra, 3,5 pollici a destra) definiscono la co
 
 # Risoluzione dei problemi
 
-**Typst stampa “unknown font family”.** Un carattere dell’elenco non è installato. L’avviso è innocuo: Typst usa il carattere successivo. Installa il carattere oppure imposta `mainfont`, `sansfont` o `codefont` (vedi la sezione sui caratteri).
+**Typst stampa “unknown font family”.** Un carattere dell’elenco non è installato. L’avviso è innocuo: Typst usa il carattere successivo. Per toglierlo, imposta `mainfont`, `sansfont` e `codefont` con caratteri installati (vedi la sezione sui caratteri).
 
 **La prima compilazione del PDF fallisce senza internet.** Typst deve scaricare una volta il pacchetto `drafting`. Collegati e compila di nuovo.
 

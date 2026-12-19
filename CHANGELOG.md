@@ -2,6 +2,20 @@
 
 All notable changes to this template. Versions follow the `version` field of `_extensions/tufte/_extension.yml`.
 
+## 2.1.2 — 2026-12-19
+
+### Changed
+
+- Fonts set in a document (`mainfont`, `sansfont`, `codefont`) now replace the template's fonts instead of being added to them. Before, Quarto merged the document's fonts with the lists in `_extension.yml`: Typst warned about every font of the merged list that was not installed, and choosing a font already in the list (for example Gill Sans) had no effect.
+- The default font lists are now only in the Typst files (`typst-template.typ`, `definitions.typ`, `biblio.typ`) and are used when the document sets no fonts; `mainfont`, `sansfont` and `codefont` were removed from `_extension.yml`, together with the filter `tufte-fonts.lua`, no longer needed.
+- Text font list: "Linux Libertine" replaced by "Libertinus Serif", which is bundled with Typst; "New CM", which matched no font, removed. Same change in the HTML fallback list.
+- README and guides explain how to choose fonts and that "unknown font family" warnings are harmless.
+
+### Fixed
+
+- Ordinary footnotes (`^[...]`) used Typst's default font instead of the main font.
+- In the print layout (`media: print`) some documents with citations in the margin did not converge ("document did not converge within five attempts"): margin notes on left-hand pages are now placed with a constant offset instead of one computed page by page. Their position is unchanged.
+
 ## 2.1.1 — 2026-12-19
 
 ### Fixed
