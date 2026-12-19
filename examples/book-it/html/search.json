@@ -164,11 +164,11 @@
     ]
   },
   {
-    "objectID": "struttura.html#schermo-e-stampa",
-    "href": "struttura.html#schermo-e-stampa",
+    "objectID": "struttura.html#schermo-e-stampa-perché-due-versioni",
+    "href": "struttura.html#schermo-e-stampa-perché-due-versioni",
     "title": "3  Parti, capitoli e appendici",
-    "section": "3.5 Schermo e stampa",
-    "text": "3.5 Schermo e stampa\nLe due versioni di questo libro differiscono solo per l’opzione media:\nquarto render --to tufte-typst -M media:screen\nquarto render --to tufte-typst -M media:print\nLa versione per lo schermo è pensata per essere letta su un monitor, una pagina alla volta. La versione per la stampa è pensata per essere stampata fronte e retro e rilegata: il margine ampio è sempre all’esterno, dove c’è spazio per le note, e quello interno è più stretto, vicino alla rilegatura.22 In stampa, scegli “fronte retro” e “rilegatura sul lato lungo”.",
+    "section": "3.5 Schermo e stampa: perché due versioni",
+    "text": "3.5 Schermo e stampa: perché due versioni\nLe due versioni di questo libro differiscono solo per l’opzione media:\nquarto render --to tufte-typst -M media:screen\nquarto render --to tufte-typst -M media:print\nLa versione per lo schermo è pensata per essere letta su un monitor, una pagina alla volta. La versione per la stampa è pensata per essere stampata fronte e retro e rilegata: il margine ampio è sempre all’esterno, dove c’è spazio per le note, e quello interno è più stretto, vicino alla rilegatura.22 In stampa, scegli “fronte retro” e “rilegatura sul lato lungo”.",
     "crumbs": [
       "Costruire un libro",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parti, capitoli e appendici</span>"

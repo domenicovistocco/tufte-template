@@ -131,9 +131,16 @@ local function Meta(meta)
       meta["by-author"] = nil
       meta.abstract = nil
     end
-    -- the sidebar lists the chapters: no table of contents inside each page;
-    -- chapter titles as in the PDF ("Chapter 1" above an italic title)
+    -- the sidebar lists the chapters, and under the open chapter its sections:
+    -- tufte-sidebar.js moves them there from the page's table of contents,
+    -- which stays hidden; chapter titles as in the PDF ("Chapter 1" above an
+    -- italic title)
     quarto.doc.include_text("in-header", "<style>body.tufte-book nav#TOC{display:none}</style>")
+    local js = io.open(quarto.utils.resolve_path("tufte-sidebar.js"), "r")
+    if js ~= nil then
+      quarto.doc.include_text("after-body", "<script>\n" .. js:read("a") .. "</script>")
+      js:close()
+    end
     quarto.doc.include_text("after-body", [[
 <script>
 document.body.classList.add("tufte-book");

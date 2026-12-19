@@ -2,6 +2,16 @@
 
 All notable changes to this template. Versions follow the `version` field of `_extensions/tufte/_extension.yml`.
 
+## 2.2.0 — 2026-12-19
+
+### Added
+
+- HTML books: the sidebar lists the sections of the open chapter under its entry, and marks the section being read with `aria-current` while the page scrolls; the open chapter is scrolled into view in the sidebar. The depth follows `toc-depth`; with `toc: false`, or on pages without sections, only the chapters are listed. On narrow screens the sections are in the menu, which closes after a section is chosen. The script is in `tufte-sidebar.js`; the page's own table of contents stays hidden. Articles and PDFs are unchanged.
+
+### Changed
+
+- Example books: a section title with an accented letter ("Screen and print: why two versions", "Schermo e stampa: perché due versioni"); PDF and HTML versions rendered again.
+
 ## 2.1.2 — 2026-12-19
 
 ### Changed

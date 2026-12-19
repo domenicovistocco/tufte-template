@@ -23,7 +23,7 @@
 }
 
 :root {
-  --tufte-serif-fallback: "Lucida Bright", "ET Book", "New CM", "Linux Libertine", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --tufte-serif-fallback: "Lucida Bright", "ET Book", "Libertinus Serif", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --tufte-sans-fallback: "Gill Sans MT", "Gill Sans", "TeX Gyre Heros", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --tufte-mono-fallback: "Lucida Console", Menlo, Consolas, "DejaVu Sans Mono", monospace;
   --tufte-serif: var(--tufte-serif-fallback);
@@ -261,3 +261,29 @@ body.tufte-book .tufte-title-block h1.title .chapter-number {
 }
 body.tufte-book #quarto-sidebar { font-family: var(--tufte-sans); font-size: 0.8rem; }
 body.tufte-book .quarto-page-breadcrumbs { font-family: var(--tufte-sans); font-size: 0.75rem; }
+
+/* sections of the open chapter, moved into the sidebar by tufte-sidebar.js */
+#quarto-sidebar .tufte-sidebar-sections,
+#quarto-sidebar .tufte-sidebar-sections ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 0.85rem;
+}
+#quarto-sidebar .tufte-sidebar-sections { margin: 0.1rem 0 0.45rem 0; }
+#quarto-sidebar .tufte-sidebar-sections li { margin: 0; }
+#quarto-sidebar .tufte-sidebar-sections a {
+  display: block;
+  padding: 0.12rem 0 0.12rem 0.5rem;
+  border-left: 1px solid transparent;
+  color: var(--tufte-text);
+  opacity: 0.6;
+  font-size: 0.92em;
+  line-height: 1.3;
+  text-decoration: none;
+}
+#quarto-sidebar .tufte-sidebar-sections a:hover { opacity: 0.9; }
+#quarto-sidebar .tufte-sidebar-sections a[aria-current="location"] {
+  opacity: 1;
+  border-left-color: currentColor;
+}
+#quarto-sidebar .tufte-sidebar-sections .header-section-number { margin-right: 0.25em; }

@@ -29,7 +29,7 @@ Figure, tabelle ed equazioni sono numerate per capitolo: la Figura 2.1 è la pri
 
 Le appendici vengono dopo l'ultimo capitolo, dopo una pagina intitolata "Appendici". Sono numerate con lettere: Appendice A, Appendice B. Figure e tabelle di un'appendice sono numerate A.1, A.2 e così via.
 
-## Schermo e stampa
+## Schermo e stampa: perché due versioni
 
 Le due versioni di questo libro differiscono solo per l'opzione `media`:
 

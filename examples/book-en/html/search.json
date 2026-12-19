@@ -164,11 +164,11 @@
     ]
   },
   {
-    "objectID": "structure.html#screen-and-print",
-    "href": "structure.html#screen-and-print",
+    "objectID": "structure.html#screen-and-print-why-two-versions",
+    "href": "structure.html#screen-and-print-why-two-versions",
     "title": "3  Parts, chapters and appendices",
-    "section": "3.5 Screen and print",
-    "text": "3.5 Screen and print\nThe two versions of this book differ only in the option media:\nquarto render --to tufte-typst -M media:screen\nquarto render --to tufte-typst -M media:print\nThe screen version is meant to be read on a monitor, one page at a time. The print version is meant to be printed on both sides of the paper and bound: the wide margin is always on the outside, where there is room for notes, and the inner margin is narrower, close to the binding.22 When printing, choose “two-sided” or “duplex” and “flip on long edge”.",
+    "section": "3.5 Screen and print: why two versions",
+    "text": "3.5 Screen and print: why two versions\nThe two versions of this book differ only in the option media:\nquarto render --to tufte-typst -M media:screen\nquarto render --to tufte-typst -M media:print\nThe screen version is meant to be read on a monitor, one page at a time. The print version is meant to be printed on both sides of the paper and bound: the wide margin is always on the outside, where there is room for notes, and the inner margin is narrower, close to the binding.22 When printing, choose “two-sided” or “duplex” and “flip on long edge”.",
     "crumbs": [
       "Building a book",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Parts, chapters and appendices</span>"

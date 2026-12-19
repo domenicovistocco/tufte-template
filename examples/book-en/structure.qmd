@@ -29,7 +29,7 @@ Figures, tables and equations are numbered by chapter: Figure 2.1 is the first f
 
 Appendices come after the last chapter, after a page titled "Appendices". They are numbered with letters: Appendix A, Appendix B. Figures and tables in an appendix are numbered A.1, A.2, and so on.
 
-## Screen and print
+## Screen and print: why two versions
 
 The two versions of this book differ only in the option `media`:
 

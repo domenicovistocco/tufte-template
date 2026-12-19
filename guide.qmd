@@ -433,7 +433,7 @@ Complete examples, in English and Italian, are in the [`examples`](https://githu
 
 ## The HTML book
 
-The HTML version is a small website: one page per chapter, with the list of chapters in a sidebar, a search box and links to the previous and next chapter. Chapter titles have the same style as in the PDF, and notes and citations stay in the margin. The date and the authors are shown only on the first page.
+The HTML version is a small website: one page per chapter, with the list of chapters in a sidebar, a search box and links to the previous and next chapter. Chapter titles have the same style as in the PDF, and notes and citations stay in the margin. The date and the authors are shown only on the first page. Under the open chapter, the sidebar also lists its sections, and highlights the one being read while you scroll; on narrow screens the list is in the menu. How many levels are listed depends on `toc-depth` (3 by default); with `toc: false` the sidebar shows only the chapters. The PDF is not affected: its bookmarks already include every level.
 
 ## A book in a single file
 

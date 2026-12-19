@@ -424,7 +424,7 @@ Esempi completi, in inglese e in italiano, sono nella cartella [`examples`](http
 
 ## Il libro in HTML
 
-La versione HTML è un piccolo sito: una pagina per capitolo, con l’elenco dei capitoli in una barra laterale, una casella di ricerca e i link al capitolo precedente e successivo. I titoli dei capitoli hanno lo stesso stile del PDF, e note e citazioni restano nel margine. Data e autori compaiono solo nella prima pagina.
+La versione HTML è un piccolo sito: una pagina per capitolo, con l’elenco dei capitoli in una barra laterale, una casella di ricerca e i link al capitolo precedente e successivo. I titoli dei capitoli hanno lo stesso stile del PDF, e note e citazioni restano nel margine. Data e autori compaiono solo nella prima pagina. Sotto il capitolo aperto la barra laterale elenca anche i suoi paragrafi, ed evidenzia quello che si sta leggendo mentre si scorre; sugli schermi stretti l’elenco è nel menu. Quanti livelli compaiono dipende da `toc-depth` (3 se non indicato); con `toc: false` la barra mostra solo i capitoli. Il PDF non cambia: i suoi segnalibri hanno già tutti i livelli.
 
 ## Un libro in un solo file
 
