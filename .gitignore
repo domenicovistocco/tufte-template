@@ -1,0 +1,35 @@
+# Rendered output (the guides are committed so GitHub can show them)
+*.pdf
+!guide.pdf
+!guida.pdf
+!examples/**/*.pdf
+*.html
+!guide.html
+!guida.html
+!examples/**/*.html
+!_extensions/**/*.html
+*_files/
+/*.typ
+/short_ref.csl
+
+# Images: only those used by the README and the guides
+*.png
+!images/*.png
+
+# R / RStudio
+*.rproj
+*.Rproj
+.Rproj.user
+.Rhistory
+.Rdata
+.httr-oauth
+
+# Book output, and the extension added locally to the examples
+_book/
+examples/**/_extensions/
+
+# System and Quarto
+.DS_Store
+.quarto
+
+/.luarc.json

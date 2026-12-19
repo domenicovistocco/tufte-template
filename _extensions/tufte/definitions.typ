@@ -193,10 +193,16 @@
 
 
 // pandoc handling
+// fonts: the lists in _extension.yml, or the document's own
 $if(sansfont)$
   #let sansfont = ($for(sansfont)$"$sansfont$",$endfor$)
 $else$
-  #let sansfont = "Gill Sans MT"
+  #let sansfont = ("Gill Sans MT", "Gill Sans", "TeX Gyre Heros", "Noto Sans")
+$endif$
+$if(mainfont)$
+  #let tufte-mainfont = ($for(mainfont)$"$mainfont$",$endfor$)
+$else$
+  #let tufte-mainfont = ("Lucida Bright", "New CM", "Linux Libertine")
 $endif$
 
 /* Sidenotes
@@ -222,7 +228,7 @@ Takes 2 optional keyword and 1 required argument:
       if numbered {
         text(
           weight: "bold",
-          font: "Lucida Bright",
+          font: tufte-mainfont,
           size: 11pt,
           {
             super(num)

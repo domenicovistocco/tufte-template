@@ -1,6 +1,6 @@
 # The tufte template for Quarto
 Domenico Vistocco
-2026-12-14
+2026-12-19
 
 > This is the Markdown version of the guide, as shown by GitHub. The same guide is also available as a [PDF](guide.pdf) and as a [web page](https://domenicovistocco.github.io/tufte-template/guide.html), where sidenotes and margin figures are shown in the margin.
 
@@ -524,7 +524,7 @@ Table 3: Differences between the two formats.
 
 ## Fonts
 
-The default fonts are Lucida Bright for the text, Gill Sans for titles, captions and notes, and Lucida Console for code, with free alternatives when they are not installed. Change them with:
+The default fonts are Lucida Bright for the text, Gill Sans MT or Gill Sans for titles, captions and notes, and Lucida Console or Menlo for code, with free alternatives when they are not installed. The lists are in `_extensions/tufte/_extension.yml`. Change the fonts with:
 
 ``` yaml
 mainfont: "Libertinus Serif"
@@ -533,7 +533,7 @@ codefont: "JetBrains Mono"
 fontsize: 11pt
 ```
 
-For the PDF the fonts must be installed on the computer that renders the document; Typst prints a warning for each missing font and uses the next one in the list. In HTML the fonts are those installed on the reader’s computer; when Lucida Bright is missing the template downloads ET Book, the typeface designed for Tufte’s books.
+The fonts set in the document come first, and the template’s lists remain as fallbacks for characters the chosen font lacks. For the PDF the fonts must be installed on the computer that renders the document; Typst prints a warning for each missing font and uses the next one in the list. In HTML the fonts are those installed on the reader’s computer; when Lucida Bright is missing the template downloads ET Book, the typeface designed for Tufte’s books.
 
 ## HTML layout and colours
 
@@ -590,6 +590,8 @@ The template is distributed under the MIT license. It builds on:
 - [christopherkenny/tufte](https://github.com/christopherkenny/tufte), the Quarto extension by Christopher T. Kenny, which includes the [typst-function](https://github.com/christopherkenny/typst-function) filter;
 - the [drafting](https://typst.app/universe/package/drafting/) package by Nathan Jessurun (Jessurun 2023);
 - for the HTML version, ideas from [Tufte CSS](https://edwardtufte.github.io/tufte-css/) and its ET Book typeface.
+
+The HTML format, the books, the print layout, the Italian localisation, the guides and the examples were developed with Claude, the AI assistant by Anthropic, which is credited as a contributor.
 
 Compared with the original extension, this version adds the HTML format, books, the print layout, the Italian localisation, support for `papersize`, `number-sections` and recent Quarto callouts, plain-text `footer-content` and `distribution`, and a few fixes.
 

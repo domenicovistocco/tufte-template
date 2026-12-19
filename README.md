@@ -62,6 +62,10 @@ quarto render report.qmd --to tufte-html  # HTML only
 
 The [`examples`](examples) folder contains an example article and an example book, in English and in Italian, each as a PDF for screen, a PDF for print and a web page, with their sources.
 
+## Changes
+
+See [CHANGELOG.md](CHANGELOG.md).
+
 ## Documentation
 
 The complete user guide covers every option, the markup for notes, figures and wide blocks, citations, languages, customisation and troubleshooting:
@@ -70,5 +74,7 @@ The complete user guide covers every option, the markup for notes, figures and w
 - [guide.pdf](guide.pdf) and [guide.html](https://domenicovistocco.github.io/tufte-template/guide.html) — with notes and figures in the margin
 
 ## Credits
+
+**Contributors:** Domenico Vistocco (maintainer); Claude, the AI assistant by Anthropic, which helped develop the HTML format, books, the print layout, the Italian localisation, the guides and the examples.
 
 Based on [christopherkenny/tufte](https://github.com/christopherkenny/tufte) by Christopher T. Kenny, which adapts [nogula/tufte-memo](https://github.com/nogula/tufte-memo) by Noah Gula. This version adds the HTML format, books, the print layout, Italian localisation, `papersize`, `number-sections`, Quarto 1.8 callouts, plain-text footers and a few fixes. MIT license: see [LICENSE](LICENSE).

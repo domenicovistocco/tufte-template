@@ -65,6 +65,10 @@ quarto render relazione.qmd --to tufte-html  # solo HTML
 
 La cartella [`examples`](examples) contiene un articolo e un libro di esempio, in inglese e in italiano, ciascuno in PDF per lo schermo, in PDF per la stampa e come pagina web, con i sorgenti.
 
+## Modifiche
+
+Vedi [CHANGELOG.md](CHANGELOG.md) (in inglese).
+
 ## Documentazione
 
 La guida completa descrive tutte le opzioni, la sintassi per note, figure e blocchi larghi, le citazioni, le lingue, la personalizzazione e la soluzione dei problemi:
@@ -73,5 +77,7 @@ La guida completa descrive tutte le opzioni, la sintassi per note, figure e bloc
 - [guida.pdf](guida.pdf) e [guida.html](https://domenicovistocco.github.io/tufte-template/guida.html) — con note e figure nel margine
 
 ## Crediti
+
+**Contributor:** Domenico Vistocco (manutentore); Claude, l'assistente di intelligenza artificiale di Anthropic, che ha contribuito a sviluppare il formato HTML, i libri, l'impaginazione per la stampa, la localizzazione in italiano, le guide e gli esempi.
 
 Basato su [christopherkenny/tufte](https://github.com/christopherkenny/tufte) di Christopher T. Kenny, che adatta [nogula/tufte-memo](https://github.com/nogula/tufte-memo) di Noah Gula. Questa versione aggiunge il formato HTML, i libri, l'impaginazione per la stampa, la localizzazione in italiano, `papersize`, `number-sections`, i riquadri di Quarto 1.8, i piè di pagina in testo semplice e alcune correzioni. Licenza MIT: vedi [LICENSE](LICENSE).

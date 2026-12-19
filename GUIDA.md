@@ -1,6 +1,6 @@
 # Il template tufte per Quarto
 Domenico Vistocco
-14 dicembre 2026
+19 dicembre 2026
 
 > Questa è la versione Markdown della guida, quella che mostra GitHub. La stessa guida è disponibile anche in [PDF](guida.pdf) e come [pagina web](https://domenicovistocco.github.io/tufte-template/guida.html), dove note e figure compaiono nel margine.
 
@@ -530,7 +530,7 @@ Tabella 3: Differenze tra i due formati.
 
 ## Caratteri
 
-I caratteri predefiniti sono Lucida Bright per il testo, Gill Sans per titoli, didascalie e note, e Lucida Console per il codice, con alternative libere quando non sono installati. Si cambiano con:
+I caratteri predefiniti sono Lucida Bright per il testo, Gill Sans MT o Gill Sans per titoli, didascalie e note, e Lucida Console o Menlo per il codice, con alternative libere quando non sono installati. Gli elenchi sono in `_extensions/tufte/_extension.yml`. I caratteri si cambiano con:
 
 ``` yaml
 mainfont: "Libertinus Serif"
@@ -539,7 +539,7 @@ codefont: "JetBrains Mono"
 fontsize: 11pt
 ```
 
-Per il PDF i caratteri devono essere installati sul computer che compila il documento; Typst stampa un avviso per ogni carattere mancante e usa il successivo dell’elenco. In HTML i caratteri sono quelli installati sul computer di chi legge; se manca Lucida Bright il template scarica ET Book, il carattere disegnato per i libri di Tufte.
+I caratteri indicati nel documento hanno la precedenza, e gli elenchi del template restano come riserva per i caratteri che mancano a quello scelto. Per il PDF i caratteri devono essere installati sul computer che compila il documento; Typst stampa un avviso per ogni carattere mancante e usa il successivo dell’elenco. In HTML i caratteri sono quelli installati sul computer di chi legge; se manca Lucida Bright il template scarica ET Book, il carattere disegnato per i libri di Tufte.
 
 ## Impaginazione e colori in HTML
 
@@ -596,6 +596,8 @@ Il template è distribuito con licenza MIT. Si basa su:
 - [christopherkenny/tufte](https://github.com/christopherkenny/tufte), l’estensione Quarto di Christopher T. Kenny, che include il filtro [typst-function](https://github.com/christopherkenny/typst-function);
 - il pacchetto [drafting](https://typst.app/universe/package/drafting/) di Nathan Jessurun (Jessurun 2023);
 - per la versione HTML, idee da [Tufte CSS](https://edwardtufte.github.io/tufte-css/) e dal suo carattere ET Book.
+
+Il formato HTML, i libri, l’impaginazione per la stampa, la localizzazione in italiano, le guide e gli esempi sono stati sviluppati con Claude, l’assistente di intelligenza artificiale di Anthropic, che figura tra i contributor.
 
 Rispetto all’estensione originale, questa versione aggiunge il formato HTML, i libri, l’impaginazione per la stampa, la localizzazione in italiano, il supporto per `papersize`, `number-sections` e per i riquadri delle versioni recenti di Quarto, `footer-content` e `distribution` in testo semplice, e alcune correzioni.
 

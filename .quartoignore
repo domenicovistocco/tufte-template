@@ -1,0 +1,24 @@
+# Files that `quarto use template` does not copy into the user's folder
+README.md
+LICENSE
+GUIDE.md
+GUIDA.md
+guide.qmd
+guida.qmd
+guide.pdf
+guida.pdf
+guide.html
+guida.html
+images/
+tools/
+*.pdf
+*.png
+*.html
+*_files/
+*.rproj
+*.Rproj
+.Rproj.user
+.gitignore
+README.it.md
+examples/
+CHANGELOG.md

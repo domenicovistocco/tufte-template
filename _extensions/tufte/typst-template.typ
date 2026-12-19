@@ -100,10 +100,12 @@
   paper: "us-letter",
   lang: "en",
   region: "US",
-  font: (),
+  // defaults: the same lists as in _extension.yml (used only when the
+  // document sets no mainfont / codefont / sansfont)
+  font: ("Lucida Bright", "New CM", "Linux Libertine"),
   fontsize: 11pt,
-  codefont: "DejaVu Sans Mono",
-  sansfont: "Gill Sans MT",
+  codefont: ("Lucida Console", "Menlo", "DejaVu Sans Mono"),
+  sansfont: ("Gill Sans MT", "Gill Sans", "TeX Gyre Heros", "Noto Sans"),
   sectionnumbering: none,
   toc: false,
   toc_title: none,
@@ -191,7 +193,7 @@
 
   show figure.where(kind: raw): set figure.caption(position: top)
   show figure.where(kind: raw): set figure(supplement: tufte-term(lang, "code"), numbering: "1")
-  show raw: set text(font: "Lucida Console", size: 10pt)
+  show raw: set text(font: codefont, size: 10pt)
 
   // Equations
   set math.equation(numbering: if book { n => context {
@@ -449,7 +451,7 @@
     {
       set par(first-line-indent: 0pt, justify: false)
       v(0.9in)
-      text(size: 26pt, style: "italic",
+      text(font: font, size: 26pt, style: "italic",
         if toc_title != none { toc_title } else { tufte-term(lang, "contents") })
       v(2em)
       set text(font: sansfont)
@@ -523,11 +525,15 @@
     }
 
     if date != none {
-      upper(date)
-      linebreak()
-      if document-number != none {
-        document-number
-      }
+      // like title and authors, in the sans-serif font (it used Typst's
+      // default font, outside the font lists)
+      text(font: sansfont, {
+        upper(date)
+        linebreak()
+        if document-number != none {
+          document-number
+        }
+      })
     }
 
     if abstract != none {

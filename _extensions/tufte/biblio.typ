@@ -1,4 +1,8 @@
+$if(sansfont)$
 #let sansfont = ($for(sansfont)$"$sansfont$",$endfor$)
+$else$
+#let sansfont = ("Gill Sans MT", "Gill Sans", "TeX Gyre Heros", "Noto Sans")
+$endif$
 
 $if(citations)$
 $if(bibliography)$
