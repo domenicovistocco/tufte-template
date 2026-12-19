@@ -71,6 +71,8 @@ sansfont: "Source Sans 3"
 codefont: "JetBrains Mono"
 ```
 
+Un carattere indicato nel documento sostituisce tutto l'elenco del template, quindi se non è installato Typst usa Libertinus Serif. Per avere caratteri di riserva tuoi, indica un elenco, per esempio `sansfont: ["Gill Sans", "TeX Gyre Heros"]`.
+
 `quarto typst fonts` elenca i caratteri installati che Typst può usare. Avvisi come `unknown font family: lucida bright` sono innocui: Typst usa semplicemente il carattere successivo dell'elenco.
 
 ## Esempi

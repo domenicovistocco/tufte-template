@@ -11,6 +11,10 @@ All notable changes to this template. Versions follow the `version` field of `_e
 - Text font list: "Linux Libertine" replaced by "Libertinus Serif", which is bundled with Typst; "New CM", which matched no font, removed. Same change in the HTML fallback list.
 - README and guides explain how to choose fonts and that "unknown font family" warnings are harmless.
 
+### Upgrading from 2.1.0
+
+- Documents need no changes, but the PDF may look slightly different. Code is now always set in a monospaced font, even without Lucida Console, so some lines may break at a different point; on macOS, titles and captions use Gill Sans.
+
 ### Fixed
 
 - Ordinary footnotes (`^[...]`) used Typst's default font instead of the main font.

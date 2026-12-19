@@ -544,7 +544,7 @@ Tabella 4: Caratteri predefiniti.
 
 </div>
 
-Libertinus Serif e DejaVu Sans Mono sono inclusi in Typst, quindi il PDF ha sempre un carattere per il testo e uno per il codice. Per scegliere i tuoi caratteri, indicali nell’intestazione del documento:
+Libertinus Serif e DejaVu Sans Mono sono inclusi in Typst, quindi il PDF ha sempre un carattere per il testo e uno per il codice. Typst però non include un carattere senza grazie: se nessuno di quelli dell’elenco `sansfont` è installato, titoli, didascalie e note escono in Libertinus Serif. Per evitarlo basta installarne uno gratuito, come TeX Gyre Heros o Noto Sans. Per scegliere i tuoi caratteri, indicali nell’intestazione del documento:
 
 ``` yaml
 mainfont: "Libertinus Serif"

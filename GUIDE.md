@@ -538,7 +538,7 @@ Table 4: Default fonts.
 
 </div>
 
-Libertinus Serif and DejaVu Sans Mono are bundled with Typst, so the PDF always has a font for the text and for code. To choose your own fonts, set them in the header of the document:
+Libertinus Serif and DejaVu Sans Mono are bundled with Typst, so the PDF always has a font for the text and for code. Typst does not bundle a sans-serif font, though: if none of the fonts in the `sansfont` list is installed, titles, captions and notes come out in Libertinus Serif. To avoid this, install a free one, such as TeX Gyre Heros or Noto Sans. To choose your own fonts, set them in the header of the document:
 
 ``` yaml
 mainfont: "Libertinus Serif"

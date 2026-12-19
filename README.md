@@ -68,6 +68,8 @@ sansfont: "Source Sans 3"
 codefont: "JetBrains Mono"
 ```
 
+A font set in the document replaces the template's whole list, so if it is not installed Typst uses Libertinus Serif. To keep fallbacks of your own, give a list, for example `sansfont: ["Gill Sans", "TeX Gyre Heros"]`.
+
 `quarto typst fonts` lists the installed fonts that Typst can use. Warnings such as `unknown font family: lucida bright` are harmless: Typst simply uses the next font of the list.
 
 ## Examples
