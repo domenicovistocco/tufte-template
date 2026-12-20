@@ -344,7 +344,7 @@ I riferimenti alle sezioni, come @sec-figure, richiedono `number-sections: true`
 
 ## Tabelle, codice, riquadri ed equazioni
 
-Tabelle, blocchi di codice, riquadri (callout) ed equazioni non richiedono una sintassi particolare. Le didascalie delle tabelle stanno sopra la tabella e quelle delle figure sotto, in carattere senza grazie. I blocchi di codice hanno uno sfondo grigio chiaro.
+Tabelle, blocchi di codice, riquadri (callout) ed equazioni non richiedono una sintassi particolare. Le didascalie delle tabelle stanno sopra la tabella e quelle delle figure sotto, in carattere senza grazie. I blocchi di codice hanno uno sfondo grigio chiaro, e il codice è colorato con pochi colori tenui, gli stessi nel PDF e in HTML: funzioni in blu, parole chiave e operatori in rosso, numeri in magenta, testi tra virgolette in verde, commenti in grigio. Per usare un altro stile in HTML basta indicarlo nel documento, per esempio `syntax-highlighting: github` (`highlight-style: github` prima di Quarto 1.9); con `syntax-highlighting: none` il codice è stampato in nero.
 
 ::: {.callout-tip}
 ## Un riquadro

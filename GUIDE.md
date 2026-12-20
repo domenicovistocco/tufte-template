@@ -1,6 +1,6 @@
 # The tufte template for Quarto
 Domenico Vistocco
-2026-12-19
+2026-12-20
 
 > This is the Markdown version of the guide, as shown by GitHub. The same guide is also available as a [PDF](guide.pdf) and as a [web page](https://domenicovistocco.github.io/tufte-template/guide.html), where sidenotes and margin figures are shown in the margin.
 
@@ -323,7 +323,7 @@ Section references, such as <a href="#sec-figures" class="quarto-xref">Section 
 
 ## Tables, code, callouts and equations
 
-Tables, code blocks, callouts and equations need no special syntax. Table captions are placed above the table and figure captions below, in sans-serif. Code blocks have a light grey background.
+Tables, code blocks, callouts and equations need no special syntax. Table captions are placed above the table and figure captions below, in sans-serif. Code blocks have a light grey background, and their code is coloured with the same few muted colours in the PDF and in HTML: functions in blue, keywords and operators in red, numbers in magenta, strings in green, comments in grey. To use another style in HTML, set it in the document, for example `syntax-highlighting: github` (`highlight-style: github` before Quarto 1.9); `syntax-highlighting: none` prints the code in black.
 
 > [!TIP]
 >

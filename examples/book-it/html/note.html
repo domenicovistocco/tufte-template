@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -83,9 +118,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-69d76a5ff59699a9faeb3824186376b6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8c61c31185eac2165930073706ffdd6f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-61f313848f9e1e46bf8e132f90f55d08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -235,10 +271,10 @@ div.csl-indent {
 <section id="note-a-margine" class="level2 page-columns page-full" data-number="1.1">
 <h2 data-number="1.1" data-anchor-id="note-a-margine"><span class="header-section-number">1.1</span> Note a margine</h2>
 <p>Una nota a margine si scrive come uno span con la classe <code>note</code>, subito dopo la parola a cui si riferisce:</p>
-<pre class="markdown"><code>la parola[Il commento alla parola.]{.note}</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>la parola<span class="co">[</span><span class="ot">Il commento alla parola.</span><span class="co">]</span>{.note}</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="page-columns page-full"><p>La nota viene numerata automaticamente e collocata nel margine, alla stessa altezza del suo numero. Le note sono brevi per natura: una definizione, una fonte, una precisazione che interromperebbe la frase se fosse scritta nel testo.<sup class="tufte-note-ref" id="tufte-noteref-2">2</sup></p><div class="no-row-height column-margin column-container"><span id="tufte-note-2" class="tufte-note margin-aside"><sup class="tufte-note-num">2</sup> Le digressioni lunghe stanno meglio nelle normali note a piè di pagina.</span></div></div>
 <div class="page-columns page-full"><p>Alcune osservazioni non hanno bisogno di un numero. Una nota con l’argomento <code>numbered: false</code> sta nel margine senza alcun segno nel testo.</p><div class="no-row-height column-margin column-container"><span class="tufte-note tufte-note-unnumbered margin-aside">Una nota non numerata, utile per osservazioni che riguardano tutto il paragrafo.</span></div></div>
-<pre class="markdown"><code>[Un'osservazione.]{.note arguments="numbered: false"}</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Un'osservazione.</span><span class="co">]</span>{.note arguments="numbered: false"}</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Quando più note cadono vicine, ciascuna viene spinta in basso per non sovrapporsi alle altre. Se il risultato non convince, l’argomento <code>dy</code> sposta una nota in alto o in basso di una qualsiasi lunghezza, per esempio <code>dy: 1cm</code>.</p>
 </section>
 <section id="citazioni" class="level2 page-columns page-full" data-number="1.2">
@@ -262,9 +298,9 @@ Figura&nbsp;1.1. Un grafico a punti nel margine.
 </figcaption>
 </figure>
 </div>
-</div></div><pre class="markdown"><code>::: {.note arguments="numbered: false"}
-![Un grafico a punti nel margine.](images/dot-plot.svg){#fig-punti-margine}
-:::</code></pre>
+</div></div><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>::: {.note arguments="numbered: false"}</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="al">![Un grafico a punti nel margine.](images/dot-plot.svg)</span>{#fig-punti-margine}</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Le figure nel margine funzionano bene per le immagini che sostengono il testo senza esserne l’argomento principale: un dettaglio, un piccolo multiplo, un confronto. Le loro didascalie usano lo stesso carattere senza grazie delle note, e sono numerate insieme alle altre figure del capitolo.</p>
 <p>Le figure che sono l’argomento principale di un passaggio stanno meglio nella colonna del testo, dove hanno più spazio, come la <a href="#fig-punti-testo" class="quarto-xref">Figura&nbsp;<span>1.2</span></a>.</p>
 <div id="fig-punti-testo" class="quarto-float quarto-figure quarto-figure-center">

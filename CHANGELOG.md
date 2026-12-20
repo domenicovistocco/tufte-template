@@ -2,6 +2,12 @@
 
 All notable changes to this template. Versions follow the `version` field of `_extensions/tufte/_extension.yml`.
 
+## 2.3.0 — 2026-12-20
+
+### Changed
+
+- HTML: code blocks are coloured, with the same colours Typst uses in the PDF (new style file `tufte.theme`). Until now the HTML code was printed in black with Quarto 1.9 and later. A style set in the document, with `syntax-highlighting` or `highlight-style`, still takes precedence; `syntax-highlighting: none` restores black code.
+
 ## 2.2.0 — 2026-12-19
 
 ### Added

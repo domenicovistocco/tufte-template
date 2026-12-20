@@ -1,6 +1,6 @@
 title: tufte
 author: Domenico Vistocco, Christopher T. Kenny
-version: 2.2.0
+version: 2.3.0
 quarto-required: ">=1.7.19"
 contributes:
   formats:
@@ -50,4 +50,5 @@ contributes:
       crossref:
         title-delim: ". "
         tbl-labels: roman
-      syntax-highlighting: idiomatic
+      syntax-highlighting: tufte.theme
+      highlight-style: tufte.theme

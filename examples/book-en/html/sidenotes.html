@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -83,9 +118,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-69d76a5ff59699a9faeb3824186376b6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8c61c31185eac2165930073706ffdd6f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-61f313848f9e1e46bf8e132f90f55d08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -235,10 +271,10 @@ div.csl-indent {
 <section id="sidenotes" class="level2 page-columns page-full" data-number="1.1">
 <h2 data-number="1.1" data-anchor-id="sidenotes"><span class="header-section-number">1.1</span> Sidenotes</h2>
 <p>A sidenote is written as a span with the class <code>note</code>, right after the word it refers to:</p>
-<pre class="markdown"><code>the word[The comment on the word.]{.note}</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>the word<span class="co">[</span><span class="ot">The comment on the word.</span><span class="co">]</span>{.note}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="page-columns page-full"><p>The note is numbered automatically and placed in the margin, on the same line as its number. Notes are short by nature: a definition, a source, a qualification that would interrupt the sentence if it were written in the text.<sup class="tufte-note-ref" id="tufte-noteref-2">2</sup></p><div class="no-row-height column-margin column-container"><span id="tufte-note-2" class="tufte-note margin-aside"><sup class="tufte-note-num">2</sup> Long digressions are better as ordinary footnotes, which go at the foot of the page.</span></div></div>
 <div class="page-columns page-full"><p>Some remarks do not need a number. A note with the argument <code>numbered: false</code> sits in the margin without any mark in the text.</p><div class="no-row-height column-margin column-container"><span class="tufte-note tufte-note-unnumbered margin-aside">An unnumbered note, useful for asides that belong to the whole paragraph.</span></div></div>
-<pre class="markdown"><code>[An aside.]{.note arguments="numbered: false"}</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">An aside.</span><span class="co">]</span>{.note arguments="numbered: false"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>When several notes fall close to each other, each one is pushed down so that they do not overlap. If the result is not satisfactory, the argument <code>dy</code> moves a note up or down by any length, for example <code>dy: 1cm</code>.</p>
 </section>
 <section id="citations" class="level2 page-columns page-full" data-number="1.2">
@@ -262,9 +298,9 @@ Figure&nbsp;1.1. A dot plot in the margin.
 </figcaption>
 </figure>
 </div>
-</div></div><pre class="markdown"><code>::: {.note arguments="numbered: false"}
-![A dot plot in the margin.](images/dot-plot.svg){#fig-margin-dots}
-:::</code></pre>
+</div></div><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>::: {.note arguments="numbered: false"}</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="al">![A dot plot in the margin.](images/dot-plot.svg)</span>{#fig-margin-dots}</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Margin figures work well for pictures that support the text without being its main subject: a detail, a small multiple, a comparison. Their captions are set in the same sans-serif type as the notes, and they are numbered with the other figures of the chapter.</p>
 <p>Figures that are the main subject of a passage are better in the text column, where they have more room, as <a href="#fig-text-dots" class="quarto-xref">Figure&nbsp;<span>1.2</span></a>.</p>
 <div id="fig-text-dots" class="quarto-float quarto-figure quarto-figure-center">

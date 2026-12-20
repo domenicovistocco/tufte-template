@@ -1,6 +1,6 @@
 # Il template tufte per Quarto
 Domenico Vistocco
-19 dicembre 2026
+20 dicembre 2026
 
 > Questa è la versione Markdown della guida, quella che mostra GitHub. La stessa guida è disponibile anche in [PDF](guida.pdf) e come [pagina web](https://domenicovistocco.github.io/tufte-template/guida.html), dove note e figure compaiono nel margine.
 
@@ -326,7 +326,7 @@ I riferimenti alle sezioni, come <a href="#sec-figure" class="quarto-xref">Sezio
 
 ## Tabelle, codice, riquadri ed equazioni
 
-Tabelle, blocchi di codice, riquadri (callout) ed equazioni non richiedono una sintassi particolare. Le didascalie delle tabelle stanno sopra la tabella e quelle delle figure sotto, in carattere senza grazie. I blocchi di codice hanno uno sfondo grigio chiaro.
+Tabelle, blocchi di codice, riquadri (callout) ed equazioni non richiedono una sintassi particolare. Le didascalie delle tabelle stanno sopra la tabella e quelle delle figure sotto, in carattere senza grazie. I blocchi di codice hanno uno sfondo grigio chiaro, e il codice è colorato con pochi colori tenui, gli stessi nel PDF e in HTML: funzioni in blu, parole chiave e operatori in rosso, numeri in magenta, testi tra virgolette in verde, commenti in grigio. Per usare un altro stile in HTML basta indicarlo nel documento, per esempio `syntax-highlighting: github` (`highlight-style: github` prima di Quarto 1.9); con `syntax-highlighting: none` il codice è stampato in nero.
 
 > [!TIP]
 >

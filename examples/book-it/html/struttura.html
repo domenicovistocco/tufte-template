@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 @media print {
   html {
     color-scheme: light only;
@@ -64,9 +99,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-69d76a5ff59699a9faeb3824186376b6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8c61c31185eac2165930073706ffdd6f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-61f313848f9e1e46bf8e132f90f55d08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -221,12 +257,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="parti" class="level2" data-number="3.2">
 <h2 data-number="3.2" data-anchor-id="parti"><span class="header-section-number">3.2</span> Parti</h2>
 <p>Le parti raggruppano i capitoli. Ogni parte ha una pagina propria, con il numero e il titolo; questo libro ha due parti, “Scrivere nel margine” e “Costruire un libro”. In <code>_quarto.yml</code> una parte si scrive così:</p>
-<pre class="yaml"><code>chapters:
-  - index.qmd
-  - part: "Scrivere nel margine"
-    chapters:
-      - note.qmd
-      - larghi.qmd</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chapters</span><span class="kw">:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="at">index.qmd</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="fu">part</span><span class="kw">:</span><span class="at"> </span><span class="st">"Scrivere nel margine"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">chapters</span><span class="kw">:</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">- </span><span class="at">note.qmd</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">- </span><span class="at">larghi.qmd</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="capitoli" class="level2" data-number="3.3">
 <h2 data-number="3.3" data-anchor-id="capitoli"><span class="header-section-number">3.3</span> Capitoli</h2>
@@ -240,8 +276,8 @@ ul.task-list li input[type="checkbox"] {
 <section id="schermo-e-stampa-perché-due-versioni" class="level2 page-columns page-full" data-number="3.5">
 <h2 data-number="3.5" data-anchor-id="schermo-e-stampa-perché-due-versioni"><span class="header-section-number">3.5</span> Schermo e stampa: perché due versioni</h2>
 <p>Le due versioni di questo libro differiscono solo per l’opzione <code>media</code>:</p>
-<pre class="bash"><code>quarto render --to tufte-typst -M media:screen
-quarto render --to tufte-typst -M media:print</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--to</span> tufte-typst <span class="at">-M</span> media:screen</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--to</span> tufte-typst <span class="at">-M</span> media:print</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="page-columns page-full"><p>La versione per lo schermo è pensata per essere letta su un monitor, una pagina alla volta. La versione per la stampa è pensata per essere stampata fronte e retro e rilegata: il margine ampio è sempre all’esterno, dove c’è spazio per le note, e quello interno è più stretto, vicino alla rilegatura.<sup class="tufte-note-ref" id="tufte-noteref-2">2</sup></p><div class="no-row-height column-margin column-container"><span id="tufte-note-2" class="tufte-note margin-aside"><sup class="tufte-note-num">2</sup> In stampa, scegli “fronte retro” e “rilegatura sul lato lungo”.</span></div></div>
 
 
