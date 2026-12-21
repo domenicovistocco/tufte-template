@@ -242,7 +242,7 @@ Content as wide as the text and the margin together.
 
 <a href="#tbl-options" class="quarto-xref">Table 1</a> above is an example of a table in a wide block.
 
-In the PDF a wide block never covers a sidenote: if a note in the paragraph just before reaches further down than the start of the block, the block starts below the note. This leaves a gap in the text column; to avoid it, put the note earlier in the paragraph or add a sentence between the paragraph and the block.
+In the PDF a wide block never covers a sidenote: if a note in the paragraph just before reaches further down than the start of the block, the block starts below the note, or on the next page if there is no room left. This leaves a gap in the text column; to avoid it, put the note earlier in the paragraph or add a sentence between the paragraph and the block.
 
 ## Figures
 

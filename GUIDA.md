@@ -245,7 +245,7 @@ Contenuto largo quanto il testo e il margine insieme.
 
 La <a href="#tbl-opzioni" class="quarto-xref">Tabella 1</a> qui sopra è un esempio di tabella in un blocco largo.
 
-Nel PDF un blocco largo non copre mai una nota a margine: se una nota del paragrafo appena prima scende oltre l’inizio del blocco, il blocco comincia sotto la nota. Nella colonna del testo resta così uno spazio vuoto; per evitarlo, metti la nota prima nel paragrafo o aggiungi una frase tra il paragrafo e il blocco.
+Nel PDF un blocco largo non copre mai una nota a margine: se una nota del paragrafo appena prima scende oltre l’inizio del blocco, il blocco comincia sotto la nota, o nella pagina seguente se non resta spazio. Nella colonna del testo resta così uno spazio vuoto; per evitarlo, metti la nota prima nel paragrafo o aggiungi una frase tra il paragrafo e il blocco.
 
 ## Figure
 

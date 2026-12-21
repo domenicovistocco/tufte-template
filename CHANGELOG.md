@@ -2,6 +2,12 @@
 
 All notable changes to this template. Versions follow the `version` field of `_extensions/tufte/_extension.yml`.
 
+## 2.4.1 — 2026-12-21
+
+### Fixed
+
+- PDF: a wide block, or wide code, that follows a margin note near the bottom of a page, with no room left below the note, now moves to the next page. Before, it still covered the note and Typst warned that the document did not converge. In the print layout the block takes the side of the page where it actually starts.
+
 ## 2.4.0 — 2026-12-21
 
 ### Added

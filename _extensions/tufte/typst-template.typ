@@ -21,20 +21,26 @@
 // margin is on the outside, so on even pages the block grows to the left.
 // A margin note placed just before would be covered by the block: the block
 // then starts below the note.
-#let wideblock(content, above: auto, below: auto) = context {
-  // An empty block, kept on the same page as the wide block, marks where
-  // the wide block starts: its position does not move when the content is
-  // pushed down below a note.
-  block(height: 0pt, width: 0pt, above: above, below: 0pt, sticky: true)
-  let bottom = tufte-note-bottom()
-  let push = if bottom != none and bottom > here().position().y {
-    bottom - here().position().y + 6pt
-  } else { 0pt }
-  if tufte-twoside.get() and calc.even(here().page()) {
-    block(above: 0pt, below: below, inset: (top: push),
-      pad(left: -tufte-margin-extra, block(width: 100%, content)))
-  } else {
-    block(width: 100% + tufte-margin-extra, above: 0pt, below: below, inset: (top: push), content)
+#let wideblock(content, above: auto, below: auto) = {
+  // An empty block marks where the wide block would start; if a margin note
+  // placed before on the same page reaches lower, the block moves down
+  // below it, to the next page if there is no room left. The marker does
+  // not move with the block, so this decision is stable.
+  context {
+    block(height: 0pt, width: 0pt, above: above, below: 0pt)
+    let bottom = tufte-note-bottom()
+    if bottom != none and bottom > here().position().y {
+      v(bottom - here().position().y + 6pt)
+    }
+  }
+  // the side of the margin is that of the page where the block starts
+  context {
+    if tufte-twoside.get() and calc.even(here().page()) {
+      block(above: 0pt, below: below,
+        pad(left: -tufte-margin-extra, block(width: 100%, content)))
+    } else {
+      block(width: 100% + tufte-margin-extra, above: 0pt, below: below, content)
+    }
   }
 }
 
