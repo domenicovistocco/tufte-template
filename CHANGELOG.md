@@ -2,6 +2,22 @@
 
 All notable changes to this template. Versions follow the `version` field of `_extensions/tufte/_extension.yml`.
 
+## 2.4.0 — 2026-12-21
+
+### Added
+
+- PDF: `code-width: wide` lets code blocks and their output span the text column and the margin, at 9pt (about 80 characters per line). In the print layout every line goes towards the outside of its own page, so a block that continues on the next page stays inside the paper. Code in callouts, margin notes, wide blocks and captioned figures or listings keeps its place. New file `tufte-code.lua`.
+- PDF: `code-size` sets the size of code blocks (default 10pt, 9pt with wide code).
+- HTML: a div with a class of its own that holds a margin note stays in the text column, with its borders and background, and its notes go in the margin (new script `tufte-boxed.js`, included only in pages that need it). Until now Quarto stretched such a div across the whole window. CSS written to work around this (rules on `.mybox.page-columns`) is no longer needed and no longer applies.
+
+### Changed
+
+- PDF: a wide block, or wide code, never covers a margin note from the paragraph before: it starts below the note.
+- PDF: DejaVu Sans Mono always follows the font set in `codefont`, so code stays monospaced when that font is missing (Quarto accepts only one name for `codefont`).
+- Example books: a section on wide code and one on notes in a box; the PDF uses `code-width: wide`.
+
+Documents without the new options look as before, except for HTML divs that hold notes and wide blocks that covered a note.
+
 ## 2.3.0 — 2026-12-20
 
 ### Changed

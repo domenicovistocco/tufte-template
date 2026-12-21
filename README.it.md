@@ -18,6 +18,7 @@ Un template Quarto che riproduce l'impaginazione dei libri di Edward Tufte — u
 - Intestazione e piè di pagina, filigrana per le bozze, indice, sezioni numerate
 - **Libri** (Quarto ≥ 1.9): frontespizio, indice, parti, capitoli, appendici, numerazione per capitolo
 - **Impaginazione per schermo o per stampa** (`media: print`): in stampa i margini si alternano tra pagine pari e dispari
+- **Codice largo** nel PDF (`code-width: wide`): codice e output occupano testo e margine
 
 ## Installazione
 
@@ -71,7 +72,7 @@ sansfont: "Source Sans 3"
 codefont: "JetBrains Mono"
 ```
 
-Un carattere indicato nel documento sostituisce tutto l'elenco del template, quindi se non è installato Typst usa Libertinus Serif. Per avere caratteri di riserva tuoi, indica un elenco, per esempio `sansfont: ["Gill Sans", "TeX Gyre Heros"]`.
+Un carattere indicato nel documento sostituisce tutto l'elenco del template, quindi se non è installato Typst usa Libertinus Serif (per il codice, DejaVu Sans Mono). Per avere caratteri di riserva tuoi, indica un elenco, per esempio `sansfont: ["Gill Sans", "TeX Gyre Heros"]`.
 
 `quarto typst fonts` elenca i caratteri installati che Typst può usare. Avvisi come `unknown font family: lucida bright` sono innocui: Typst usa semplicemente il carattere successivo dell'elenco.
 

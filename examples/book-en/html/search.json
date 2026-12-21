@@ -32,11 +32,22 @@
     ]
   },
   {
+    "objectID": "sidenotes.html#notes-in-a-box",
+    "href": "sidenotes.html#notes-in-a-box",
+    "title": "1  Sidenotes and margin figures",
+    "section": "1.2 Notes in a box",
+    "text": "1.2 Notes in a box\nA sidenote can also sit inside a div with a class of its own, such as a box styled in the book’s CSS. In HTML the box stays in the text column and the note goes in the margin, as usual:\n\nA paragraph inside a box, with a note.3 The box keeps its border next to the text, and does not stretch across the page.3 This note belongs to a paragraph inside the box.",
+    "crumbs": [
+      "Writing in the margin",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Sidenotes and margin figures</span>"
+    ]
+  },
+  {
     "objectID": "sidenotes.html#citations",
     "href": "sidenotes.html#citations",
     "title": "1  Sidenotes and margin figures",
-    "section": "1.2 Citations",
-    "text": "1.2 Citations\nCitations use Quarto’s usual syntax. When the book has a bibliography, each citation also appears in the margin, next to the text: for example, Tufte’s first book on the subject, Tufte (2001), is cited here, and its reference is printed alongside. The complete list of references is printed at the end of the book.\n\nTufte, Edward R. 2001. Visual Display of Quantitative Information. Second. Graphics Press.",
+    "section": "1.3 Citations",
+    "text": "1.3 Citations\nCitations use Quarto’s usual syntax. When the book has a bibliography, each citation also appears in the margin, next to the text: for example, Tufte’s first book on the subject, Tufte (2001), is cited here, and its reference is printed alongside. The complete list of references is printed at the end of the book.\n\nTufte, Edward R. 2001. Visual Display of Quantitative Information. Second. Graphics Press.",
     "crumbs": [
       "Writing in the margin",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Sidenotes and margin figures</span>"
@@ -46,8 +57,8 @@
     "objectID": "sidenotes.html#margin-figures",
     "href": "sidenotes.html#margin-figures",
     "title": "1  Sidenotes and margin figures",
-    "section": "1.3 Margin figures",
-    "text": "1.3 Margin figures\nA div with the class note puts any block in the margin, and the most useful block to put there is a small figure. Figure 1.1 is a dot plot in the margin: it is small, but a dot plot needs little room to be read.\n\n\n\n\n\n\n\n\nFigure 1.1. A dot plot in the margin.\n\n\n\n::: {.note arguments=\"numbered: false\"}\n![A dot plot in the margin.](images/dot-plot.svg){#fig-margin-dots}\n:::\nMargin figures work well for pictures that support the text without being its main subject: a detail, a small multiple, a comparison. Their captions are set in the same sans-serif type as the notes, and they are numbered with the other figures of the chapter.\nFigures that are the main subject of a passage are better in the text column, where they have more room, as Figure 1.2.\n\n\n\n\n\n\nFigure 1.2. The same dot plot in the text column.\n\n\n\nThe next chapter shows how to give a figure even more room, by letting it spread across the text and the margin together.",
+    "section": "1.4 Margin figures",
+    "text": "1.4 Margin figures\nA div with the class note puts any block in the margin, and the most useful block to put there is a small figure. Figure 1.1 is a dot plot in the margin: it is small, but a dot plot needs little room to be read.\n\n\n\n\n\n\n\n\nFigure 1.1. A dot plot in the margin.\n\n\n\n::: {.note arguments=\"numbered: false\"}\n![A dot plot in the margin.](images/dot-plot.svg){#fig-margin-dots}\n:::\nMargin figures work well for pictures that support the text without being its main subject: a detail, a small multiple, a comparison. Their captions are set in the same sans-serif type as the notes, and they are numbered with the other figures of the chapter.\nFigures that are the main subject of a passage are better in the text column, where they have more room, as Figure 1.2.\n\n\n\n\n\n\nFigure 1.2. The same dot plot in the text column.\n\n\n\nThe next chapter shows how to give a figure even more room, by letting it spread across the text and the margin together.",
     "crumbs": [
       "Writing in the margin",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Sidenotes and margin figures</span>"
@@ -98,11 +109,22 @@
     ]
   },
   {
+    "objectID": "wide.html#code",
+    "href": "wide.html#code",
+    "title": "2  Wide content",
+    "section": "2.4 Code",
+    "text": "2.4 Code\nIn the PDF the text column is narrow, and the output of R or Python — a printed table, a warning — needs more room than a line of text. This book sets code-width: wide for the PDF, so code and output span the text and the margin.1 The option goes under the PDF format:1 In HTML nothing changes: the text column is wider there, and long lines scroll.\nformat:\n  tufte-typst:\n    code-width: wide\nA typical pipeline with its output:\nvisits &lt;- read_csv(\"data/visits.csv\") |&gt;\n  filter(year == 2024) |&gt;\n  mutate(share = visitors / sum(visitors)) |&gt;\n  arrange(desc(visitors))\nvisits\n#&gt; # A tibble: 12 × 5\n#&gt;    city        country      year visitors  share\n#&gt;    &lt;chr&gt;       &lt;chr&gt;       &lt;int&gt;    &lt;dbl&gt;  &lt;dbl&gt;\n#&gt;  1 Lisbon      Portugal     2024    10.61 0.0912\n#&gt;  2 Barcelona   Spain        2024    15.20 0.131\n#&gt;  3 Amsterdam   Netherlands  2024    11.43 0.0983\n#&gt;  4 Vienna      Austria      2024     8.12 0.0698\n#&gt;  5 Prague      Czechia      2024     8.04 0.0691\n#&gt;  6 Copenhagen  Denmark      2024     4.95 0.0426\n#&gt; # ℹ 6 more rows\nIn the print version, code that continues on the next page moves to the outside of that page too.",
+    "crumbs": [
+      "Writing in the margin",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Wide content</span>"
+    ]
+  },
+  {
     "objectID": "wide.html#equations",
     "href": "wide.html#equations",
     "title": "2  Wide content",
-    "section": "2.4 Equations",
-    "text": "2.4 Equations\nEquations are numbered by chapter, like figures and tables. Equation 2.1 is the variance of a sample of \\(n\\) values:\n\\[s^2 = \\frac{1}{n-1} \\sum_{i=1}^{n} (x_i - \\bar{x})^2 \\tag{2.1}\\]\nA reference to an equation, a figure or a table in another chapter works in the same way: Figure 1.1, for example, is in the previous chapter.",
+    "section": "2.5 Equations",
+    "text": "2.5 Equations\nEquations are numbered by chapter, like figures and tables. Equation 2.1 is the variance of a sample of \\(n\\) values:\n\\[\ns^2 = \\frac{1}{n-1} \\sum_{i=1}^{n} (x_i - \\bar{x})^2\n\\tag{2.1}\\]\nA reference to an equation, a figure or a table in another chapter works in the same way: Figure 1.1, for example, is in the previous chapter.",
     "crumbs": [
       "Writing in the margin",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Wide content</span>"

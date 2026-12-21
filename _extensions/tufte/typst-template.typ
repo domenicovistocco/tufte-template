@@ -3,14 +3,74 @@
 #let tufte-appendix = state("tufte-appendix", false)
 #let tufte-margin-extra = 2.5in                       // right margin - left margin
 
+// Lowest point reached on the current page by the margin notes called
+// before this point (see `note` in definitions.typ), or none.
+#let tufte-note-bottom() = {
+  let page = here().page()
+  let bottom = none
+  for m in query(selector(<tufte-note-anchor>).before(here())) {
+    if m.location().page() == page {
+      let y = m.location().position().y + m.value
+      if bottom == none or y > bottom { bottom = y }
+    }
+  }
+  bottom
+}
+
 // Content spanning text column and margin. In two-sided (print) layout the
 // margin is on the outside, so on even pages the block grows to the left.
-#let wideblock(content) = context {
+// A margin note placed just before would be covered by the block: the block
+// then starts below the note.
+#let wideblock(content, above: auto, below: auto) = context {
+  // An empty block, kept on the same page as the wide block, marks where
+  // the wide block starts: its position does not move when the content is
+  // pushed down below a note.
+  block(height: 0pt, width: 0pt, above: above, below: 0pt, sticky: true)
+  let bottom = tufte-note-bottom()
+  let push = if bottom != none and bottom > here().position().y {
+    bottom - here().position().y + 6pt
+  } else { 0pt }
   if tufte-twoside.get() and calc.even(here().page()) {
-    pad(left: -tufte-margin-extra, block(width: 100%, content))
+    block(above: 0pt, below: below, inset: (top: push),
+      pad(left: -tufte-margin-extra, block(width: 100%, content)))
   } else {
-    block(width: 100% + tufte-margin-extra, content)
+    block(width: 100% + tufte-margin-extra, above: 0pt, below: below, inset: (top: push), content)
   }
+}
+
+// Wide code (`code-width: wide`, see tufte-code.lua). Each line is a wide
+// block of its own, so that a block of code split across pages stays on the
+// outside of every page in print layout; together the lines look like an
+// ordinary code block.
+#let tufte-widecode(body) = {
+  show raw.where(block: true): it => context {
+    let half = par.leading / 2
+    let n = it.lines.len()
+    for (i, line) in it.lines.enumerate() {
+      let first = i == 0
+      let last = i == n - 1
+      wideblock(
+        above: if first { auto } else { 0pt },
+        below: if last { auto } else { 0pt },
+        block(
+          width: 100%,
+          breakable: false,
+          fill: luma(230),
+          radius: (
+            top: if first { 2pt } else { 0pt },
+            bottom: if last { 2pt } else { 0pt },
+          ),
+          inset: (
+            x: 8pt,
+            top: if first { 8pt } else { half },
+            bottom: if last { 8pt } else { half },
+          ),
+          align(left, [#box(width: 0pt, hide[X])#line]),
+        ),
+      )
+    }
+  }
+  body
 }
 
 // Fixed strings, chosen by `lang` (falls back to English).
@@ -117,6 +177,8 @@
   distribution: none,
   book: false,
   media: "screen",
+  code-width: "text",
+  code-size: auto,
   doc,
 ) = {
   let twoside = media == "print"
@@ -195,6 +257,8 @@
   show figure.where(kind: raw): set figure.caption(position: top)
   show figure.where(kind: raw): set figure(supplement: tufte-term(lang, "code"), numbering: "1")
   show raw: set text(font: codefont, size: 10pt)
+  // code blocks: `code-size`; 9pt when the code is wide, 10pt otherwise
+  show raw.where(block: true): set text(size: if code-size != auto { code-size } else if code-width == "wide" { 9pt } else { 10pt })
 
   // Equations
   set math.equation(numbering: if book { n => context {

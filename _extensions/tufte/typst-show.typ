@@ -63,7 +63,7 @@ $if(fontsize)$
   fontsize: $fontsize$,
 $endif$
 $if(codefont)$
-  codefont: ($for(codefont)$"$codefont$",$endfor$),
+  codefont: ($for(codefont)$"$codefont$",$endfor$ "DejaVu Sans Mono"),
 $endif$
 $if(sansfont)$
   sansfont: ($for(sansfont)$"$sansfont$",$endfor$),
@@ -96,6 +96,12 @@ $if(book)$
 $endif$
 $if(media)$
   media: "$media$",
+$endif$
+$if(code-width)$
+  code-width: "$code-width$",
+$endif$
+$if(code-size)$
+  code-size: $code-size$,
 $endif$
   doc,
 )

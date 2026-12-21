@@ -56,6 +56,41 @@ A table with many columns can go in a wide block, as @tbl-wide.
 
 :::
 
+## Code
+
+In the PDF the text column is narrow, and the output of R or Python — a printed table, a warning — needs more room than a line of text. This book sets `code-width: wide` for the PDF, so code and output span the text and the margin.[In HTML nothing changes: the text column is wider there, and long lines scroll.]{.note} The option goes under the PDF format:
+
+```yaml
+format:
+  tufte-typst:
+    code-width: wide
+```
+
+A typical pipeline with its output:
+
+```r
+visits <- read_csv("data/visits.csv") |>
+  filter(year == 2024) |>
+  mutate(share = visitors / sum(visitors)) |>
+  arrange(desc(visitors))
+visits
+```
+
+```
+#> # A tibble: 12 × 5
+#>    city        country      year visitors  share
+#>    <chr>       <chr>       <int>    <dbl>  <dbl>
+#>  1 Lisbon      Portugal     2024    10.61 0.0912
+#>  2 Barcelona   Spain        2024    15.20 0.131
+#>  3 Amsterdam   Netherlands  2024    11.43 0.0983
+#>  4 Vienna      Austria      2024     8.12 0.0698
+#>  5 Prague      Czechia      2024     8.04 0.0691
+#>  6 Copenhagen  Denmark      2024     4.95 0.0426
+#> # ℹ 6 more rows
+```
+
+In the print version, code that continues on the next page moves to the outside of that page too.
+
 ## Equations
 
 Equations are numbered by chapter, like figures and tables. @eq-variance is the variance of a sample of $n$ values:

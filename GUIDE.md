@@ -1,6 +1,6 @@
 # The tufte template for Quarto
 Domenico Vistocco
-2026-12-20
+2026-12-21
 
 > This is the Markdown version of the guide, as shown by GitHub. The same guide is also available as a [PDF](guide.pdf) and as a [web page](https://domenicovistocco.github.io/tufte-template/guide.html), where sidenotes and margin figures are shown in the margin.
 
@@ -136,6 +136,8 @@ Table 1: Options of the template.
 | `papersize` | Paper size of the PDF: `us-letter` (default) or `a4`. | `papersize: a4` |
 | `media` | PDF layout: `screen` (default), margin always on the right; `print`, margin on the outside of each page. | see <a href="#sec-media" class="quarto-xref">Section 7</a> |
 | `book` | Book layout for a single file (book projects use it automatically). | see <a href="#sec-books" class="quarto-xref">Section 6</a> |
+| `code-width` | PDF only: `wide` lets code blocks and their output span the text and the margin; `text` (default) keeps them in the text column. | see <a href="#sec-code" class="quarto-xref">Section 5.8.1</a> |
+| `code-size` | PDF only: size of code blocks. The default is 10pt, or 9pt with `code-width: wide`. | `code-size: 8.5pt` |
 | `toc` | Table of contents after the abstract. | `toc: true` |
 | `number-sections` | Numbered section titles. | `number-sections: true` |
 | `mainfont`, `sansfont`, `codefont` | Fonts for text, titles and notes, and code. | `mainfont: Georgia` |
@@ -226,6 +228,8 @@ A longer remark, perhaps with a list:
 
 The most common use of margin blocks is for small figures (see <a href="#sec-figures" class="quarto-xref">Section 5.5</a>).
 
+Sidenotes also work inside a div with a class of your own, such as a box styled in your CSS (`::: {.box}`). In HTML the div stays in the text column, with its borders and background, and its notes go in the margin next to their paragraph; on narrow screens they appear below the paragraph. The placement in the margin is done by a small script; without JavaScript the notes stay below their paragraph. Callouts are not affected.
+
 ## Wide blocks
 
 A div with the class `wideblock` spans the text column and the margin together. Use it for content that needs room — a large table, a wide figure, a long equation — or for a passage on a page without notes:
@@ -237,6 +241,8 @@ Content as wide as the text and the margin together.
 ```
 
 <a href="#tbl-options" class="quarto-xref">Table 1</a> above is an example of a table in a wide block.
+
+In the PDF a wide block never covers a sidenote: if a note in the paragraph just before reaches further down than the start of the block, the block starts below the note. This leaves a gap in the text column; to avoid it, put the note earlier in the paragraph or add a sentence between the paragraph and the block.
 
 ## Figures
 
@@ -317,13 +323,28 @@ Quarto cross-references work as usual. Figures are numbered 1, 2, 3; tables are 
 See @fig-wide, @tbl-options, @eq-pythagoras and @sec-figures.
 ```
 
-<span id="eq-pythagoras">$$a^2 + b^2 = c^2 \qquad(1)$$</span>
+<span id="eq-pythagoras">$$
+a^2 + b^2 = c^2
+ \qquad(1)$$</span>
 
 Section references, such as <a href="#sec-figures" class="quarto-xref">Section 5.5</a>, need `number-sections: true`.
 
 ## Tables, code, callouts and equations
 
 Tables, code blocks, callouts and equations need no special syntax. Table captions are placed above the table and figure captions below, in sans-serif. Code blocks have a light grey background, and their code is coloured with the same few muted colours in the PDF and in HTML: functions in blue, keywords and operators in red, numbers in magenta, strings in green, comments in grey. To use another style in HTML, set it in the document, for example `syntax-highlighting: github` (`highlight-style: github` before Quarto 1.9); `syntax-highlighting: none` prints the code in black.
+
+### Wide code in the PDF
+
+In the PDF the text column is narrow: long lines of code, and above all the output of R or Python (printed tables, warnings), wrap and become hard to read. With `code-width: wide` every code block and every output spans the text column and the margin, at 9pt, which leaves room for about 80 characters per line:
+
+``` yaml
+format:
+  tufte-typst:
+    code-width: wide
+    code-size: 9pt
+```
+
+In the print layout the code goes towards the outside of each page, also when a block continues on the next page. Code inside callouts, margin notes, wide blocks and captioned figures or listings keeps its place. `code-size` can also be used alone, to change the size of code in the text column. The HTML version does not change: its text column is wider, and long lines scroll or, with `code-overflow: wrap`, wrap.
 
 > [!TIP]
 >
@@ -515,6 +536,7 @@ Table 3: Differences between the two formats.
 | Header and footer | on every page | header above the title, footer at the end |
 | Page numbers, `papersize`, `media` | yes | not applicable |
 | Books | one PDF, with title page and contents | one page per chapter, with a sidebar |
+| Code blocks | in the text column; across text and margin with `code-width: wide` | in the text column |
 | Raw blocks | `{=typst}` only | `{=html}` only |
 | Fonts | must be installed on the computer | taken from the reader’s computer, with ET Book as a web font fallback |
 
@@ -547,7 +569,7 @@ codefont: "JetBrains Mono"
 fontsize: 11pt
 ```
 
-A font set in the document replaces the template’s list for that role. You can also give a list, to have fallbacks of your own, for example `mainfont: ["Minion Pro", "Libertinus Serif"]`. For the PDF the fonts must be installed on the computer that renders the document; the command `quarto typst fonts` lists the fonts that Typst can see, with the names to use. In HTML the same fonts are used if the reader has them installed; when the text font is missing the template downloads ET Book, the typeface designed for Tufte’s books.
+A font set in the document replaces the template’s list for that role. For `mainfont` and `sansfont` you can also give a list, to have fallbacks of your own, for example `mainfont: ["Minion Pro", "Libertinus Serif"]`; Quarto accepts only one name for `codefont`, so the template always adds DejaVu Sans Mono after it: if your code font is missing, code stays monospaced. For the PDF the fonts must be installed on the computer that renders the document; the command `quarto typst fonts` lists the fonts that Typst can see, with the names to use. In HTML the same fonts are used if the reader has them installed; when the text font is missing the template downloads ET Book, the typeface designed for Tufte’s books.
 
 While rendering a PDF, Typst may print `warning: unknown font family` followed by a font name. The warning is harmless: it means that a font of the list is not installed, and Typst uses the next one. With the default lists it is normal on computers without Lucida or Gill Sans; it disappears when you set fonts that are installed.
 

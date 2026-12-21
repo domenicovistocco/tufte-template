@@ -1,6 +1,6 @@
 # Il template tufte per Quarto
 Domenico Vistocco
-20 dicembre 2026
+21 dicembre 2026
 
 > Questa è la versione Markdown della guida, quella che mostra GitHub. La stessa guida è disponibile anche in [PDF](guida.pdf) e come [pagina web](https://domenicovistocco.github.io/tufte-template/guida.html), dove note e figure compaiono nel margine.
 
@@ -139,6 +139,8 @@ Tabella 1: Opzioni del template.
 | `papersize` | Formato della carta del PDF: `us-letter` (predefinito) o `a4`. | `papersize: a4` |
 | `media` | Impaginazione del PDF: `screen` (predefinita), margine sempre a destra; `print`, margine sul lato esterno di ogni pagina. | vedi <a href="#sec-media" class="quarto-xref">Sezione 7</a> |
 | `book` | Impaginazione da libro per un singolo file (i progetti libro la usano da soli). | vedi <a href="#sec-libri" class="quarto-xref">Sezione 6</a> |
+| `code-width` | Solo PDF: con `wide` i blocchi di codice e il loro output occupano testo e margine; con `text` (predefinito) restano nella colonna del testo. | vedi <a href="#sec-codice" class="quarto-xref">Sezione 5.8.1</a> |
+| `code-size` | Solo PDF: corpo dei blocchi di codice. Il predefinito è 10pt, o 9pt con `code-width: wide`. | `code-size: 8.5pt` |
 | `toc`, `toc-title` | Indice dopo il sommario, con il suo titolo. | `toc: true` |
 | `number-sections` | Titoli di sezione numerati. | `number-sections: true` |
 | `mainfont`, `sansfont`, `codefont` | Caratteri per il testo, per titoli e note, e per il codice. | `mainfont: Georgia` |
@@ -229,6 +231,8 @@ Un'osservazione più lunga, magari con un elenco:
 
 L’uso più comune dei blocchi nel margine è per le piccole figure (vedi <a href="#sec-figure" class="quarto-xref">Sezione 5.5</a>).
 
+Le note a margine funzionano anche dentro un div con una classe tua, per esempio un riquadro con lo stile nel tuo CSS (`::: {.riquadro}`). In HTML il div resta nella colonna del testo, con i suoi bordi e il suo sfondo, e le sue note vanno nel margine accanto al loro paragrafo; sugli schermi stretti compaiono sotto il paragrafo. A portarle nel margine è un piccolo script; senza JavaScript le note restano sotto il loro paragrafo. I callout non cambiano.
+
 ## Blocchi larghi
 
 Un div con la classe `wideblock` occupa insieme la colonna del testo e il margine. Si usa per contenuti che hanno bisogno di spazio — una tabella grande, una figura ampia, un’equazione lunga — o per un passaggio in una pagina senza note:
@@ -240,6 +244,8 @@ Contenuto largo quanto il testo e il margine insieme.
 ```
 
 La <a href="#tbl-opzioni" class="quarto-xref">Tabella 1</a> qui sopra è un esempio di tabella in un blocco largo.
+
+Nel PDF un blocco largo non copre mai una nota a margine: se una nota del paragrafo appena prima scende oltre l’inizio del blocco, il blocco comincia sotto la nota. Nella colonna del testo resta così uno spazio vuoto; per evitarlo, metti la nota prima nel paragrafo o aggiungi una frase tra il paragrafo e il blocco.
 
 ## Figure
 
@@ -320,13 +326,28 @@ I riferimenti incrociati di Quarto funzionano come al solito. Le figure sono num
 Vedi la @fig-larga, la @tbl-opzioni, l'@eq-pitagora e la @sec-figure.
 ```
 
-<span id="eq-pitagora">$$a^2 + b^2 = c^2 \qquad(1)$$</span>
+<span id="eq-pitagora">$$
+a^2 + b^2 = c^2
+ \qquad(1)$$</span>
 
 I riferimenti alle sezioni, come <a href="#sec-figure" class="quarto-xref">Sezione 5.5</a>, richiedono `number-sections: true`.
 
 ## Tabelle, codice, riquadri ed equazioni
 
 Tabelle, blocchi di codice, riquadri (callout) ed equazioni non richiedono una sintassi particolare. Le didascalie delle tabelle stanno sopra la tabella e quelle delle figure sotto, in carattere senza grazie. I blocchi di codice hanno uno sfondo grigio chiaro, e il codice è colorato con pochi colori tenui, gli stessi nel PDF e in HTML: funzioni in blu, parole chiave e operatori in rosso, numeri in magenta, testi tra virgolette in verde, commenti in grigio. Per usare un altro stile in HTML basta indicarlo nel documento, per esempio `syntax-highlighting: github` (`highlight-style: github` prima di Quarto 1.9); con `syntax-highlighting: none` il codice è stampato in nero.
+
+### Codice largo nel PDF
+
+Nel PDF la colonna del testo è stretta: le righe lunghe di codice, e soprattutto l’output di R o di Python (stampe di tabelle, avvisi), vanno a capo e diventano difficili da leggere. Con `code-width: wide` ogni blocco di codice e ogni output occupa la colonna del testo e il margine, in corpo 9, e in una riga entrano circa 80 caratteri:
+
+``` yaml
+format:
+  tufte-typst:
+    code-width: wide
+    code-size: 9pt
+```
+
+Nell’impaginazione per la stampa il codice si estende verso l’esterno di ogni pagina, anche quando un blocco continua nella pagina seguente. Il codice dentro riquadri (callout), note a margine, blocchi larghi e figure o listati con didascalia resta dov’è. `code-size` si può usare anche da solo, per cambiare il corpo del codice nella colonna del testo. La versione HTML non cambia: la sua colonna del testo è più larga, e le righe lunghe scorrono o, con `code-overflow: wrap`, vanno a capo.
 
 > [!TIP]
 >
@@ -521,6 +542,7 @@ Tabella 3: Differenze tra i due formati.
 | Intestazione e piè di pagina | su ogni pagina | intestazione sopra il titolo, piè di pagina alla fine |
 | Numeri di pagina, `papersize`, `media` | sì | non applicabile |
 | Libri | un PDF, con frontespizio e indice | una pagina per capitolo, con barra laterale |
+| Blocchi di codice | nella colonna del testo; su testo e margine con `code-width: wide` | nella colonna del testo |
 | Blocchi grezzi | solo `{=typst}` | solo `{=html}` |
 | Caratteri | devono essere installati sul computer | quelli del computer di chi legge, con ET Book come carattere web di riserva |
 
@@ -553,7 +575,7 @@ codefont: "JetBrains Mono"
 fontsize: 11pt
 ```
 
-Un carattere indicato nel documento sostituisce l’elenco del template per quel ruolo. Puoi anche indicare un elenco, per avere caratteri di riserva tuoi, per esempio `mainfont: ["Minion Pro", "Libertinus Serif"]`. Per il PDF i caratteri devono essere installati sul computer che compila il documento; il comando `quarto typst fonts` elenca i caratteri che Typst vede, con i nomi da usare. In HTML si usano gli stessi caratteri se chi legge li ha installati; se manca il carattere del testo, il template scarica ET Book, il carattere disegnato per i libri di Tufte.
+Un carattere indicato nel documento sostituisce l’elenco del template per quel ruolo. Per `mainfont` e `sansfont` puoi anche indicare un elenco, per avere caratteri di riserva tuoi, per esempio `mainfont: ["Minion Pro", "Libertinus Serif"]`; per `codefont` Quarto accetta un solo nome, perciò il template aggiunge sempre DejaVu Sans Mono dopo il carattere scelto: se manca, il codice resta comunque a larghezza fissa. Per il PDF i caratteri devono essere installati sul computer che compila il documento; il comando `quarto typst fonts` elenca i caratteri che Typst vede, con i nomi da usare. In HTML si usano gli stessi caratteri se chi legge li ha installati; se manca il carattere del testo, il template scarica ET Book, il carattere disegnato per i libri di Tufte.
 
 Durante la compilazione del PDF Typst può stampare `warning: unknown font family` seguito dal nome di un carattere. L’avviso è innocuo: significa che un carattere dell’elenco non è installato, e Typst usa il successivo. Con gli elenchi predefiniti è normale sui computer senza Lucida o Gill Sans; scompare quando indichi caratteri installati.
 

@@ -48,6 +48,41 @@ local function Span(el)
 end
 
 -- ----------------------------------------------------------------- divs
+-- A div with a class of its own (a box, a frame) that holds a margin note
+-- is marked .tufte-boxed: tufte.css keeps it in the text column, where
+-- Quarto would make it a full-width grid, and tufte-boxed.js places its
+-- notes in the margin. Quarto's own divs are left alone.
+local has_boxed = false
+local quarto_div = { "^callout", "^column%-", "^cell", "^panel%-", "^quarto%-",
+  "^tufte%-", "^layout", "^content%-", "^csl%-", "^sourceCode$", "^hidden$",
+  "^aside$", "^no%-row%-height$", "^figure", "^references$", "^tabset" }
+
+local function own_class(el)
+  if #el.classes == 0 then return false end
+  local id = el.identifier or ""
+  if id:match("^fig%-") or id:match("^tbl%-") or id:match("^lst%-") then return false end
+  for _, c in ipairs(el.classes) do
+    for _, pat in ipairs(quarto_div) do
+      if c:match(pat) then return false end
+    end
+  end
+  return true
+end
+
+local function holds_note(el)
+  local found = false
+  pandoc.walk_block(pandoc.Div(el.content), {
+    Span = function(s)
+      if s.classes:includes("tufte-note") or s.classes:includes("aside")
+        or s.classes:includes("column-margin") then found = true end
+    end,
+    Div = function(d)
+      if d.classes:includes("column-margin") or d.classes:includes("aside") then found = true end
+    end,
+  })
+  return found
+end
+
 local function Div(el)
   if el.classes:includes("wideblock") then
     el.classes = el.classes:filter(function(c) return c ~= "wideblock" end)
@@ -61,6 +96,11 @@ local function Div(el)
     el.classes:insert("column-margin")
     el.classes:insert("tufte-note-block")
     strip_attrs(el)
+    return el
+  end
+  if own_class(el) and holds_note(el) then
+    el.classes:insert("tufte-boxed")
+    has_boxed = true
     return el
   end
   return nil
@@ -266,6 +306,13 @@ document.addEventListener("DOMContentLoaded", function () {
   if #parts > 0 then
     doc.blocks:insert(pandoc.RawBlock("html",
       '<footer class="tufte-footer">' .. table.concat(parts, "<br>") .. '</footer>'))
+  end
+  if has_boxed then
+    local js = io.open(quarto.utils.resolve_path("tufte-boxed.js"), "r")
+    if js ~= nil then
+      quarto.doc.include_text("after-body", "<script>\n" .. js:read("a") .. "</script>")
+      js:close()
+    end
   end
   if draft then
     quarto.doc.include_text("after-body",

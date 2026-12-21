@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.12.3">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,27 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-@media print {
-  html {
-    color-scheme: light only;
-  }
-  html, body, pre, code {
-    background-color: transparent;
-  }
-  body, a, a:visited, blockquote {
-    color: black;
-  }
-  pre, code {
-    padding: 0;
-  }
-  p, h2, h3 {
-    orphans: 3;
-    widows: 3;
-  }
-  h2, h3, h4 {
-    page-break-after: avoid;
-  }
-}</style>
+</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -99,10 +79,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-69d76a5ff59699a9faeb3824186376b6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-6b987daf459237b631dd32b200c2ed3d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-61f313848f9e1e46bf8e132f90f55d08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-cd539701469aa2062a644aab747d1819.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -165,7 +145,7 @@ window.Quarto = {
 <link rel="stylesheet" href="site_libs/quarto-contrib/quarto-project/tufte/tufte.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a>
+<body class="nav-sidebar floating slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -274,7 +254,8 @@ window.Quarto = {
   <li><a href="#blocchi-larghi" id="toc-blocchi-larghi"><span class="header-section-number">2.1</span> Blocchi larghi</a></li>
   <li><a href="#figure-larghe" id="toc-figure-larghe"><span class="header-section-number">2.2</span> Figure larghe</a></li>
   <li><a href="#tabelle" id="toc-tabelle"><span class="header-section-number">2.3</span> Tabelle</a></li>
-  <li><a href="#equazioni" id="toc-equazioni"><span class="header-section-number">2.4</span> Equazioni</a></li>
+  <li><a href="#codice" id="toc-codice"><span class="header-section-number">2.4</span> Codice</a></li>
+  <li><a href="#equazioni" id="toc-equazioni"><span class="header-section-number">2.5</span> Equazioni</a></li>
   </ul>
 </nav>
 <p>La colonna di testo stretta rende le righe comode da leggere, ma alcune cose non ci stanno: una serie di piccoli multipli, una tabella con molte colonne, un’equazione lunga. Per questi casi il template offre il <em>blocco largo</em>, che occupa insieme la colonna del testo e il margine.</p>
@@ -400,10 +381,36 @@ Tabella&nbsp;2.2. Come si comportano gli elementi principali negli articoli e ne
 </div>
 </div>
 </section>
-<section id="equazioni" class="level2" data-number="2.4">
-<h2 data-number="2.4" data-anchor-id="equazioni"><span class="header-section-number">2.4</span> Equazioni</h2>
+<section id="codice" class="level2 page-columns page-full" data-number="2.4">
+<h2 data-number="2.4" data-anchor-id="codice"><span class="header-section-number">2.4</span> Codice</h2>
+<div class="page-columns page-full"><p>Nel PDF la colonna del testo è stretta, e l’output di R o di Python — una tabella stampata, un avviso — ha bisogno di più spazio di una riga di testo. Questo libro imposta <code>code-width: wide</code> per il PDF, così codice e output occupano testo e margine.<sup class="tufte-note-ref" id="tufte-noteref-1">1</sup> L’opzione va sotto il formato PDF:</p><div class="no-row-height column-margin column-container"><span id="tufte-note-1" class="tufte-note margin-aside"><sup class="tufte-note-num">1</sup> In HTML non cambia niente: lì la colonna del testo è più larga e le righe lunghe scorrono.</span></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tufte-typst</span><span class="kw">:</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code-width</span><span class="kw">:</span><span class="at"> wide</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Una tipica sequenza di istruzioni, con il suo output:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>visite <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"dati/visite.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(anno <span class="sc">==</span> <span class="dv">2024</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">quota =</span> visitatori <span class="sc">/</span> <span class="fu">sum</span>(visitatori)) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(visitatori))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>visite</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>#&gt; # A tibble: 12 × 5
+#&gt;    citta      paese        anno visitatori  quota
+#&gt;    &lt;chr&gt;      &lt;chr&gt;       &lt;int&gt;      &lt;dbl&gt;  &lt;dbl&gt;
+#&gt;  1 Lisbona    Portogallo   2024      10.61 0.0912
+#&gt;  2 Barcellona Spagna       2024      15.20 0.131
+#&gt;  3 Amsterdam  Paesi Bassi  2024      11.43 0.0983
+#&gt;  4 Vienna     Austria      2024       8.12 0.0698
+#&gt;  5 Praga      Cechia       2024       8.04 0.0691
+#&gt;  6 Copenaghen Danimarca    2024       4.95 0.0426
+#&gt; # ℹ altre 6 righe</code></pre>
+<p>Nella versione per la stampa, il codice che continua nella pagina seguente si sposta anch’esso verso l’esterno di quella pagina.</p>
+</section>
+<section id="equazioni" class="level2" data-number="2.5">
+<h2 data-number="2.5" data-anchor-id="equazioni"><span class="header-section-number">2.5</span> Equazioni</h2>
 <p>Le equazioni sono numerate per capitolo, come figure e tabelle. L’<a href="#eq-varianza" class="quarto-xref">Equazione&nbsp;<span>2.1</span></a> è la varianza di un campione di <span class="math inline">\(n\)</span> valori:</p>
-<p><span id="eq-varianza"><span class="math display">\[s^2 = \frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2 \tag{2.1}\]</span></span></p>
+<p><span id="eq-varianza"><span class="math display">\[
+s^2 = \frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2
+\tag{2.1}\]</span></span></p>
 <p>Un riferimento a un’equazione, una figura o una tabella di un altro capitolo funziona allo stesso modo: la <a href="note.html#fig-punti-margine" class="quarto-xref">Figura&nbsp;<span>1.1</span></a>, per esempio, è nel capitolo precedente.</p>
 
 
@@ -477,28 +484,6 @@ Tabella&nbsp;2.2. Come si comportano gli elementi principali negli articoli e ne
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
-      const newWindowLabel = "(si apre in una nuova scheda)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
-      var opensNewContext = (link) => {
-        var target = (link.getAttribute("target") || "").toLowerCase();
-        return target !== "" && !["_self", "_parent", "_top"].includes(target);
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -515,9 +500,6 @@ Tabella&nbsp;2.2. Come si comportano gli elementi principali negli articoli e ne
           }
           if (!link.classList.contains('no-external-icon')) {
           }
-        }
-        if (opensNewContext(link)) {
-          describeNewWindow(link);
         }
       }
       };

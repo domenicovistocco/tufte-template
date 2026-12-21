@@ -287,3 +287,15 @@ body.tufte-book .quarto-page-breadcrumbs { font-family: var(--tufte-sans); font-
   border-left-color: currentColor;
 }
 #quarto-sidebar .tufte-sidebar-sections .header-section-number { margin-right: 0.25em; }
+
+/* a div with a class of its own that holds a margin note (.tufte-boxed, set
+   by tufte-html.lua) stays in the text column; tufte-boxed.js places its
+   notes in the margin, or leaves them under their paragraph on narrow
+   screens */
+#quarto-document-content .tufte-boxed {
+  display: block;
+  grid-column: body-content-start / body-content-end !important;
+  position: relative;
+}
+#quarto-document-content .tufte-boxed .page-columns { display: block; }
+#quarto-document-content .tufte-boxed .no-row-height { height: auto; }

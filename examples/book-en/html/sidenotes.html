@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.12.3">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -80,26 +80,6 @@ div.csl-right-inline {
 }
 div.csl-indent {
   margin-left: 2em;
-}@media print {
-  html {
-    color-scheme: light only;
-  }
-  html, body, pre, code {
-    background-color: transparent;
-  }
-  body, a, a:visited, blockquote {
-    color: black;
-  }
-  pre, code {
-    padding: 0;
-  }
-  p, h2, h3 {
-    orphans: 3;
-    widows: 3;
-  }
-  h2, h3, h4 {
-    page-break-after: avoid;
-  }
 }</style>
 
 
@@ -118,10 +98,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-69d76a5ff59699a9faeb3824186376b6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-6b987daf459237b631dd32b200c2ed3d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-61f313848f9e1e46bf8e132f90f55d08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-cd539701469aa2062a644aab747d1819.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -262,8 +242,9 @@ div.csl-indent {
    
   <ul>
   <li><a href="#sidenotes" id="toc-sidenotes"><span class="header-section-number">1.1</span> Sidenotes</a></li>
-  <li><a href="#citations" id="toc-citations"><span class="header-section-number">1.2</span> Citations</a></li>
-  <li><a href="#margin-figures" id="toc-margin-figures"><span class="header-section-number">1.3</span> Margin figures</a></li>
+  <li><a href="#notes-in-a-box" id="toc-notes-in-a-box"><span class="header-section-number">1.2</span> Notes in a box</a></li>
+  <li><a href="#citations" id="toc-citations"><span class="header-section-number">1.3</span> Citations</a></li>
+  <li><a href="#margin-figures" id="toc-margin-figures"><span class="header-section-number">1.4</span> Margin figures</a></li>
   <li><a href="#references" id="toc-references">References</a></li>
   </ul>
 </nav>
@@ -277,14 +258,21 @@ div.csl-indent {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">An aside.</span><span class="co">]</span>{.note arguments="numbered: false"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>When several notes fall close to each other, each one is pushed down so that they do not overlap. If the result is not satisfactory, the argument <code>dy</code> moves a note up or down by any length, for example <code>dy: 1cm</code>.</p>
 </section>
-<section id="citations" class="level2 page-columns page-full" data-number="1.2">
-<h2 data-number="1.2" data-anchor-id="citations"><span class="header-section-number">1.2</span> Citations</h2>
+<section id="notes-in-a-box" class="level2 page-columns page-full" data-number="1.2">
+<h2 data-number="1.2" data-anchor-id="notes-in-a-box"><span class="header-section-number">1.2</span> Notes in a box</h2>
+<p>A sidenote can also sit inside a div with a class of its own, such as a box styled in the book’s CSS. In HTML the box stays in the text column and the note goes in the margin, as usual:</p>
+<div class="box tufte-boxed page-columns page-full" style="border-left: 2px solid #8c8c8c; padding-left: 1rem;">
+<div class="page-columns page-full"><p>A paragraph inside a box, with a note.<sup class="tufte-note-ref" id="tufte-noteref-3">3</sup> The box keeps its border next to the text, and does not stretch across the page.</p><div class="no-row-height column-margin column-container"><span id="tufte-note-3" class="tufte-note margin-aside"><sup class="tufte-note-num">3</sup> This note belongs to a paragraph inside the box.</span></div></div>
+</div>
+</section>
+<section id="citations" class="level2 page-columns page-full" data-number="1.3">
+<h2 data-number="1.3" data-anchor-id="citations"><span class="header-section-number">1.3</span> Citations</h2>
 <p>Citations use Quarto’s usual syntax. When the book has a bibliography, each citation also appears in the margin, next to the text: for example, Tufte’s first book on the subject, <span class="citation" data-cites="Tufte2001">Tufte (<a href="#ref-Tufte2001" role="doc-biblioref">2001</a>)</span>, is cited here, and its reference is printed alongside. The complete list of references is printed at the end of the book.</p>
 <div class="no-row-height column-margin column-container"><div id="ref-Tufte2001" class="csl-entry" role="listitem">
 Tufte, Edward R. 2001. <em>Visual Display of Quantitative Information</em>. Second. Graphics Press.
 </div></div></section>
-<section id="margin-figures" class="level2 page-columns page-full" data-number="1.3">
-<h2 data-number="1.3" data-anchor-id="margin-figures"><span class="header-section-number">1.3</span> Margin figures</h2>
+<section id="margin-figures" class="level2 page-columns page-full" data-number="1.4">
+<h2 data-number="1.4" data-anchor-id="margin-figures"><span class="header-section-number">1.4</span> Margin figures</h2>
 <p>A div with the class <code>note</code> puts any block in the margin, and the most useful block to put there is a small figure. <a href="#fig-margin-dots" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> is a dot plot in the margin: it is small, but a dot plot needs little room to be read.</p>
 
 <div class="no-row-height column-margin column-container"><div class="tufte-note-block">
@@ -391,28 +379,6 @@ Figure&nbsp;1.2. The same dot plot in the text column.
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
-      var opensNewContext = (link) => {
-        var target = (link.getAttribute("target") || "").toLowerCase();
-        return target !== "" && !["_self", "_parent", "_top"].includes(target);
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -429,9 +395,6 @@ Figure&nbsp;1.2. The same dot plot in the text column.
           }
           if (!link.classList.contains('no-external-icon')) {
           }
-        }
-        if (opensNewContext(link)) {
-          describeNewWindow(link);
         }
       }
       };
@@ -1019,6 +982,80 @@ document.addEventListener("DOMContentLoaded", function () {
   items.sort(function (a, b) { return a.textContent.localeCompare(b.textContent); });
   items.forEach(function (c) { target.appendChild(c); });
 });
+</script>
+<script>
+// Margin notes inside a div with its own class (a box, a frame...).
+//
+// Quarto turns a div that holds a margin note into a full-width grid, so
+// borders and backgrounds of the div span the whole window. tufte.css keeps
+// such divs (marked .tufte-boxed by tufte-html.lua) in the text column; this
+// script then places their notes in the margin column, level with the
+// paragraph they belong to, like the other notes. On narrow screens, where
+// Quarto has no margin column, the notes stay under their paragraph.
+(function () {
+  function outermost(el) {
+    var box = el.closest(".tufte-boxed");
+    var up;
+    while (box && (up = box.parentElement && box.parentElement.closest(".tufte-boxed"))) box = up;
+    return box;
+  }
+
+  // Quarto's grid classes are not needed any more; removing them also keeps
+  // CSS written against them (.mybox.page-columns ...) from applying.
+  function ungrid() {
+    document.querySelectorAll(".tufte-boxed").forEach(function (box) {
+      [box].concat(Array.prototype.slice.call(box.querySelectorAll(".page-columns")))
+        .forEach(function (el) { el.classList.remove("page-columns", "page-full"); });
+    });
+  }
+
+  function place() {
+    var main = document.querySelector("main") || document.body;
+    var notes = Array.prototype.slice.call(
+      document.querySelectorAll(".tufte-boxed .column-margin"));
+    if (!notes.length) return;
+    notes.forEach(function (n) {
+      n.style.position = ""; n.style.left = ""; n.style.top = ""; n.style.width = "";
+    });
+    // where Quarto puts margin content: an empty margin element as probe
+    var probe = document.createElement("div");
+    probe.className = "column-margin";
+    probe.style.cssText = "visibility:hidden;height:0;margin:0;padding:0";
+    main.appendChild(probe);
+    var col = probe.getBoundingClientRect();
+    main.removeChild(probe);
+    var last = new Map();
+    notes.forEach(function (n) {
+      var box = outermost(n);
+      if (!box) return;
+      var b = box.getBoundingClientRect();
+      if (col.width === 0 || col.left < b.right) return;   // no margin column
+      var anchor = n.previousElementSibling || n.parentElement;
+      // absolute positions count from inside the box's border
+      var top = anchor.getBoundingClientRect().top - b.top - box.clientTop;
+      var prev = last.get(box);
+      if (prev !== undefined && top < prev) top = prev;
+      n.style.position = "absolute";
+      n.style.left = (col.left - b.left - box.clientLeft) + "px";
+      n.style.width = col.width + "px";
+      n.style.top = top + "px";
+      last.set(box, top + n.getBoundingClientRect().height + 8);
+    });
+  }
+
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(function () { queued = false; place(); });
+  }
+  function start() { ungrid(); place(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+  window.addEventListener("load", place);
+  window.addEventListener("resize", schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+})();
 </script>
 
 

@@ -18,6 +18,7 @@ A Quarto template that reproduces the layout of Edward Tufte's books — a narro
 - Running header and footer, draft watermark, table of contents, numbered sections
 - **Books** (Quarto ≥ 1.9): title page, contents, parts, chapters, appendices, numbering by chapter
 - **Screen or print layout** (`media: print`): in print, margins alternate between left and right pages
+- **Wide code** in the PDF (`code-width: wide`): code and output span text and margin
 
 ## Installation
 
@@ -68,7 +69,7 @@ sansfont: "Source Sans 3"
 codefont: "JetBrains Mono"
 ```
 
-A font set in the document replaces the template's whole list, so if it is not installed Typst uses Libertinus Serif. To keep fallbacks of your own, give a list, for example `sansfont: ["Gill Sans", "TeX Gyre Heros"]`.
+A font set in the document replaces the template's whole list, so if it is not installed Typst uses Libertinus Serif (for code, DejaVu Sans Mono). To keep fallbacks of your own, give a list, for example `sansfont: ["Gill Sans", "TeX Gyre Heros"]`.
 
 `quarto typst fonts` lists the installed fonts that Typst can use. Warnings such as `unknown font family: lucida bright` are harmless: Typst simply uses the next font of the list.
 

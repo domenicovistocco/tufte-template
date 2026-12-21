@@ -28,4 +28,5 @@ functions:
 format:
   tufte-typst:
     media: screen
+    code-width: wide
   tufte-html: default

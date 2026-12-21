@@ -20,6 +20,14 @@ Some remarks do not need a number. A note with the argument `numbered: false` si
 
 When several notes fall close to each other, each one is pushed down so that they do not overlap. If the result is not satisfactory, the argument `dy` moves a note up or down by any length, for example `dy: 1cm`.
 
+## Notes in a box
+
+A sidenote can also sit inside a div with a class of its own, such as a box styled in the book's CSS. In HTML the box stays in the text column and the note goes in the margin, as usual:
+
+::: {.box style="border-left: 2px solid #8c8c8c; padding-left: 1rem;"}
+A paragraph inside a box, with a note.[This note belongs to a paragraph inside the box.]{.note} The box keeps its border next to the text, and does not stretch across the page.
+:::
+
 ## Citations
 
 Citations use Quarto's usual syntax. When the book has a bibliography, each citation also appears in the margin, next to the text: for example, Tufte's first book on the subject, @Tufte2001, is cited here, and its reference is printed alongside. The complete list of references is printed at the end of the book.

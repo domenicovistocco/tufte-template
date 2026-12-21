@@ -20,6 +20,14 @@ Alcune osservazioni non hanno bisogno di un numero. Una nota con l'argomento `nu
 
 Quando più note cadono vicine, ciascuna viene spinta in basso per non sovrapporsi alle altre. Se il risultato non convince, l'argomento `dy` sposta una nota in alto o in basso di una qualsiasi lunghezza, per esempio `dy: 1cm`.
 
+## Note in un riquadro
+
+Una nota a margine può stare anche dentro un div con una classe propria, per esempio un riquadro con lo stile definito nel CSS del libro. In HTML il riquadro resta nella colonna del testo e la nota va nel margine, come le altre:
+
+::: {.riquadro style="border-left: 2px solid #8c8c8c; padding-left: 1rem;"}
+Un paragrafo dentro un riquadro, con una nota.[Questa nota appartiene a un paragrafo dentro il riquadro.]{.note} Il riquadro tiene il suo filo accanto al testo e non si allarga a tutta la pagina.
+:::
+
 ## Citazioni
 
 Le citazioni usano la normale sintassi di Quarto. Quando il libro ha una bibliografia, ogni citazione compare anche nel margine, accanto al testo: qui, per esempio, è citato il primo libro di Tufte sull'argomento, @Tufte2001, e il suo riferimento è stampato a fianco. L'elenco completo dei riferimenti è alla fine del libro.

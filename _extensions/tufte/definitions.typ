@@ -214,6 +214,9 @@ Takes 2 optional keyword and 1 required argument:
 */
 #let notecounter = counter("notecounter")
 
+// Each note leaves, where it is called, a <tufte-note-anchor> holding how
+// far below that point its box reaches (measured the way drafting lays it
+// out). wideblock (typst-template.typ) uses it to start below the note.
 #let note(dy: -2em, numbered: true, content) = context {
   // the number this note will get (the step below takes effect after
   // this context, so the counter still holds the previous value here)
@@ -222,26 +225,36 @@ Takes 2 optional keyword and 1 required argument:
     notecounter.step()
     text(weight: "bold", super(num))
   }
+  let body = if numbered {
+    text(
+      weight: "bold",
+      font: tufte-mainfont,
+      size: 11pt,
+      {
+        super(num)
+        text(size: 9pt, " ")
+      },
+    )
+    content
+  } else {
+    content
+  }
   text(
     size: 9pt,
     font: sansfont,
-    margin-note(
-      if numbered {
-        text(
-          weight: "bold",
-          font: tufte-mainfont,
-          size: 11pt,
-          {
-            super(num)
-            text(size: 9pt, " ")
-          },
-        )
-        content
-      } else {
-        content
-      },
-      dy: dy,
-    ),
+    {
+      margin-note(body, dy: dy)
+      context {
+        // drafting's note width: 2.35in (set in typst-template.typ) less 4%
+        // of the text width
+        let len(x) = if type(x) == relative { x.length } else { x }
+        let m = page.margin
+        let sides = if "inside" in m { len(m.inside) + len(m.outside) } else { len(m.left) + len(m.right) }
+        let width = 2.35in - 4 * (page.width - sides) / 100
+        let height = measure(rect(width: width, stroke: none, body)).height
+        [#metadata(measure(v(dy + 0.5em + height)).height)<tufte-note-anchor>]
+      }
+    },
   )
 }
 

@@ -1,6 +1,6 @@
 title: tufte
 author: Domenico Vistocco, Christopher T. Kenny
-version: 2.3.0
+version: 2.4.0
 quarto-required: ">=1.7.19"
 contributes:
   formats:
@@ -13,6 +13,7 @@ contributes:
       format-resources:
         - short_ref.csl
       filters:
+        - tufte-code.lua
         - typst-function
         - path: tufte-book.lua
           at: post-quarto
