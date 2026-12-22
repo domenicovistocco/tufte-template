@@ -18,7 +18,7 @@ Un template Quarto che riproduce l'impaginazione dei libri di Edward Tufte — u
 - Intestazione e piè di pagina, filigrana per le bozze, indice, sezioni numerate
 - **Libri** (Quarto ≥ 1.9): frontespizio, indice, parti, capitoli, appendici, numerazione per capitolo
 - **Impaginazione per schermo o per stampa** (`media: print`): in stampa i margini si alternano tra pagine pari e dispari
-- **Codice largo** nel PDF (`code-width: wide`): codice e output occupano testo e margine
+- **Codice largo** in PDF e HTML (`code-width: wide`): codice e output entrano nel margine, per circa 80 caratteri
 
 ## Installazione
 

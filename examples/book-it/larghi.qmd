@@ -58,11 +58,13 @@ Una tabella con molte colonne può andare in un blocco largo, come la @tbl-larga
 
 ## Codice
 
-Nel PDF la colonna del testo è stretta, e l'output di R o di Python — una tabella stampata, un avviso — ha bisogno di più spazio di una riga di testo. Questo libro imposta `code-width: wide` per il PDF, così codice e output occupano testo e margine.[In HTML non cambia niente: lì la colonna del testo è più larga e le righe lunghe scorrono.]{.note} L'opzione va sotto il formato PDF:
+Nel PDF la colonna del testo è stretta, e l'output di R o di Python — una tabella stampata, un avviso — ha bisogno di più spazio di una riga di testo. Questo libro imposta `code-width: wide` in entrambi i formati, così codice e output occupano circa 80 caratteri ed entrano nel margine.[Sugli schermi più stretti di 992 pixel la colonna del margine non c'è, e il codice resta nella colonna unica.]{.note} L'opzione va sotto ciascun formato:
 
 ```yaml
 format:
   tufte-typst:
+    code-width: wide
+  tufte-html:
     code-width: wide
 ```
 

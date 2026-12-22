@@ -1,0 +1,25 @@
+/* code-width: wide in HTML (tufte-html.lua includes these rules only then).
+   On screens with a margin column, code blocks, the text output of cells and
+   quarto-live exercises reach into the margin, up to about 80 characters of
+   code; plots, tables and figures stay in the text column, and so does code
+   inside callouts, margin notes and figures. tufte-widecode.js sets the
+   exact width, keeps it inside the margin column and moves a block down
+   when a margin note above would be covered. */
+@media screen and (min-width: 992px) {
+  #quarto-document-content .code-copy-outer-scaffold,
+  #quarto-document-content div.sourceCode:not(.code-copy-outer-scaffold > div),
+  #quarto-document-content .cell-output:not(.cell-output-display),
+  #quarto-document-content pre:not(:is(div.sourceCode, .cell-output) pre),
+  #quarto-document-content .exercise-cell {
+    width: max(100%, var(--tufte-code-wide, 34rem));
+    max-width: none;
+  }
+  /* back to the text column where the code is not on its own */
+  #quarto-document-content :is(.callout, .column-margin, .aside, figure,
+      .quarto-float, .cell-output-display, .column-page, .column-page-right,
+      .column-screen, .column-body-outset, .tufte-wideblock)
+    :is(.code-copy-outer-scaffold, div.sourceCode, .cell-output, pre, .exercise-cell) {
+    width: auto;
+    max-width: 100%;
+  }
+}

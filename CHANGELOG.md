@@ -2,6 +2,16 @@
 
 All notable changes to this template. Versions follow the `version` field of `_extensions/tufte/_extension.yml`.
 
+## 2.5.0 — 2026-12-22
+
+### Added
+
+- HTML: `code-width: wide`, with the same meaning as in the PDF. On screens of 992 pixels or more, code blocks, the text output of cells and quarto-live exercises (`.exercise-cell`) all take the same width, about 80 characters of code (never less than the text column), reaching into the margin but not past it. Plots, tables and figures stay in the text column, and so does code in callouts, margin notes and figures. A block that would run into a margin note above it starts below the note. On narrower screens and in print nothing changes. New files `tufte-widecode.css` and `tufte-widecode.js`, included only in pages that use the option.
+- HTML: `code-size` sets the size of code blocks, as a CSS size.
+- Example books: `code-width: wide` in HTML too.
+
+Without the new options, HTML pages are unchanged.
+
 ## 2.4.1 — 2026-12-21
 
 ### Fixed

@@ -2637,7 +2637,7 @@ position: relative;
     <span class="tufte-author-email">github.com/domenicovistocco</span>
   </div>
 </div>
-<p class="tufte-date">21 dicembre 2026</p>
+<p class="tufte-date">22 dicembre 2026</p>
 <div class="tufte-abstract">
 Questa guida spiega come installare e usare il template tufte per Quarto, che riproduce l’impaginazione dei libri di Edward Tufte — una colonna di testo stretta, note e figure in un ampio margine destro, titoli senza grazie — sia in PDF, tramite Typst, sia in HTML. Descrive tutte le opzioni del template, la sintassi per note a margine, figure nel margine e blocchi larghi, le citazioni, i riferimenti incrociati, le impostazioni di lingua, la personalizzazione e le differenze tra i due formati. La guida è scritta con il template stesso.
 </div>
@@ -2672,7 +2672,7 @@ Questa guida spiega come installare e usare il template tufte per Quarto, che ri
   <li><a href="#riferimenti-incrociati" id="toc-riferimenti-incrociati"><span class="header-section-number">5.7</span> Riferimenti incrociati</a></li>
   <li><a href="#tabelle-codice-riquadri-ed-equazioni" id="toc-tabelle-codice-riquadri-ed-equazioni"><span class="header-section-number">5.8</span> Tabelle, codice, riquadri ed equazioni</a>
   <ul>
-  <li><a href="#sec-codice" id="toc-sec-codice"><span class="header-section-number">5.8.1</span> Codice largo nel PDF</a></li>
+  <li><a href="#sec-codice" id="toc-sec-codice"><span class="header-section-number">5.8.1</span> Codice largo</a></li>
   </ul></li>
   <li><a href="#codice-typst-e-html-grezzo" id="toc-codice-typst-e-html-grezzo"><span class="header-section-number">5.9</span> Codice Typst e HTML grezzo</a></li>
   </ul></li>
@@ -2879,12 +2879,12 @@ Tabella I. Opzioni del template.
 </tr>
 <tr class="even">
 <td><code>code-width</code></td>
-<td>Solo PDF: con <code>wide</code> i blocchi di codice e il loro output occupano testo e margine; con <code>text</code> (predefinito) restano nella colonna del testo.</td>
+<td>Con <code>wide</code> i blocchi di codice e il loro output entrano nel margine, per circa 80 caratteri; con <code>text</code> (predefinito) restano nella colonna del testo. Va indicata per ciascun formato.</td>
 <td>vedi <a href="#sec-codice" class="quarto-xref">Sezione 5.8.1</a></td>
 </tr>
 <tr class="odd">
 <td><code>code-size</code></td>
-<td>Solo PDF: corpo dei blocchi di codice. Il predefinito è 10pt, o 9pt con <code>code-width: wide</code>.</td>
+<td>Corpo dei blocchi di codice. Nel PDF il predefinito è 10pt, o 9pt con <code>code-width: wide</code>; in HTML una misura CSS qualsiasi.</td>
 <td><code>code-size: 8.5pt</code></td>
 </tr>
 <tr class="even">
@@ -3064,13 +3064,16 @@ a^2 + b^2 = c^2
 <h2 data-number="5.8" data-anchor-id="tabelle-codice-riquadri-ed-equazioni"><span class="header-section-number">5.8</span> Tabelle, codice, riquadri ed equazioni</h2>
 <p>Tabelle, blocchi di codice, riquadri (callout) ed equazioni non richiedono una sintassi particolare. Le didascalie delle tabelle stanno sopra la tabella e quelle delle figure sotto, in carattere senza grazie. I blocchi di codice hanno uno sfondo grigio chiaro, e il codice è colorato con pochi colori tenui, gli stessi nel PDF e in HTML: funzioni in blu, parole chiave e operatori in rosso, numeri in magenta, testi tra virgolette in verde, commenti in grigio. Per usare un altro stile in HTML basta indicarlo nel documento, per esempio <code>syntax-highlighting: github</code> (<code>highlight-style: github</code> prima di Quarto 1.9); con <code>syntax-highlighting: none</code> il codice è stampato in nero.</p>
 <section id="sec-codice" class="level3" data-number="5.8.1">
-<h3 data-number="5.8.1" data-anchor-id="sec-codice"><span class="header-section-number">5.8.1</span> Codice largo nel PDF</h3>
+<h3 data-number="5.8.1" data-anchor-id="sec-codice"><span class="header-section-number">5.8.1</span> Codice largo</h3>
 <p>Nel PDF la colonna del testo è stretta: le righe lunghe di codice, e soprattutto l’output di R o di Python (stampe di tabelle, avvisi), vanno a capo e diventano difficili da leggere. Con <code>code-width: wide</code> ogni blocco di codice e ogni output occupa la colonna del testo e il margine, in corpo 9, e in una riga entrano circa 80 caratteri:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tufte-typst</span><span class="kw">:</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code-width</span><span class="kw">:</span><span class="at"> wide</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code-size</span><span class="kw">:</span><span class="at"> 9pt</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Nell’impaginazione per la stampa il codice si estende verso l’esterno di ogni pagina, anche quando un blocco continua nella pagina seguente. Il codice dentro riquadri (callout), note a margine, blocchi larghi e figure o listati con didascalia resta dov’è. <code>code-size</code> si può usare anche da solo, per cambiare il corpo del codice nella colonna del testo. La versione HTML non cambia: la sua colonna del testo è più larga, e le righe lunghe scorrono o, con <code>code-overflow: wrap</code>, vanno a capo.</p>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code-size</span><span class="kw">:</span><span class="at"> 9pt</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tufte-html</span><span class="kw">:</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code-width</span><span class="kw">:</span><span class="at"> wide</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Nell’impaginazione per la stampa il codice si estende verso l’esterno di ogni pagina, anche quando un blocco continua nella pagina seguente. Il codice dentro riquadri (callout), note a margine, blocchi larghi e figure o listati con didascalia resta dov’è. <code>code-size</code> si può usare anche da solo, per cambiare il corpo del codice nella colonna del testo.</p>
+<p>In HTML, <code>code-width: wide</code> dà la stessa larghezza ai blocchi di codice, all’output testuale delle celle e agli esercizi di quarto-live: circa 80 caratteri di codice, mai meno della colonna del testo, entrando nel margine ma senza superarlo. Grafici, tabelle e figure della stessa cella restano nella colonna del testo, e così il codice dentro callout, note a margine e figure. Un blocco che finirebbe sotto una nota a margine soprastante comincia sotto la nota, come nel PDF. Sugli schermi più stretti di 992 pixel, e in stampa, tutto resta nella colonna unica. In HTML <code>code-size</code> accetta una misura CSS, per esempio <code>0.75rem</code>. Con R, <code>options(width = 76)</code> fa stare l’output stampato nella stessa larghezza.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -3330,7 +3333,7 @@ Tabella III. Differenze tra i due formati.
 <tr class="odd">
 <td>Blocchi di codice</td>
 <td>nella colonna del testo; su testo e margine con <code>code-width: wide</code></td>
-<td>nella colonna del testo</td>
+<td>nella colonna del testo; circa 80 caratteri, nel margine, con <code>code-width: wide</code></td>
 </tr>
 <tr class="even">
 <td>Blocchi grezzi</td>

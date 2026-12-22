@@ -307,6 +307,25 @@ document.addEventListener("DOMContentLoaded", function () {
     doc.blocks:insert(pandoc.RawBlock("html",
       '<footer class="tufte-footer">' .. table.concat(parts, "<br>") .. '</footer>'))
   end
+  -- code-width: wide and code-size, as in the PDF (tufte-widecode.css/.js)
+  if str(meta["code-width"]) == "wide" then
+    local css = io.open(quarto.utils.resolve_path("tufte-widecode.css"), "r")
+    if css ~= nil then
+      quarto.doc.include_text("in-header", "<style>\n" .. css:read("a") .. "</style>")
+      css:close()
+    end
+    local js = io.open(quarto.utils.resolve_path("tufte-widecode.js"), "r")
+    if js ~= nil then
+      quarto.doc.include_text("after-body", "<script>\n" .. js:read("a") .. "</script>")
+      js:close()
+    end
+  end
+  local size = str(meta["code-size"])
+  if size then
+    quarto.doc.include_text("in-header", "<style>#quarto-document-content pre, " ..
+      "#quarto-document-content div.sourceCode, #quarto-document-content pre.sourceCode " ..
+      "{ font-size: " .. size .. "; }</style>")
+  end
   if has_boxed then
     local js = io.open(quarto.utils.resolve_path("tufte-boxed.js"), "r")
     if js ~= nil then

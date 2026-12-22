@@ -111,6 +111,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>body.tufte-book nav#TOC{display:none}</style>
+<style>
+/* code-width: wide in HTML (tufte-html.lua includes these rules only then).
+   On screens with a margin column, code blocks, the text output of cells and
+   quarto-live exercises reach into the margin, up to about 80 characters of
+   code; plots, tables and figures stay in the text column, and so does code
+   inside callouts, margin notes and figures. tufte-widecode.js sets the
+   exact width, keeps it inside the margin column and moves a block down
+   when a margin note above would be covered. */
+@media screen and (min-width: 992px) {
+  #quarto-document-content .code-copy-outer-scaffold,
+  #quarto-document-content div.sourceCode:not(.code-copy-outer-scaffold > div),
+  #quarto-document-content .cell-output:not(.cell-output-display),
+  #quarto-document-content pre:not(:is(div.sourceCode, .cell-output) pre),
+  #quarto-document-content .exercise-cell {
+    width: max(100%, var(--tufte-code-wide, 34rem));
+    max-width: none;
+  }
+  /* back to the text column where the code is not on its own */
+  #quarto-document-content :is(.callout, .column-margin, .aside, figure,
+      .quarto-float, .cell-output-display, .column-page, .column-page-right,
+      .column-screen, .column-body-outset, .tufte-wideblock)
+    :is(.code-copy-outer-scaffold, div.sourceCode, .cell-output, pre, .exercise-cell) {
+    width: auto;
+    max-width: 100%;
+  }
+}
+</style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -383,10 +410,12 @@ Tabella&nbsp;2.2. Come si comportano gli elementi principali negli articoli e ne
 </section>
 <section id="codice" class="level2 page-columns page-full" data-number="2.4">
 <h2 data-number="2.4" data-anchor-id="codice"><span class="header-section-number">2.4</span> Codice</h2>
-<div class="page-columns page-full"><p>Nel PDF la colonna del testo è stretta, e l’output di R o di Python — una tabella stampata, un avviso — ha bisogno di più spazio di una riga di testo. Questo libro imposta <code>code-width: wide</code> per il PDF, così codice e output occupano testo e margine.<sup class="tufte-note-ref" id="tufte-noteref-1">1</sup> L’opzione va sotto il formato PDF:</p><div class="no-row-height column-margin column-container"><span id="tufte-note-1" class="tufte-note margin-aside"><sup class="tufte-note-num">1</sup> In HTML non cambia niente: lì la colonna del testo è più larga e le righe lunghe scorrono.</span></div></div>
+<div class="page-columns page-full"><p>Nel PDF la colonna del testo è stretta, e l’output di R o di Python — una tabella stampata, un avviso — ha bisogno di più spazio di una riga di testo. Questo libro imposta <code>code-width: wide</code> in entrambi i formati, così codice e output occupano circa 80 caratteri ed entrano nel margine.<sup class="tufte-note-ref" id="tufte-noteref-1">1</sup> L’opzione va sotto ciascun formato:</p><div class="no-row-height column-margin column-container"><span id="tufte-note-1" class="tufte-note margin-aside"><sup class="tufte-note-num">1</sup> Sugli schermi più stretti di 992 pixel la colonna del margine non c’è, e il codice resta nella colonna unica.</span></div></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tufte-typst</span><span class="kw">:</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code-width</span><span class="kw">:</span><span class="at"> wide</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code-width</span><span class="kw">:</span><span class="at"> wide</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tufte-html</span><span class="kw">:</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code-width</span><span class="kw">:</span><span class="at"> wide</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Una tipica sequenza di istruzioni, con il suo output:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>visite <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"dati/visite.csv"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(anno <span class="sc">==</span> <span class="dv">2024</span>) <span class="sc">|&gt;</span></span>
@@ -1071,6 +1100,111 @@ document.querySelectorAll("h1.title").forEach(function (h) {
     }
   }
 });
+</script>
+<script>
+// code-width: wide in HTML, with tufte-widecode.css.
+// Sets the width of wide code to 80 characters of the code font, keeps each
+// block inside the margin column, and moves a block down when a margin note
+// placed above it reaches lower than its top (the same rule as in the PDF).
+(function () {
+  var WIDE = "#quarto-document-content .code-copy-outer-scaffold, " +
+    "#quarto-document-content div.sourceCode, " +
+    "#quarto-document-content .cell-output:not(.cell-output-display), " +
+    "#quarto-document-content pre:not(:is(div.sourceCode, .cell-output) pre), " +
+    "#quarto-document-content .exercise-cell";
+  var NARROW = ".callout, .column-margin, .aside, figure, .quarto-float, " +
+    ".cell-output-display, .column-page, .column-page-right, .column-screen, " +
+    ".column-body-outset, .tufte-wideblock";
+  var CHARS = 80;
+  var wide = window.matchMedia("screen and (min-width: 992px)");
+
+  function items() {
+    return Array.prototype.filter.call(document.querySelectorAll(WIDE), function (el) {
+      if (el.matches("div.sourceCode") && el.parentElement.matches(".code-copy-outer-scaffold")) return false;
+      return !(el.parentElement && el.parentElement.closest(NARROW));
+    });
+  }
+
+  // width of CHARS characters of code, with the padding of a code block
+  function measure(main) {
+    var pre = document.createElement("pre");
+    var span = document.createElement("span");
+    span.textContent = new Array(CHARS + 1).join("0");
+    pre.appendChild(span);
+    pre.style.cssText = "position:absolute;visibility:hidden;left:0;top:0;width:auto;white-space:pre";
+    main.appendChild(pre);
+    var cs = getComputedStyle(pre);
+    var w = span.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2;
+    main.removeChild(pre);
+    document.documentElement.style.setProperty("--tufte-code-wide", Math.ceil(w) + "px");
+  }
+
+  function bottomOf(note) {
+    var range = document.createRange();
+    range.selectNodeContents(note);
+    var r = range.getBoundingClientRect();
+    return r.height > 0 ? r : note.getBoundingClientRect();
+  }
+
+  function place() {
+    var main = document.getElementById("quarto-document-content");
+    if (!main) return;
+    var list = items();
+    list.forEach(function (el) {
+      if (el.dataset.tufteWide) { el.style.marginTop = ""; el.style.maxWidth = ""; }
+      el.dataset.tufteWide = "1";
+    });
+    if (!wide.matches) return;
+    measure(main);
+    // right edge of the margin column
+    var probe = document.createElement("div");
+    probe.className = "column-margin";
+    probe.style.cssText = "visibility:hidden;height:0;margin:0;padding:0";
+    main.appendChild(probe);
+    var col = probe.getBoundingClientRect();
+    main.removeChild(probe);
+    if (col.width === 0) return;
+    var notes = Array.prototype.filter.call(
+      document.querySelectorAll(".column-margin, .aside"),
+      function (n) { return !n.closest(WIDE) && !(n.parentElement && n.parentElement.closest(".column-margin, .aside")); });
+    list.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width === 0) return;
+      if (r.right > col.right) el.style.maxWidth = Math.max(col.right - r.left, 0) + "px";
+      for (var pass = 0; pass < 3; pass++) {
+        r = el.getBoundingClientRect();
+        var push = 0;
+        notes.forEach(function (n) {
+          var b = bottomOf(n);
+          if (b.height === 0 || b.left >= r.right || b.right <= r.left) return;
+          if (b.top < r.top && b.bottom + 8 > r.top) push = Math.max(push, b.bottom + 8 - r.top);
+        });
+        if (push < 1) break;
+        el.style.marginTop = (parseFloat(getComputedStyle(el).marginTop) + push) + "px";
+      }
+    });
+  }
+
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(function () { queued = false; place(); });
+  }
+  function start() {
+    schedule();
+    // quarto-live fills its exercises later: place again when they change size
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(schedule);
+      document.querySelectorAll(".exercise-cell").forEach(function (e) { ro.observe(e); });
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+  window.addEventListener("load", schedule);
+  window.addEventListener("resize", schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+})();
 </script>
 
 

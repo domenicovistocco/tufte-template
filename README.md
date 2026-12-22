@@ -18,7 +18,7 @@ A Quarto template that reproduces the layout of Edward Tufte's books — a narro
 - Running header and footer, draft watermark, table of contents, numbered sections
 - **Books** (Quarto ≥ 1.9): title page, contents, parts, chapters, appendices, numbering by chapter
 - **Screen or print layout** (`media: print`): in print, margins alternate between left and right pages
-- **Wide code** in the PDF (`code-width: wide`): code and output span text and margin
+- **Wide code** in PDF and HTML (`code-width: wide`): code and output reach into the margin, about 80 characters wide
 
 ## Installation
 

@@ -167,8 +167,8 @@ Tutte le opzioni vanno nell'intestazione YAML del documento. Quelle della @tbl-o
 | `papersize` | Formato della carta del PDF: `us-letter` (predefinito) o `a4`. | `papersize: a4` |
 | `media` | Impaginazione del PDF: `screen` (predefinita), margine sempre a destra; `print`, margine sul lato esterno di ogni pagina. | vedi @sec-media |
 | `book` | Impaginazione da libro per un singolo file (i progetti libro la usano da soli). | vedi @sec-libri |
-| `code-width` | Solo PDF: con `wide` i blocchi di codice e il loro output occupano testo e margine; con `text` (predefinito) restano nella colonna del testo. | vedi @sec-codice |
-| `code-size` | Solo PDF: corpo dei blocchi di codice. Il predefinito è 10pt, o 9pt con `code-width: wide`. | `code-size: 8.5pt` |
+| `code-width` | Con `wide` i blocchi di codice e il loro output entrano nel margine, per circa 80 caratteri; con `text` (predefinito) restano nella colonna del testo. Va indicata per ciascun formato. | vedi @sec-codice |
+| `code-size` | Corpo dei blocchi di codice. Nel PDF il predefinito è 10pt, o 9pt con `code-width: wide`; in HTML una misura CSS qualsiasi. | `code-size: 8.5pt` |
 | `toc`, `toc-title` | Indice dopo il sommario, con il suo titolo. | `toc: true` |
 | `number-sections` | Titoli di sezione numerati. | `number-sections: true` |
 | `mainfont`, `sansfont`, `codefont` | Caratteri per il testo, per titoli e note, e per il codice. | `mainfont: Georgia` |
@@ -352,7 +352,7 @@ I riferimenti alle sezioni, come @sec-figure, richiedono `number-sections: true`
 
 Tabelle, blocchi di codice, riquadri (callout) ed equazioni non richiedono una sintassi particolare. Le didascalie delle tabelle stanno sopra la tabella e quelle delle figure sotto, in carattere senza grazie. I blocchi di codice hanno uno sfondo grigio chiaro, e il codice è colorato con pochi colori tenui, gli stessi nel PDF e in HTML: funzioni in blu, parole chiave e operatori in rosso, numeri in magenta, testi tra virgolette in verde, commenti in grigio. Per usare un altro stile in HTML basta indicarlo nel documento, per esempio `syntax-highlighting: github` (`highlight-style: github` prima di Quarto 1.9); con `syntax-highlighting: none` il codice è stampato in nero.
 
-### Codice largo nel PDF {#sec-codice}
+### Codice largo {#sec-codice}
 
 Nel PDF la colonna del testo è stretta: le righe lunghe di codice, e soprattutto l'output di R o di Python (stampe di tabelle, avvisi), vanno a capo e diventano difficili da leggere. Con `code-width: wide` ogni blocco di codice e ogni output occupa la colonna del testo e il margine, in corpo 9, e in una riga entrano circa 80 caratteri:
 
@@ -361,9 +361,13 @@ format:
   tufte-typst:
     code-width: wide
     code-size: 9pt
+  tufte-html:
+    code-width: wide
 ```
 
-Nell'impaginazione per la stampa il codice si estende verso l'esterno di ogni pagina, anche quando un blocco continua nella pagina seguente. Il codice dentro riquadri (callout), note a margine, blocchi larghi e figure o listati con didascalia resta dov'è. `code-size` si può usare anche da solo, per cambiare il corpo del codice nella colonna del testo. La versione HTML non cambia: la sua colonna del testo è più larga, e le righe lunghe scorrono o, con `code-overflow: wrap`, vanno a capo.
+Nell'impaginazione per la stampa il codice si estende verso l'esterno di ogni pagina, anche quando un blocco continua nella pagina seguente. Il codice dentro riquadri (callout), note a margine, blocchi larghi e figure o listati con didascalia resta dov'è. `code-size` si può usare anche da solo, per cambiare il corpo del codice nella colonna del testo.
+
+In HTML, `code-width: wide` dà la stessa larghezza ai blocchi di codice, all'output testuale delle celle e agli esercizi di quarto-live: circa 80 caratteri di codice, mai meno della colonna del testo, entrando nel margine ma senza superarlo. Grafici, tabelle e figure della stessa cella restano nella colonna del testo, e così il codice dentro callout, note a margine e figure. Un blocco che finirebbe sotto una nota a margine soprastante comincia sotto la nota, come nel PDF. Sugli schermi più stretti di 992 pixel, e in stampa, tutto resta nella colonna unica. In HTML `code-size` accetta una misura CSS, per esempio `0.75rem`. Con R, `options(width = 76)` fa stare l'output stampato nella stessa larghezza.
 
 ::: {.callout-tip}
 ## Un riquadro
@@ -552,7 +556,7 @@ I due formati puntano allo stesso risultato, ma una pagina stampata e una pagina
 | Intestazione e piè di pagina | su ogni pagina | intestazione sopra il titolo, piè di pagina alla fine |
 | Numeri di pagina, `papersize`, `media` | sì | non applicabile |
 | Libri | un PDF, con frontespizio e indice | una pagina per capitolo, con barra laterale |
-| Blocchi di codice | nella colonna del testo; su testo e margine con `code-width: wide` | nella colonna del testo |
+| Blocchi di codice | nella colonna del testo; su testo e margine con `code-width: wide` | nella colonna del testo; circa 80 caratteri, nel margine, con `code-width: wide` |
 | Blocchi grezzi | solo `{=typst}` | solo `{=html}` |
 | Caratteri | devono essere installati sul computer | quelli del computer di chi legge, con ET Book come carattere web di riserva |
 

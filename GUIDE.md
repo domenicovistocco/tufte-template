@@ -1,6 +1,6 @@
 # The tufte template for Quarto
 Domenico Vistocco
-2026-12-21
+2026-12-22
 
 > This is the Markdown version of the guide, as shown by GitHub. The same guide is also available as a [PDF](guide.pdf) and as a [web page](https://domenicovistocco.github.io/tufte-template/guide.html), where sidenotes and margin figures are shown in the margin.
 
@@ -136,8 +136,8 @@ Table 1: Options of the template.
 | `papersize` | Paper size of the PDF: `us-letter` (default) or `a4`. | `papersize: a4` |
 | `media` | PDF layout: `screen` (default), margin always on the right; `print`, margin on the outside of each page. | see <a href="#sec-media" class="quarto-xref">Section 7</a> |
 | `book` | Book layout for a single file (book projects use it automatically). | see <a href="#sec-books" class="quarto-xref">Section 6</a> |
-| `code-width` | PDF only: `wide` lets code blocks and their output span the text and the margin; `text` (default) keeps them in the text column. | see <a href="#sec-code" class="quarto-xref">Section 5.8.1</a> |
-| `code-size` | PDF only: size of code blocks. The default is 10pt, or 9pt with `code-width: wide`. | `code-size: 8.5pt` |
+| `code-width` | `wide` lets code blocks and their output reach into the margin, about 80 characters wide; `text` (default) keeps them in the text column. Set it for each format. | see <a href="#sec-code" class="quarto-xref">Section 5.8.1</a> |
+| `code-size` | Size of code blocks. In the PDF the default is 10pt, or 9pt with `code-width: wide`; in HTML any CSS size. | `code-size: 8.5pt` |
 | `toc` | Table of contents after the abstract. | `toc: true` |
 | `number-sections` | Numbered section titles. | `number-sections: true` |
 | `mainfont`, `sansfont`, `codefont` | Fonts for text, titles and notes, and code. | `mainfont: Georgia` |
@@ -333,7 +333,7 @@ Section references, such as <a href="#sec-figures" class="quarto-xref">Section 
 
 Tables, code blocks, callouts and equations need no special syntax. Table captions are placed above the table and figure captions below, in sans-serif. Code blocks have a light grey background, and their code is coloured with the same few muted colours in the PDF and in HTML: functions in blue, keywords and operators in red, numbers in magenta, strings in green, comments in grey. To use another style in HTML, set it in the document, for example `syntax-highlighting: github` (`highlight-style: github` before Quarto 1.9); `syntax-highlighting: none` prints the code in black.
 
-### Wide code in the PDF
+### Wide code
 
 In the PDF the text column is narrow: long lines of code, and above all the output of R or Python (printed tables, warnings), wrap and become hard to read. With `code-width: wide` every code block and every output spans the text column and the margin, at 9pt, which leaves room for about 80 characters per line:
 
@@ -342,9 +342,13 @@ format:
   tufte-typst:
     code-width: wide
     code-size: 9pt
+  tufte-html:
+    code-width: wide
 ```
 
-In the print layout the code goes towards the outside of each page, also when a block continues on the next page. Code inside callouts, margin notes, wide blocks and captioned figures or listings keeps its place. `code-size` can also be used alone, to change the size of code in the text column. The HTML version does not change: its text column is wider, and long lines scroll or, with `code-overflow: wrap`, wrap.
+In the print layout the code goes towards the outside of each page, also when a block continues on the next page. Code inside callouts, margin notes, wide blocks and captioned figures or listings keeps its place. `code-size` can also be used alone, to change the size of code in the text column.
+
+In HTML, `code-width: wide` gives code blocks, the text output of cells and quarto-live exercises the same width: about 80 characters of code, never less than the text column, reaching into the margin but never past it. Plots, tables and figures of the same cell stay in the text column, and so does code inside callouts, margin notes and figures. A block that would run into a margin note above it starts below the note, as in the PDF. On screens narrower than 992 pixels, and in print, everything stays in the single column. In HTML `code-size` takes a CSS size, for example `0.75rem`. With R, `options(width = 76)` makes printed output fit the same width.
 
 > [!TIP]
 >
@@ -536,7 +540,7 @@ Table 3: Differences between the two formats.
 | Header and footer | on every page | header above the title, footer at the end |
 | Page numbers, `papersize`, `media` | yes | not applicable |
 | Books | one PDF, with title page and contents | one page per chapter, with a sidebar |
-| Code blocks | in the text column; across text and margin with `code-width: wide` | in the text column |
+| Code blocks | in the text column; across text and margin with `code-width: wide` | in the text column; about 80 characters, into the margin, with `code-width: wide` |
 | Raw blocks | `{=typst}` only | `{=html}` only |
 | Fonts | must be installed on the computer | taken from the reader’s computer, with ET Book as a web font fallback |
 

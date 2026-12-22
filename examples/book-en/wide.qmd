@@ -58,11 +58,13 @@ A table with many columns can go in a wide block, as @tbl-wide.
 
 ## Code
 
-In the PDF the text column is narrow, and the output of R or Python — a printed table, a warning — needs more room than a line of text. This book sets `code-width: wide` for the PDF, so code and output span the text and the margin.[In HTML nothing changes: the text column is wider there, and long lines scroll.]{.note} The option goes under the PDF format:
+In the PDF the text column is narrow, and the output of R or Python — a printed table, a warning — needs more room than a line of text. This book sets `code-width: wide` in both formats, so code and output take about 80 characters, reaching into the margin.[On screens narrower than 992 pixels there is no margin column, and code stays in the single column.]{.note} The option goes under each format:
 
 ```yaml
 format:
   tufte-typst:
+    code-width: wide
+  tufte-html:
     code-width: wide
 ```
 
