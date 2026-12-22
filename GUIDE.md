@@ -137,6 +137,7 @@ Table 1: Options of the template.
 | `media` | PDF layout: `screen` (default), margin always on the right; `print`, margin on the outside of each page. | see <a href="#sec-media" class="quarto-xref">Section 7</a> |
 | `book` | Book layout for a single file (book projects use it automatically). | see <a href="#sec-books" class="quarto-xref">Section 6</a> |
 | `code-width` | `wide` lets code blocks and their output reach into the margin, about 80 characters wide; `text` (default) keeps them in the text column. Set it for each format. | see <a href="#sec-code" class="quarto-xref">Section 5.8.1</a> |
+| `code-wide-blocks` | HTML only, with `code-width: wide`: CSS selectors of other blocks that take the width of wide code. | `[".webex-check"]` |
 | `code-size` | Size of code blocks. In the PDF the default is 10pt, or 9pt with `code-width: wide`; in HTML any CSS size. | `code-size: 8.5pt` |
 | `toc` | Table of contents after the abstract. | `toc: true` |
 | `number-sections` | Numbered section titles. | `number-sections: true` |
@@ -348,7 +349,16 @@ format:
 
 In the print layout the code goes towards the outside of each page, also when a block continues on the next page. Code inside callouts, margin notes, wide blocks and captioned figures or listings keeps its place. `code-size` can also be used alone, to change the size of code in the text column.
 
-In HTML, `code-width: wide` gives code blocks, the text output of cells and quarto-live exercises the same width: about 80 characters of code, never less than the text column, reaching into the margin but never past it. Plots, tables and figures of the same cell stay in the text column, and so does code inside callouts, margin notes and figures, and inside any framed box, with a border on the right or a background of its own, such as the questions of exams2forms; a box with only a line on its left lets the code out. A block that would run into a margin note above it starts below the note, as in the PDF. On screens narrower than 992 pixels, and in print, everything stays in the single column. In HTML `code-size` takes a CSS size, for example `0.75rem`. With R, `options(width = 76)` makes printed output fit the same width.
+In HTML, `code-width: wide` gives code blocks, the text output of cells and quarto-live exercises the same width: about 80 characters of code, never less than the text column, reaching into the margin but never past it. Plots, tables and figures of the same cell stay in the text column, and so does code inside callouts, margin notes and figures, and inside any framed box, with a border on the right or a background of its own, such as the questions of exams2forms; a box with only a line on its left lets the code out. A block that would run into a margin note above it starts below the note, as in the PDF. On screens narrower than 992 pixels, and in print, everything stays in the single column. Other blocks can take the same width with `code-wide-blocks`, a list of CSS selectors: for example the question boxes of exams2forms, so that their code fits on one line as in the rest of the book:
+
+``` yaml
+format:
+  tufte-html:
+    code-width: wide
+    code-wide-blocks: [".webex-check"]
+```
+
+These blocks follow the same rules as wide code: from 992 pixels up, never past the margin column, and below a margin note that would cover them. Code inside a framed block fills the block. In HTML `code-size` takes a CSS size, for example `0.75rem`. With R, `options(width = 76)` makes printed output fit the same width.
 
 > [!TIP]
 >

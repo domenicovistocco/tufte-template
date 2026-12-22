@@ -2,6 +2,12 @@
 
 All notable changes to this template. Versions follow the `version` field of `_extensions/tufte/_extension.yml`.
 
+## 2.6.0 — 2026-12-22
+
+### Added
+
+- HTML: `code-wide-blocks`, a list of CSS selectors, gives other blocks the width of wide code when `code-width: wide` is set — for example the question boxes of exams2forms (`[".webex-check"]`), so that their code fits on one line. These blocks follow the rules of wide code: from 992 pixels up, never past the margin column, and below a margin note that would cover them. Without the option nothing changes.
+
 ## 2.5.1 — 2026-12-22
 
 ### Fixed

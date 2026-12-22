@@ -140,6 +140,7 @@ Tabella 1: Opzioni del template.
 | `media` | Impaginazione del PDF: `screen` (predefinita), margine sempre a destra; `print`, margine sul lato esterno di ogni pagina. | vedi <a href="#sec-media" class="quarto-xref">Sezione 7</a> |
 | `book` | Impaginazione da libro per un singolo file (i progetti libro la usano da soli). | vedi <a href="#sec-libri" class="quarto-xref">Sezione 6</a> |
 | `code-width` | Con `wide` i blocchi di codice e il loro output entrano nel margine, per circa 80 caratteri; con `text` (predefinito) restano nella colonna del testo. Va indicata per ciascun formato. | vedi <a href="#sec-codice" class="quarto-xref">Sezione 5.8.1</a> |
+| `code-wide-blocks` | Solo HTML, con `code-width: wide`: selettori CSS di altri blocchi che prendono la larghezza del codice largo. | `[".webex-check"]` |
 | `code-size` | Corpo dei blocchi di codice. Nel PDF il predefinito è 10pt, o 9pt con `code-width: wide`; in HTML una misura CSS qualsiasi. | `code-size: 8.5pt` |
 | `toc`, `toc-title` | Indice dopo il sommario, con il suo titolo. | `toc: true` |
 | `number-sections` | Titoli di sezione numerati. | `number-sections: true` |
@@ -351,7 +352,16 @@ format:
 
 Nell’impaginazione per la stampa il codice si estende verso l’esterno di ogni pagina, anche quando un blocco continua nella pagina seguente. Il codice dentro riquadri (callout), note a margine, blocchi larghi e figure o listati con didascalia resta dov’è. `code-size` si può usare anche da solo, per cambiare il corpo del codice nella colonna del testo.
 
-In HTML, `code-width: wide` dà la stessa larghezza ai blocchi di codice, all’output testuale delle celle e agli esercizi di quarto-live: circa 80 caratteri di codice, mai meno della colonna del testo, entrando nel margine ma senza superarlo. Grafici, tabelle e figure della stessa cella restano nella colonna del testo, e così il codice dentro callout, note a margine e figure, e dentro qualunque riquadro chiuso, con un bordo a destra o uno sfondo proprio, come le domande di exams2forms; un riquadro con il solo filo a sinistra lascia uscire il codice. Un blocco che finirebbe sotto una nota a margine soprastante comincia sotto la nota, come nel PDF. Sugli schermi più stretti di 992 pixel, e in stampa, tutto resta nella colonna unica. In HTML `code-size` accetta una misura CSS, per esempio `0.75rem`. Con R, `options(width = 76)` fa stare l’output stampato nella stessa larghezza.
+In HTML, `code-width: wide` dà la stessa larghezza ai blocchi di codice, all’output testuale delle celle e agli esercizi di quarto-live: circa 80 caratteri di codice, mai meno della colonna del testo, entrando nel margine ma senza superarlo. Grafici, tabelle e figure della stessa cella restano nella colonna del testo, e così il codice dentro callout, note a margine e figure, e dentro qualunque riquadro chiuso, con un bordo a destra o uno sfondo proprio, come le domande di exams2forms; un riquadro con il solo filo a sinistra lascia uscire il codice. Un blocco che finirebbe sotto una nota a margine soprastante comincia sotto la nota, come nel PDF. Sugli schermi più stretti di 992 pixel, e in stampa, tutto resta nella colonna unica. Altri blocchi possono prendere la stessa larghezza con `code-wide-blocks`, un elenco di selettori CSS: per esempio i riquadri delle domande di exams2forms, così che il loro codice stia su una riga come nel resto del libro:
+
+``` yaml
+format:
+  tufte-html:
+    code-width: wide
+    code-wide-blocks: [".webex-check"]
+```
+
+Questi blocchi seguono le stesse regole del codice largo: da 992 pixel in su, mai oltre la colonna del margine, e sotto una nota a margine che li coprirebbe. Il codice dentro un blocco con bordo riempie il blocco. In HTML `code-size` accetta una misura CSS, per esempio `0.75rem`. Con R, `options(width = 76)` fa stare l’output stampato nella stessa larghezza.
 
 > [!TIP]
 >

@@ -939,7 +939,8 @@ document.querySelectorAll("h1.title").forEach(function (h) {
 });
 </script>
 <script>
-// code-width: wide in HTML, with tufte-widecode.css.
+window.tufteCodeWideBlocks = [];
+// code-width: wide in HTML, with tufte-widecode.css (and code-wide-blocks).
 // Sets the width of wide code to 80 characters of the code font, keeps each
 // block inside the margin column, and moves a block down when a margin note
 // placed above it reaches lower than its top (the same rule as in the PDF).
@@ -949,6 +950,10 @@ document.querySelectorAll("h1.title").forEach(function (h) {
     "#quarto-document-content .cell-output:not(.cell-output-display), " +
     "#quarto-document-content pre:not(:is(div.sourceCode, .cell-output) pre), " +
     "#quarto-document-content .exercise-cell";
+  // code-wide-blocks: more blocks with the same width (set by tufte-html.lua)
+  (window.tufteCodeWideBlocks || []).forEach(function (sel) {
+    WIDE += ", #quarto-document-content :is(" + sel + ")";
+  });
   var NARROW = ".callout, .column-margin, .aside, figure, .quarto-float, " +
     ".cell-output-display, .column-page, .column-page-right, .column-screen, " +
     ".column-body-outset, .tufte-wideblock";

@@ -314,9 +314,28 @@ document.addEventListener("DOMContentLoaded", function () {
       quarto.doc.include_text("in-header", "<style>\n" .. css:read("a") .. "</style>")
       css:close()
     end
+    -- code-wide-blocks: other blocks (CSS selectors) that take the same
+    -- width, such as the question boxes of a quiz package
+    local blocks = {}
+    local cwb = meta["code-wide-blocks"]
+    if cwb ~= nil then
+      local list = pandoc.utils.type(cwb) == "List" and cwb or { cwb }
+      for _, v in ipairs(list) do
+        local sel = pandoc.utils.stringify(v):gsub("[{}<>;\\\"]", "")
+        if sel:match("%S") then table.insert(blocks, sel) end
+      end
+    end
+    local sels = table.concat(blocks, ", ")
+    if #blocks > 0 then
+      quarto.doc.include_text("in-header", "<style>\n@media screen and (min-width: 992px) {\n" ..
+        "  #quarto-document-content :is(" .. sels .. ") {\n" ..
+        "    width: max(100%, var(--tufte-code-wide, 34rem));\n    max-width: none;\n" ..
+        "    box-sizing: border-box;\n  }\n}\n</style>")
+    end
     local js = io.open(quarto.utils.resolve_path("tufte-widecode.js"), "r")
     if js ~= nil then
-      quarto.doc.include_text("after-body", "<script>\n" .. js:read("a") .. "</script>")
+      quarto.doc.include_text("after-body", "<script>\nwindow.tufteCodeWideBlocks = " ..
+        quarto.json.encode(blocks) .. ";\n" .. js:read("a") .. "</script>")
       js:close()
     end
   end
