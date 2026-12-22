@@ -2,6 +2,12 @@
 
 All notable changes to this template. Versions follow the `version` field of `_extensions/tufte/_extension.yml`.
 
+## 2.5.1 — 2026-12-22
+
+### Fixed
+
+- HTML, `code-width: wide`: code inside a framed container — a border on the right or a background of its own, such as the question boxes of exams2forms (`.webex-question`, `.webex-check`) — stays inside it, like code in a callout, instead of crossing its border. A box with only a line on its left, such as a side-lined aside, still lets the code reach into the margin.
+
 ## 2.5.0 — 2026-12-22
 
 ### Added

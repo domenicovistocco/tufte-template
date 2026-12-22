@@ -14,6 +14,31 @@
   var CHARS = 80;
   var wide = window.matchMedia("screen and (min-width: 992px)");
 
+  // Code inside a framed container (a border on the right, or a background
+  // of its own, such as a quiz box) stays inside it, like code in a callout;
+  // a container with only a rule on the left (a side line) lets it out.
+  function framed(el, main) {
+    for (var a = el.parentElement; a && a !== main; a = a.parentElement) {
+      var cs = getComputedStyle(a);
+      if (cs.borderRightStyle !== "none" && parseFloat(cs.borderRightWidth) > 0) return true;
+      var bg = cs.backgroundColor;
+      if (bg && bg !== "transparent" && !/rgba\(.*,\s*0\)$/.test(bg)) return true;
+    }
+    return false;
+  }
+
+  function keepNarrow(list, main) {
+    return list.filter(function (el) {
+      if (framed(el, main)) {
+        el.style.width = "auto";
+        el.style.maxWidth = "100%";
+        el.dataset.tufteNarrow = "1";
+        return false;
+      }
+      return true;
+    });
+  }
+
   function items() {
     return Array.prototype.filter.call(document.querySelectorAll(WIDE), function (el) {
       if (el.matches("div.sourceCode") && el.parentElement.matches(".code-copy-outer-scaffold")) return false;
@@ -48,9 +73,11 @@
     var list = items();
     list.forEach(function (el) {
       if (el.dataset.tufteWide) { el.style.marginTop = ""; el.style.maxWidth = ""; }
+      if (el.dataset.tufteNarrow) { el.style.width = ""; delete el.dataset.tufteNarrow; }
       el.dataset.tufteWide = "1";
     });
     if (!wide.matches) return;
+    list = keepNarrow(list, main);
     measure(main);
     // right edge of the margin column
     var probe = document.createElement("div");
@@ -94,6 +121,11 @@
       var ro = new ResizeObserver(schedule);
       document.querySelectorAll(".exercise-cell").forEach(function (e) { ro.observe(e); });
     }
+  }
+  // framed code is put back at once, before the page is first shown
+  if (wide.matches) {
+    var m = document.getElementById("quarto-document-content");
+    if (m) keepNarrow(items(), m);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
